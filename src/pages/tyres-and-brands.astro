@@ -1,0 +1,197 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { brandsData } from '../data/brands';
+import { siteConfig } from '../config/site';
+
+const pageTitle = "Goodyear & Continental Tyres | Precision Auto Service";
+const pageDescription = "Authorised Goodyear Tyre Dealer and Continental Tyres Dealership Partner in Kolhapur. Genuine tyres, professional fitment, wheel balancing, and technical guidance.";
+
+const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <Breadcrumbs items={[{ title: 'Tyres & Brands' }]} />
+
+  <!-- Page Header -->
+  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+    <div class="container-custom">
+      <div class="max-w-3xl">
+        <span class="badge-heritage mb-3 inline-flex">
+          AUTHORISED DEALERSHIPS • KOLHAPUR
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
+          GOODYEAR &amp; CONTINENTAL TYRES
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+          Precision Auto Service is an established tyre sales and service centre representing global tyre innovators Goodyear and Continental. Genuine tyres, expert sizing advice, and computerised balancing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tyre Brand Showcases -->
+  <section class="py-16 sm:py-20 bg-charcoal-950 divide-y divide-charcoal-800">
+    {tyreBrands.map((brand, index) => {
+      const isEven = index % 2 === 1;
+      return (
+        <article id={brand.id} class="py-16 sm:py-20 first:pt-0 last:pb-0 scroll-mt-24">
+          <div class="container-custom">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              
+              <!-- Brand Logo & Product Media (lg:col-span-6) -->
+              <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                <div class="card-dark overflow-hidden border-charcoal-700 shadow-2xl">
+                  <!-- Official Logo Header Box -->
+                  <div class="p-6 bg-charcoal-900 border-b border-charcoal-700/80 flex items-center justify-center">
+                    <img
+                      src={brand.logo}
+                      alt={`${brand.name} official logo`}
+                      width="280"
+                      height="80"
+                      loading="lazy"
+                      class="max-h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <!-- Tyre Visual Representation -->
+                  <div class="w-full aspect-[16/10] bg-charcoal-950 overflow-hidden">
+                    <img
+                      src={brand.heroImage}
+                      alt={`${brand.name} tyres at Precision Auto Service`}
+                      width="700"
+                      height="438"
+                      loading="lazy"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Brand Narrative & Dealership Scope (lg:col-span-6) -->
+              <div class={`lg:col-span-6 space-y-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                <div>
+                  <span class="badge-heritage text-xs mb-2">
+                    {brand.relationship}
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight">
+                    {brand.name} TYRES
+                  </h2>
+                </div>
+
+                <div class="space-y-4 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+                  {brand.description.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+
+                <!-- Engineering Attributes -->
+                <div class="pt-4 border-t border-charcoal-800">
+                  <h3 class="text-xs font-heading font-bold text-white uppercase tracking-wider mb-3">
+                    Authorised Dealership Highlights:
+                  </h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-charcoal-300">
+                    {brand.features.map((feature) => (
+                      <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {brand.disclaimer && (
+                  <p class="text-[11px] text-charcoal-400 italic pt-2">
+                    {brand.disclaimer}
+                  </p>
+                )}
+              </div>
+
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <!-- Technical Tyre Guidance Section (Educational Informational Content) -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-t border-charcoal-800">
+    <div class="container-custom">
+      <SectionHeading
+        badge="TECHNICAL ADVICE"
+        title="Tyre Selection &amp; Safety Guidelines"
+        subtitle="Tyres are your vehicle's sole point of road contact. Regular inspection, balanced inflation, and timely rotation ensure safe motoring."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-dark p-6 sm:p-8">
+          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-heading font-black text-white mb-2">
+            Tread Depth &amp; Wet Braking
+          </h3>
+          <p class="text-sm text-charcoal-200 leading-relaxed">
+            Sufficient tread depth is essential for water dispersion on monsoon roads. Worn tyres significantly increase hydroplaning risk and extend wet-braking distances.
+          </p>
+        </div>
+
+        <div class="card-dark p-6 sm:p-8">
+          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-heading font-black text-white mb-2">
+            Pressure &amp; Nitrogen Inflation
+          </h3>
+          <p class="text-sm text-charcoal-200 leading-relaxed">
+            Maintaining manufacturer-specified tyre pressure prevents abnormal shoulder or center tread wear, maximizes fuel efficiency, and protects tyre sidewalls.
+          </p>
+        </div>
+
+        <div class="card-dark p-6 sm:p-8">
+          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-heading font-black text-white mb-2">
+            Wheel Alignment &amp; Balancing
+          </h3>
+          <p class="text-sm text-charcoal-200 leading-relaxed">
+            New tyres should always be accompanied by computerized wheel balancing and alignment calibration to ensure even wear patterns and protect suspension bushings.
+          </p>
+        </div>
+      </div>
+
+      <!-- Direct Informational Contact -->
+      <div class="mt-12 p-8 rounded-xl bg-charcoal-950 border border-charcoal-800 text-center max-w-2xl mx-auto space-y-4">
+        <h3 class="text-lg font-heading font-bold text-white">
+          Inquire About Tyre Availability in Kolhapur
+        </h3>
+        <p class="text-xs sm:text-sm text-charcoal-200">
+          Precision Auto Service provides direct consultation on Goodyear and Continental tyre sizes suitable for your vehicle make and driving requirements.
+        </p>
+        <div class="pt-2">
+          <a
+            href={`tel:${siteConfig.phoneRaw}`}
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-md text-xs font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[44px]"
+          >
+            <svg class="w-4 h-4 text-charcoal-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>CALL WORKSHOP: {siteConfig.phone}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

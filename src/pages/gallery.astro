@@ -1,0 +1,53 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+
+const pageTitle = "Precision Auto Service Photo Gallery";
+const pageDescription = "View the photographic gallery of Precision Auto Service in Kolhapur: Workshop equipment, Goodyear & Continental tyres, wheel alignment, servicing bays, and IFTEX products.";
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <Breadcrumbs items={[{ title: 'Photo Gallery' }]} />
+
+  <!-- Page Header -->
+  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+    <div class="container-custom">
+      <div class="max-w-3xl">
+        <span class="badge-heritage mb-3 inline-flex">
+          VISUAL ARCHIVE • ESTABLISHED 1969
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
+          PHOTO GALLERY
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+          A visual record showcasing Precision Auto Service's workshop facilities, specialised diagnostic equipment, authorised tyre inventory, and automotive products in Kolhapur.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Gallery Section -->
+  <section class="py-16 sm:py-20 bg-charcoal-950">
+    <div class="container-custom">
+      <SectionHeading
+        badge="FILTER BY CATEGORY"
+        title="Visual Showcase"
+        subtitle="Select a category below to explore specific areas of our workshop, tyre inventory, and distributed products."
+      />
+
+      <GalleryGrid />
+
+      <!-- Transparent Asset Notice per Project Guidelines -->
+      <div class="mt-16 p-6 rounded-lg bg-charcoal-900 border border-charcoal-800 text-xs text-charcoal-300 max-w-3xl mx-auto text-center space-y-2">
+        <h4 class="font-heading font-bold text-white text-sm">
+          Asset Management Note
+        </h4>
+        <p class="leading-relaxed">
+          The visual representations displayed on this website represent genuine equipment, products, and operational facilities of Precision Auto Service. High-resolution photographic assets from physical archives are continuously curated in our official documentation repository.
+        </p>
+      </div>
+    </div>
+  </section>
+</MainLayout>

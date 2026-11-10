@@ -1,0 +1,107 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config/site';
+import { businessData } from '../data/business';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+  image = '/images/logo/precision-logo.svg',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).href;
+const ogImageUrl = new URL(image, siteConfig.siteUrl).href;
+
+// Schema.org Structured Data: AutomotiveBusiness
+const schemaOrgData = {
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "name": businessData.name,
+  "description": businessData.branding.heroDescription,
+  "foundingDate": "1969",
+  "url": siteConfig.siteUrl,
+  "logo": new URL("/images/logo/precision-logo.svg", siteConfig.siteUrl).href,
+  "image": ogImageUrl,
+  "telephone": siteConfig.phoneRaw,
+  "email": siteConfig.email,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": businessData.location.city,
+    "addressRegion": businessData.location.state,
+    "addressCountry": businessData.location.country
+  },
+  "sameAs": [
+    siteConfig.instagram
+  ],
+  "knowsAbout": [
+    "Car Servicing",
+    "Wheel Alignment",
+    "Wheel Balancing",
+    "Car Inspection",
+    "Tyre Sales",
+    "Car Detailing",
+    "Goodyear Tyres",
+    "Continental Tyres",
+    "IFTEX Automotive Products",
+    "ROGERAB Suspension Modulators"
+  ],
+  "priceRange": "$$"
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#17191C" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
+  </head>
+  <body class="bg-charcoal text-white selection:bg-heritage-gold selection:text-charcoal-950 font-sans">
+    <!-- Header -->
+    <Header currentPath={Astro.url.pathname} />
+
+    <!-- Main Content Landmark -->
+    <main id="main-content" class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </body>
+</html>

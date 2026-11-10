@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <rect width="600" height="400" fill="#24282D"/>
+  <rect x="20" y="20" width="560" height="360" rx="8" fill="#1C2024" stroke="#333942" stroke-width="2"/>
+  
+  <g transform="translate(300, 190)">
+    <!-- Wheel Balancer Chassis Machine Left -->
+    <rect x="-180" y="-80" width="90" height="180" rx="6" fill="#1E242B" stroke="#383E46" stroke-width="2"/>
+    
+    <!-- Digital Screen Readout Top-Left -->
+    <rect x="-170" y="-70" width="70" height="48" rx="4" fill="#0A0B0C" stroke="#4A5568" stroke-width="1.5"/>
+    <text x="-155" y="-50" font-family="'Courier New', monospace" font-size="14" font-weight="900" fill="#10B981">00</text>
+    <text x="-120" y="-50" font-family="'Courier New', monospace" font-size="14" font-weight="900" fill="#10B981">00</text>
+    <text x="-135" y="-32" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#94A3B8" text-anchor="middle">BALANCED [g]</text>
+
+    <!-- Motorized Spindle Shaft -->
+    <rect x="-90" y="0" width="80" height="18" fill="#AEB6BF" stroke="#475569" stroke-width="1.5"/>
+    <polygon points="-10,9 10,-30 20,-30 0,9" fill="#C5A059"/>
+
+    <!-- Mounted Wheel Rim & Tyre Assembly -->
+    <g transform="translate(40, 9)">
+      <!-- Outer Tyre Rubber -->
+      <circle r="95" fill="#151719" stroke="#2C323B" stroke-width="8"/>
+      <!-- Wheel Rim -->
+      <circle r="68" fill="#24282D" stroke="#AEB6BF" stroke-width="3"/>
+      
+      <!-- Spokes -->
+      <line x1="0" y1="-65" x2="0" y2="65" stroke="#CBD5E1" stroke-width="6"/>
+      <line x1="-60" y1="-25" x2="60" y2="25" stroke="#CBD5E1" stroke-width="6"/>
+      <line x1="-45" y1="50" x2="45" y2="-50" stroke="#CBD5E1" stroke-width="6"/>
+      
+      <!-- Center Cone Lock -->
+      <circle r="22" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+      <circle r="8" fill="#C5A059"/>
+      
+      <!-- Adhesive Wheel Counterweights on Rim -->
+      <rect x="25" y="-62" width="18" height="8" rx="1" fill="#E2E8F0" stroke="#0077C8" stroke-width="1.5"/>
+      <text x="34" y="-56" font-family="'Inter', sans-serif" font-size="5" font-weight="800" fill="#0F172A" text-anchor="middle">5g</text>
+
+      <!-- Rotational Dynamic Arrow -->
+      <path d="M-75 -40 A 85,85 0 0,1 75 -40" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 4"/>
+      <polygon points="75,-45 85,-40 78,-32" fill="#38BDF8"/>
+    </g>
+  </g>
+
+  <!-- Title Badge -->
+  <rect x="40" y="325" width="200" height="34" rx="4" fill="#17191C" stroke="#C5A059" stroke-width="1"/>
+  <text x="54" y="347" font-family="'Montserrat', sans-serif" font-size="12" font-weight="800" fill="#E2C68A" letter-spacing="1.5">WHEEL BALANCING</text>
+</svg>

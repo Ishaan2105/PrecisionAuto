@@ -1,0 +1,99 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import { siteConfig } from '../config/site';
+
+const pageTitle = "Contact Precision Auto Service | Kolhapur";
+const pageDescription = "Contact Precision Auto Service in Kolhapur, Maharashtra. Telephone: 0231-2520818, Email: precisionauto1969@gmail.com, Instagram: @precisionautokop. Established 1969.";
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <Breadcrumbs items={[{ title: 'Contact Us' }]} />
+
+  <!-- Page Header -->
+  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+    <div class="container-custom">
+      <div class="max-w-3xl">
+        <span class="badge-heritage mb-3 inline-flex">
+          BUSINESS COMMUNICATION • ESTABLISHED 1969
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
+          CONTACT PRECISION AUTO SERVICE
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+          Official contact channels for Precision Auto Service in Kolhapur, Maharashtra. Reach out directly via telephone or email for inquiries regarding our services, tyres, or distributed products.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Contact Profile Section -->
+  <section class="py-16 sm:py-20 bg-charcoal-950">
+    <div class="container-custom">
+      <SectionHeading
+        badge="DIRECT ACCESS"
+        title="Official Business Profile"
+        subtitle="This digital profile provides verified contact details for Precision Auto Service. Direct telephone dialer and email communication channels are provided below."
+      />
+
+      <div class="max-w-3xl mx-auto">
+        <ContactDetails fullWidth={true} />
+      </div>
+
+      <!-- Informational FAQ / Operational Clarifications -->
+      <div class="mt-16 max-w-3xl mx-auto space-y-6">
+        <h3 class="text-xl font-heading font-black text-white text-center mb-6">
+          Important Business &amp; Location Guidelines
+        </h3>
+
+        <div class="space-y-4">
+          <!-- Item 1: Relocation Policy -->
+          <div class="card-dark p-6">
+            <h4 class="text-base font-heading font-bold text-heritage-light flex items-center gap-2">
+              <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>Current Physical Workshop Address &amp; Relocation</span>
+            </h4>
+            <p class="mt-2 text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+              Precision Auto Service previously operated from <em>1220, 'E' Rajaram Road, Kolhapur</em>. A workshop relocation transition is currently in progress. To ensure you receive accurate and current directions to our operational bays, please call us at <a href={`tel:${siteConfig.phoneRaw}`} class="text-heritage-gold font-bold underline">{siteConfig.phone}</a> prior to visiting.
+            </p>
+          </div>
+
+          <!-- Item 2: Informational Policy -->
+          <div class="card-dark p-6">
+            <h4 class="text-base font-heading font-bold text-heritage-light flex items-center gap-2">
+              <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Informational Platform Standards</span>
+            </h4>
+            <p class="mt-2 text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+              This website serves strictly as a digital business profile. We do not process online transactions, collect private customer records, or conduct automated online scheduling. All service queries, tyre fitments, and product distribution consultations are handled directly and personally by our workshop team.
+            </p>
+          </div>
+
+          <!-- Item 3: Social & Verified Channels -->
+          <div class="card-dark p-6">
+            <h4 class="text-base font-heading font-bold text-heritage-light flex items-center gap-2">
+              <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+              <span>Official Social Media Channel</span>
+            </h4>
+            <p class="mt-2 text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+              Follow our official Instagram profile at <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="text-heritage-gold font-bold underline">{siteConfig.instagramHandle}</a> for visual updates, workshop activities, tyre care tips, and automotive product updates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

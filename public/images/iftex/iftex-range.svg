@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <radialGradient id="rangeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2D3239" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#17191C" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="#17191C"/>
+  <rect width="800" height="600" fill="url(#rangeGlow)"/>
+
+  <!-- Pedestal Base -->
+  <ellipse cx="400" cy="520" rx="340" ry="30" fill="#0E1012" fill-opacity="0.8"/>
+  <line x1="60" y1="520" x2="740" y2="520" stroke="#333942" stroke-width="2"/>
+
+  <!-- System G+ Bottle (Left) -->
+  <g transform="translate(290, 310) scale(0.9)">
+    <rect x="-24" y="-230" width="48" height="34" rx="4" fill="#E53E3E" stroke="#C53030" stroke-width="2"/>
+    <rect x="-14" y="-196" width="28" height="42" fill="#CBD5E0"/>
+    <path d="M-14 -154 L-70 -100 L-75 140 C-75 160 -55 170 0 170 C55 170 75 160 75 140 L70 -100 L14 -154 Z" fill="#E2E8F0" stroke="#718096" stroke-width="2"/>
+    <rect x="-65" y="-85" width="130" height="210" rx="6" fill="#C53030" stroke="#FFD700" stroke-width="1.5"/>
+    <text x="0" y="-55" font-family="'Montserrat', sans-serif" font-size="18" font-weight="900" fill="#FFFFFF" text-anchor="middle">IFTEX</text>
+    <text x="0" y="-22" font-family="'Montserrat', sans-serif" font-size="20" font-weight="900" fill="#FFD700" text-anchor="middle">SYSTEM</text>
+    <rect x="-26" y="-10" width="52" height="34" rx="4" fill="#FFFFFF"/>
+    <text x="0" y="16" font-family="'Montserrat', sans-serif" font-size="26" font-weight="900" fill="#C53030" text-anchor="middle">G+</text>
+    <text x="0" y="44" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">PETROL FUEL SYSTEM</text>
+    <text x="0" y="70" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" fill="#FEB2B2" text-anchor="middle">Injector Cleaner &amp; Conditioner</text>
+  </g>
+
+  <!-- System D+ Bottle (Right) -->
+  <g transform="translate(510, 310) scale(0.9)">
+    <rect x="-24" y="-230" width="48" height="34" rx="4" fill="#1E40AF" stroke="#1D4ED8" stroke-width="2"/>
+    <rect x="-14" y="-196" width="28" height="42" fill="#CBD5E1"/>
+    <path d="M-14 -154 L-70 -100 L-75 140 C-75 160 -55 170 0 170 C55 170 75 160 75 140 L70 -100 L14 -154 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <rect x="-65" y="-85" width="130" height="210" rx="6" fill="#1E40AF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="0" y="-55" font-family="'Montserrat', sans-serif" font-size="18" font-weight="900" fill="#FFFFFF" text-anchor="middle">IFTEX</text>
+    <text x="0" y="-22" font-family="'Montserrat', sans-serif" font-size="20" font-weight="900" fill="#93C5FD" text-anchor="middle">SYSTEM</text>
+    <rect x="-26" y="-10" width="52" height="34" rx="4" fill="#FFFFFF"/>
+    <text x="0" y="16" font-family="'Montserrat', sans-serif" font-size="26" font-weight="900" fill="#1E40AF" text-anchor="middle">D+</text>
+    <text x="0" y="44" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">DIESEL FUEL SYSTEM</text>
+    <text x="0" y="70" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" fill="#93C5FD" text-anchor="middle">Common Rail Conditioner</text>
+  </g>
+
+  <!-- Title Badge -->
+  <g transform="translate(60, 60)">
+    <rect width="360" height="66" rx="8" fill="#24282D" stroke="#333942" stroke-width="1.5"/>
+    <text x="20" y="28" font-family="'Montserrat', sans-serif" font-size="14" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">IFTEX AUTOMOTIVE PRODUCTS</text>
+    <text x="20" y="48" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#C5A059">Represented through Precision Auto Service • Kolhapur</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <rect width="600" height="400" fill="#24282D"/>
+  <rect x="20" y="20" width="560" height="360" rx="8" fill="#1C2024" stroke="#333942" stroke-width="2"/>
+  
+  <g transform="translate(300, 200)">
+    <!-- Base Cabinet Station -->
+    <path d="M-130 120 L-130 -30 L-20 -30 L-20 120 Z" fill="#1E242B" stroke="#475569" stroke-width="2"/>
+    <rect x="-140" y="115" width="130" height="15" rx="2" fill="#0F172A"/>
+    
+    <!-- Top Slanted Control Panel & Weight Tray Compartments -->
+    <polygon points="-130,-30 -120,-90 -25,-90 -20,-30" fill="#2E3742" stroke="#64748B" stroke-width="2"/>
+    <!-- Weight Trays -->
+    <rect x="-115" y="-85" width="25" height="20" rx="2" fill="#17191C"/>
+    <rect x="-85" y="-85" width="25" height="20" rx="2" fill="#17191C"/>
+    <rect x="-55" y="-85" width="25" height="20" rx="2" fill="#17191C"/>
+    <rect x="-115" y="-60" width="25" height="20" rx="2" fill="#17191C"/>
+    <rect x="-85" y="-60" width="25" height="20" rx="2" fill="#17191C"/>
+    <rect x="-55" y="-60" width="25" height="20" rx="2" fill="#17191C"/>
+
+    <!-- Balancer LED Screen Post -->
+    <rect x="-115" y="-145" width="80" height="50" rx="4" fill="#0A0B0C" stroke="#C5A059" stroke-width="1.5"/>
+    <text x="-95" y="-120" font-family="'Courier New', monospace" font-size="16" font-weight="900" fill="#10B981">00</text>
+    <text x="-55" y="-120" font-family="'Courier New', monospace" font-size="16" font-weight="900" fill="#10B981">00</text>
+    <text x="-75" y="-103" font-family="'Inter', sans-serif" font-size="7" font-weight="700" fill="#E2E8F0" text-anchor="middle">DYNAMIC BALANCED</text>
+
+    <!-- Main Motorized Shaft Spindle -->
+    <rect x="-20" y="30" width="120" height="18" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="95" cy="39" r="14" fill="#C5A059"/>
+
+    <!-- Protective Safety Wheel Hood Arc -->
+    <path d="M-20 -10 C30 -90 120 -90 160 30" fill="none" stroke="#0F172A" stroke-width="12" stroke-linecap="round"/>
+    <path d="M-20 -10 C30 -90 120 -90 160 30" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title Badge -->
+  <rect x="40" y="325" width="240" height="34" rx="4" fill="#17191C" stroke="#C5A059" stroke-width="1"/>
+  <text x="54" y="347" font-family="'Montserrat', sans-serif" font-size="12" font-weight="800" fill="#E2C68A" letter-spacing="1.5">DYNAMIC WHEEL BALANCER</text>
+</svg>

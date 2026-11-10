@@ -1,0 +1,219 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { brandsData } from '../data/brands';
+
+const pageTitle = "About Precision Auto Service | Established 1969";
+const pageDescription = "Learn about the heritage, business philosophy, workshop capabilities, and authorised brand associations of Precision Auto Service, serving Kolhapur since 1969.";
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <!-- Breadcrumbs -->
+  <Breadcrumbs items={[{ title: 'About Us' }]} />
+
+  <!-- Page Header Banner -->
+  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+    <div class="container-custom">
+      <div class="max-w-3xl">
+        <span class="badge-heritage mb-3 inline-flex">
+          SINCE 1969 • 57 YEARS OF HERITAGE
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
+          A LEGACY OF TRUST SINCE 1969
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+          The story of Precision Auto Service in Kolhapur, Maharashtra—built on five decades of automotive maintenance experience, technical discipline, and respected automotive manufacturer partnerships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Heritage & History Narrative -->
+  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <SectionHeading
+            align="left"
+            badge="OUR HERITAGE"
+            title="Over Five Decades of Motoring Dedication"
+            subtitle="Precision Auto Service was founded in 1969. For approximately 57 years, the business has maintained an active presence in Kolhapur's automobile sector."
+          />
+
+          <p class="text-charcoal-200 leading-relaxed text-sm sm:text-base">
+            In 1969, the automotive landscape was defined by classic motoring principles: mechanical simplicity, carburetted petrol engines, heavy cast components, and bias-ply tyres. As consumer and commercial vehicles transformed through successive generations into electronically governed, aerodynamically refined machines, Precision Auto Service continually adapted its workshop capabilities, tooling, and methods.
+          </p>
+
+          <p class="text-charcoal-300 leading-relaxed text-sm sm:text-base">
+            Throughout its operating history, the business has prioritized mechanical integrity, honest vehicle assessments, and genuine component selection over transient shortcuts. Today, Precision Auto Service provides complete car maintenance facilities, optical wheel alignment, dynamic wheel balancing, tyre sales, interior cleaning, detailing, and specialised automotive chemical distribution.
+          </p>
+
+          <!-- Historical Placeholder Note for Owner Expansion -->
+          <div class="p-5 rounded-lg bg-charcoal-900 border border-charcoal-800 text-xs text-charcoal-300 space-y-2">
+            <div class="flex items-center gap-2 text-heritage-light font-bold">
+              <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Archival Milestone Notice</span>
+            </div>
+            <p>
+              Detailed archival milestones, founders' profiles, and historical workshop documentation are maintained in our historical business records. Additional authenticated milestones will be published as verified documentation is compiled.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Milestone Stat Card (lg:col-span-5) -->
+        <div class="lg:col-span-5">
+          <div class="card-dark p-8 border-heritage-gold/30 bg-gradient-to-b from-charcoal-800 to-charcoal-900 space-y-6">
+            <h3 class="text-xl font-heading font-black text-white">
+              Business Profile Summary
+            </h3>
+
+            <dl class="space-y-4 text-sm divide-y divide-charcoal-700/60">
+              <div class="pt-3 flex justify-between items-center">
+                <dt class="text-charcoal-400 font-medium">Business Name</dt>
+                <dd class="text-white font-bold text-right">PRECISION AUTO SERVICE</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-center">
+                <dt class="text-charcoal-400 font-medium">Year Established</dt>
+                <dd class="text-heritage-gold font-bold text-right">1969</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-center">
+                <dt class="text-charcoal-400 font-medium">Industry Tenure</dt>
+                <dd class="text-white font-bold text-right">57 Years (as of 2026)</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-center">
+                <dt class="text-charcoal-400 font-medium">Primary Hub</dt>
+                <dd class="text-white font-bold text-right">Kolhapur, Maharashtra</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-center">
+                <dt class="text-charcoal-400 font-medium">Core Capabilities</dt>
+                <dd class="text-white font-bold text-right">Automotive Service &amp; Distribution</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-center">
+                <dt class="text-charcoal-400 font-medium">Dealerships</dt>
+                <dd class="text-white font-bold text-right">Goodyear &amp; Continental Tyres</dd>
+              </div>
+            </dl>
+
+            <div class="p-4 rounded-md bg-charcoal-950 border border-charcoal-800 text-center">
+              <span class="text-xs font-heading font-bold text-heritage-light tracking-wider block">
+                OFFICIAL MOTTO
+              </span>
+              <p class="text-sm font-bold text-white mt-1">
+                Precision in Service. Trust Through Experience.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Philosophy & Operating Principles -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800">
+    <div class="container-custom">
+      <SectionHeading
+        badge="OUR PHILOSOPHY"
+        title="Foundational Principles of Operation"
+        subtitle="The core values that guide our customer interactions, workshop practices, and commercial relationships."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Principle 1 -->
+        <div class="card-dark p-6 sm:p-8 flex flex-col">
+          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-heading font-black text-white mb-3">
+            Technical Precision
+          </h3>
+          <p class="text-sm text-charcoal-200 leading-relaxed">
+            Automotive maintenance requires exact tolerances. Whether measuring camber and toe angles to fractions of a degree or balancing wheels to zero grams of rotational disparity, we adhere to rigorous technical parameters.
+          </p>
+        </div>
+
+        <!-- Principle 2 -->
+        <div class="card-dark p-6 sm:p-8 flex flex-col">
+          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-heading font-black text-white mb-3">
+            Authenticity &amp; Integrity
+          </h3>
+          <p class="text-sm text-charcoal-200 leading-relaxed">
+            We represent globally respected brands—Goodyear, Continental, IFTEX, and ROGERAB. We guarantee 100% genuine product provenance, direct manufacturer sourcing, and transparent technical consultation.
+          </p>
+        </div>
+
+        <!-- Principle 3 -->
+        <div class="card-dark p-6 sm:p-8 flex flex-col">
+          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-heading font-black text-white mb-3">
+            Long-Standing Relationships
+          </h3>
+          <p class="text-sm text-charcoal-200 leading-relaxed">
+            Operating since 1969 means our relationships with vehicle owners span multiple decades. We value long-term client trust over single transactions, offering dependable advice focused on vehicle safety and lifespan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Associations Summary on About Us -->
+  <section class="py-16 sm:py-20 bg-charcoal-950">
+    <div class="container-custom">
+      <SectionHeading
+        badge="ESTABLISHED ASSOCIATIONS"
+        title="Authorised Dealerships &amp; Distribution Channels"
+        subtitle="Precision Auto Service maintains formal relationships with industry leaders across tyres, additives, and suspension components."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {brandsData.map((brand) => (
+          <div class="card-dark p-6 text-center flex flex-col items-center">
+            <img
+              src={brand.logo}
+              alt={brand.name}
+              width="200"
+              height="55"
+              loading="lazy"
+              class="h-10 w-auto object-contain mb-4"
+            />
+            <span class="badge-heritage text-[10px] mb-2">
+              {brand.relationshipBadge}
+            </span>
+            <h3 class="text-sm font-heading font-bold text-white mb-2">
+              {brand.name}
+            </h3>
+            <p class="text-xs text-charcoal-300 leading-relaxed">
+              {brand.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>

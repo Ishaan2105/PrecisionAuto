@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+  <defs>
+    <radialGradient id="dPlusGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E40AF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#17191C" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="bottleSilverD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#E2E8F0"/>
+      <stop offset="60%" stop-color="#CBD5E1"/>
+      <stop offset="85%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="blueLabel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="#17191C"/>
+  <rect width="600" height="600" fill="url(#dPlusGlow)"/>
+
+  <!-- Pedestal Shadow -->
+  <ellipse cx="300" cy="520" rx="160" ry="24" fill="#0A0B0C" fill-opacity="0.8"/>
+
+  <!-- Bottle Group -->
+  <g transform="translate(300, 310)">
+    <!-- Measuring Chamber / Cap Top -->
+    <rect x="-24" y="-230" width="48" height="34" rx="4" fill="#1E40AF" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="-24" y1="-218" x2="24" y2="-218" stroke="#93C5FD" stroke-width="2"/>
+    
+    <!-- Dispenser Neck -->
+    <rect x="-14" y="-196" width="28" height="42" fill="url(#bottleSilverD)"/>
+    
+    <!-- Bottle Body -->
+    <path d="M-14 -154 L-70 -100 L-75 140 C-75 160 -55 170 0 170 C55 170 75 160 75 140 L70 -100 L14 -154 Z" fill="url(#bottleSilverD)" stroke="#475569" stroke-width="2"/>
+    
+    <!-- Main Blue Product Label -->
+    <rect x="-65" y="-85" width="130" height="210" rx="6" fill="url(#blueLabel)" stroke="#60A5FA" stroke-width="1.5"/>
+    
+    <!-- Brand & Product Text on Label -->
+    <text x="0" y="-55" font-family="'Montserrat', sans-serif" font-size="18" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">IFTEX</text>
+    <line x1="-45" y1="-46" x2="45" y2="-46" stroke="#60A5FA" stroke-width="1.5"/>
+    
+    <text x="0" y="-22" font-family="'Montserrat', sans-serif" font-size="22" font-weight="900" fill="#93C5FD" text-anchor="middle">SYSTEM</text>
+    <rect x="-28" y="-10" width="56" height="36" rx="4" fill="#FFFFFF"/>
+    <text x="0" y="17" font-family="'Montserrat', sans-serif" font-size="28" font-weight="900" fill="#1E40AF" text-anchor="middle">D+</text>
+    
+    <text x="0" y="44" font-family="'Inter', sans-serif" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">FOR DIESEL ENGINES</text>
+    
+    <rect x="-55" y="56" width="110" height="52" rx="4" fill="#0F172A"/>
+    <text x="0" y="72" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#93C5FD" text-anchor="middle">• Cleans Common Rail</text>
+    <text x="0" y="86" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#93C5FD" text-anchor="middle">• Controls Diesel Smoke</text>
+    <text x="0" y="100" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#93C5FD" text-anchor="middle">• Prevents Injector Wear</text>
+    
+    <text x="0" y="120" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#93C5FD" text-anchor="middle">OIL &amp; CHEMICALS LTD</text>
+  </g>
+
+  <!-- Product Badge -->
+  <g transform="translate(40, 500)">
+    <rect width="240" height="52" rx="6" fill="#24282D" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="'Montserrat', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">IFTEX SYSTEM D+</text>
+    <text x="16" y="40" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#93C5FD">Diesel Fuel-System Conditioner</text>
+  </g>
+</svg>

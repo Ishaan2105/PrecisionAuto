@@ -1,0 +1,75 @@
+---
+import type { BrandItem } from '../data/brands';
+
+interface Props {
+  brand: BrandItem;
+  featured?: boolean;
+}
+
+const { brand, featured = false } = Astro.props;
+---
+
+<article class={`card-dark flex flex-col h-full overflow-hidden ${featured ? 'border-heritage-gold/40' : ''}`}>
+  <!-- Brand Header & Official Logo Showcase -->
+  <div class="p-6 bg-charcoal-900 border-b border-charcoal-700/80 flex flex-col items-center justify-center min-h-[140px] text-center">
+    <img
+      src={brand.logo}
+      alt={`${brand.name} official logo`}
+      width="240"
+      height="68"
+      loading="lazy"
+      class="max-h-16 w-auto object-contain mx-auto"
+    />
+    <div class="mt-4">
+      <span class="badge-heritage text-[10px]">
+        {brand.relationship}
+      </span>
+    </div>
+  </div>
+
+  <!-- Hero Product Representation -->
+  <div class="w-full aspect-[16/10] bg-charcoal-950 overflow-hidden border-b border-charcoal-700">
+    <img
+      src={brand.heroImage}
+      alt={`${brand.name} automotive products at Precision Auto Service`}
+      width="600"
+      height="375"
+      loading="lazy"
+      class="w-full h-full object-cover"
+    />
+  </div>
+
+  <!-- Brand Details -->
+  <div class="p-6 flex flex-col flex-grow">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <h3 class="text-xl font-heading font-black tracking-tight text-white">
+        {brand.name}
+      </h3>
+      <span class="badge-brand text-[10px]">
+        {brand.category}
+      </span>
+    </div>
+
+    <p class="text-sm text-charcoal-200 leading-relaxed mb-4">
+      {brand.summary}
+    </p>
+
+    <!-- Key Relationship Highlights -->
+    <ul class="space-y-2 text-xs text-charcoal-300 mt-auto pt-4 border-t border-charcoal-700/60">
+      {brand.features.map((feature) => (
+        <li class="flex items-start gap-2">
+          <svg class="w-3.5 h-3.5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>{feature}</span>
+        </li>
+      ))}
+    </ul>
+
+    {brand.disclaimer && (
+      <p class="mt-4 pt-3 text-[11px] text-charcoal-400 border-t border-charcoal-800 italic">
+        {brand.disclaimer}
+      </p>
+    )}
+  </div>
+</article>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <radialGradient id="rogerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0077C8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#17191C" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="bufferWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="springSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="boxBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="#17191C"/>
+  <rect width="800" height="600" fill="url(#rogerGlow)"/>
+
+  <!-- Shadow -->
+  <ellipse cx="400" cy="510" rx="300" ry="28" fill="#0A0B0C" fill-opacity="0.8"/>
+  <line x1="80" y1="510" x2="720" y2="510" stroke="#333942" stroke-width="2"/>
+
+  <!-- ROGER Motors Product Box (Background Left) -->
+  <g transform="translate(180, 240)">
+    <!-- 3D Box Front -->
+    <rect x="-90" y="-120" width="180" height="240" rx="6" fill="url(#boxBlue)" stroke="#38BDF8" stroke-width="2"/>
+    <!-- Box Flap Top -->
+    <polygon points="-90,-120 0,-155 180,-155 90,-120" fill="#0284C7" stroke="#38BDF8" stroke-width="1.5"/>
+    <polygon points="90,-120 180,-155 180,85 90,120" fill="#075985" stroke="#38BDF8" stroke-width="1.5"/>
+    
+    <!-- Box Graphics & Text -->
+    <text x="0" y="-80" font-family="'Montserrat', sans-serif" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ROGER</text>
+    <text x="0" y="-62" font-family="'Inter', sans-serif" font-size="10" font-weight="800" fill="#BAE6FD" text-anchor="middle" letter-spacing="2">MOTORS</text>
+    <rect x="-70" y="-45" width="140" height="2" fill="#38BDF8"/>
+    
+    <text x="0" y="-20" font-family="'Montserrat', sans-serif" font-size="16" font-weight="900" fill="#FACC15" text-anchor="middle">ROGERAB</text>
+    <text x="0" y="-2" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">SUSPENSION HEIGHT</text>
+    <text x="0" y="12" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">MODULATOR</text>
+    
+    <circle cx="0" cy="55" r="28" fill="#0C4A6E" stroke="#38BDF8" stroke-width="2"/>
+    <text x="0" y="60" font-family="'Montserrat', sans-serif" font-size="16" font-weight="900" fill="#FFFFFF" text-anchor="middle">PRO</text>
+  </g>
+
+  <!-- Coil Spring & White ROGERAB Modulator Buffer (Center & Right) -->
+  <g transform="translate(500, 320)">
+    <!-- Coil Spring Behind -->
+    <!-- Coil 1 -->
+    <path d="M-80 -180 C-40 -200 40 -200 80 -180 C100 -170 100 -150 80 -140" fill="none" stroke="url(#springSteel)" stroke-width="26" stroke-linecap="round"/>
+    <!-- Coil 2 -->
+    <path d="M-80 -110 C-40 -130 40 -130 80 -110 C100 -100 100 -80 80 -70" fill="none" stroke="url(#springSteel)" stroke-width="26" stroke-linecap="round"/>
+    
+    <!-- White ROGERAB Buffer (Installed within Spring Coils) -->
+    <!-- Urethane Circular Buffer with absorption holes -->
+    <g transform="translate(0, -10)">
+      <!-- Outer Buffer Rim -->
+      <path d="M-105 -50 C-105 -85 -55 -100 0 -100 C55 -100 105 -85 105 -50 L105 50 C105 85 55 100 0 100 C-55 100 -105 85 -105 50 Z" fill="url(#bufferWhite)" stroke="#94A3B8" stroke-width="3"/>
+      
+      <!-- Center Groove for Coil seating -->
+      <path d="M-105 0 C-60 15 60 15 105 0" stroke="#64748B" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M-105 0 C-60 15 60 15 105 0" stroke="#CBD5E1" stroke-width="8" fill="none" stroke-linecap="round"/>
+      
+      <!-- Energy Absorption Oval Holes (Hallmark of ROGERAB Buffer) -->
+      <ellipse cx="-60" cy="-35" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="-20" cy="-42" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="20" cy="-42" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="60" cy="-35" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+
+      <ellipse cx="-60" cy="35" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="-20" cy="42" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="20" cy="42" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <ellipse cx="60" cy="35" rx="14" ry="18" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      
+      <!-- ROGERAB Branding embossed on buffer -->
+      <text x="0" y="4" font-family="'Montserrat', sans-serif" font-size="12" font-weight="900" fill="#0284C7" text-anchor="middle" letter-spacing="1.5">ROGERAB</text>
+    </g>
+
+    <!-- Spring Lower Coils Front -->
+    <path d="M-80 50 C-40 30 40 30 80 50 C100 60 100 80 80 90" fill="none" stroke="url(#springSteel)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M-80 120 C-40 100 40 100 80 120 C100 130 100 150 80 160" fill="none" stroke="url(#springSteel)" stroke-width="26" stroke-linecap="round"/>
+  </g>
+
+  <!-- Overlay Product Title -->
+  <g transform="translate(60, 60)">
+    <rect width="380" height="64" rx="8" fill="#24282D" stroke="#0077C8" stroke-width="1.5"/>
+    <text x="20" y="28" font-family="'Montserrat', sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">ROGERAB SUSPENSION-HEIGHT MODULATOR</text>
+    <text x="20" y="48" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#38BDF8">Distributor: Precision Auto Service • Kolhapur</text>
+  </g>
+</svg>

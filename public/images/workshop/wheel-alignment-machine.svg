@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <rect width="600" height="400" fill="#24282D"/>
+  <rect x="20" y="20" width="560" height="360" rx="8" fill="#1C2024" stroke="#333942" stroke-width="2"/>
+  
+  <g transform="translate(300, 200)">
+    <!-- Main Center Console / Cabinet -->
+    <rect x="-70" y="-30" width="140" height="150" rx="6" fill="#1E242B" stroke="#475569" stroke-width="2"/>
+    <rect x="-80" y="115" width="160" height="15" rx="3" fill="#0F172A"/>
+
+    <!-- High-Resolution Dual Screen Display Tower -->
+    <rect x="-10" y="-120" width="20" height="90" fill="#334155"/>
+    <rect x="-85" y="-130" width="170" height="90" rx="5" fill="#0A0B0C" stroke="#C5A059" stroke-width="2"/>
+    
+    <!-- Alignment Software UI on Monitor -->
+    <rect x="-78" y="-123" width="75" height="76" rx="2" fill="#1E293B"/>
+    <rect x="3" y="-123" width="75" height="76" rx="2" fill="#1E293B"/>
+    <!-- Left Dial -->
+    <circle cx="-40" cy="-85" r="22" fill="#0F172A" stroke="#10B981" stroke-width="2"/>
+    <line x1="-40" y1="-85" x2="-40" y2="-100" stroke="#10B981" stroke-width="2"/>
+    <text x="-40" y="-75" font-family="'Courier New', monospace" font-size="8" font-weight="700" fill="#10B981" text-anchor="middle">0.02°</text>
+    <!-- Right Dial -->
+    <circle cx="40" cy="-85" r="22" fill="#0F172A" stroke="#10B981" stroke-width="2"/>
+    <line x1="40" y1="-85" x2="40" y2="-100" stroke="#10B981" stroke-width="2"/>
+    <text x="40" y="-75" font-family="'Courier New', monospace" font-size="8" font-weight="700" fill="#10B981" text-anchor="middle">0.01°</text>
+
+    <!-- Crossbeam with High-Definition 3D Optical Cameras -->
+    <rect x="-190" y="-155" width="380" height="16" rx="3" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+    <!-- Left Camera Pod -->
+    <circle cx="-160" cy="-147" r="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="-160" cy="-147" r="6" fill="#38BDF8"/>
+    <!-- Right Camera Pod -->
+    <circle cx="160" cy="-147" r="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="160" cy="-147" r="6" fill="#38BDF8"/>
+
+    <!-- Keyboard & Mouse Tray -->
+    <rect x="-60" y="-20" width="120" height="10" rx="2" fill="#475569"/>
+  </g>
+
+  <!-- Title Badge -->
+  <rect x="40" y="325" width="240" height="34" rx="4" fill="#17191C" stroke="#C5A059" stroke-width="1"/>
+  <text x="54" y="347" font-family="'Montserrat', sans-serif" font-size="12" font-weight="800" fill="#E2C68A" letter-spacing="1.5">WHEEL ALIGNMENT SYSTEM</text>
+</svg>

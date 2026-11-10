@@ -1,0 +1,108 @@
+---
+import { businessData } from '../data/business';
+import { siteConfig } from '../config/site';
+---
+
+<section class="relative bg-charcoal-900 border-b border-charcoal-800 overflow-hidden py-12 sm:py-16 lg:py-24" aria-labelledby="hero-title">
+  <!-- Subtle Industrial Background Radial Glow -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-charcoal-700/40 via-charcoal-900/80 to-charcoal-950 pointer-events-none" />
+
+  <div class="container-custom relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Text & Brand Statement (Desktop: col-span-7) -->
+      <div class="lg:col-span-7 space-y-6 text-left">
+        
+        <!-- Heritage Pill Badge -->
+        <div class="inline-flex items-center gap-2">
+          <span class="badge-heritage text-xs sm:text-sm">
+            <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            SINCE 1969 • 57 YEARS OF AUTOMOTIVE EXCELLENCE
+          </span>
+        </div>
+
+        <!-- Main Headlines -->
+        <div class="space-y-2">
+          <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white leading-[1.1]">
+            PRECISION <br class="hidden sm:inline"/>
+            <span class="text-charcoal-200">AUTO SERVICE</span>
+          </h1>
+          <p class="text-base sm:text-lg lg:text-xl font-heading font-bold tracking-wide text-heritage-gold">
+            TRUSTED AUTOMOTIVE CARE SINCE 1969
+          </p>
+        </div>
+
+        <!-- Supporting Corporate Copy -->
+        <p class="text-base sm:text-lg text-charcoal-200 leading-relaxed max-w-2xl">
+          {businessData.branding.heroDescription}
+        </p>
+
+        <!-- Informational Key Indicators (Heritage, Dealerships, Distribution) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-charcoal-800">
+          <div class="p-3 rounded-md bg-charcoal-800/60 border border-charcoal-700/60">
+            <span class="text-2xl sm:text-3xl font-heading font-black text-white block">1969</span>
+            <span class="text-xs text-heritage-light font-medium uppercase tracking-wider">Established</span>
+          </div>
+          <div class="p-3 rounded-md bg-charcoal-800/60 border border-charcoal-700/60">
+            <span class="text-2xl sm:text-3xl font-heading font-black text-white block">2+</span>
+            <span class="text-xs text-heritage-light font-medium uppercase tracking-wider">Authorised Tyres</span>
+          </div>
+          <div class="p-3 rounded-md bg-charcoal-800/60 border border-charcoal-700/60 col-span-2 sm:col-span-1">
+            <span class="text-2xl sm:text-3xl font-heading font-black text-white block">Kolhapur</span>
+            <span class="text-xs text-heritage-light font-medium uppercase tracking-wider">Maharashtra</span>
+          </div>
+        </div>
+
+        <!-- Informational Navigation Links (Strictly No Booking / Shopping buttons!) -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <a
+            href={`tel:${siteConfig.phoneRaw}`}
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-heritage-light"
+            aria-label={`Call Precision Auto Service at ${siteConfig.phone}`}
+          >
+            <svg class="w-4 h-4 text-charcoal-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>CALL {siteConfig.phone}</span>
+          </a>
+
+          <a
+            href="/services"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-heading font-bold tracking-wider text-white bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 hover:border-charcoal-600 transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-charcoal-500"
+          >
+            <span>VIEW OUR SERVICES</span>
+            <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Representation (Desktop: col-span-5) -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-xl overflow-hidden border border-charcoal-700/80 shadow-2xl bg-charcoal-950 aspect-[4/3] sm:aspect-[16/11]">
+          <img
+            src="/images/hero/hero-automotive.svg"
+            alt="Precision Auto Service modern workshop bay and automotive care facilities"
+            width="1000"
+            height="700"
+            fetchpriority="high"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-charcoal-900/90 backdrop-blur-sm border border-charcoal-700 flex items-center justify-between text-xs">
+            <span class="font-heading font-bold text-white tracking-wider">
+              PRECISION WORKSHOP INFRASTRUCTURE
+            </span>
+            <span class="text-heritage-gold font-bold">
+              SINCE 1969
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

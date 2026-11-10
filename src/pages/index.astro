@@ -1,0 +1,330 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import BrandCard from '../components/BrandCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import { servicesData } from '../data/services';
+import { brandsData } from '../data/brands';
+import { productsData } from '../data/products';
+import { workshopEquipment } from '../data/workshop';
+import { galleryData } from '../data/gallery';
+import { businessData } from '../data/business';
+
+const pageTitle = "Precision Auto Service | Automobile Services in Kolhapur Since 1969";
+const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Serving the automotive industry since 1969. Authorised Goodyear & Continental tyre dealer, distributor for IFTEX & ROGERAB products.";
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <!-- Hero Section -->
+  <Hero />
+
+  <!-- Heritage Section: Since 1969 -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="heritage-heading">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        
+        <!-- Big Stat Block (lg:col-span-5) -->
+        <div class="lg:col-span-5">
+          <div class="card-dark p-8 sm:p-10 border-heritage-gold/30 bg-gradient-to-br from-charcoal-800 to-charcoal-950 relative overflow-hidden">
+            <!-- Background Decorative Year Watermark -->
+            <div class="absolute -right-6 -bottom-8 text-8xl sm:text-9xl font-heading font-black text-white/5 select-none pointer-events-none">
+              1969
+            </div>
+
+            <span class="badge-heritage mb-4">
+              HERITAGE &amp; CREDIBILITY
+            </span>
+
+            <div class="space-y-2">
+              <span class="text-5xl sm:text-6xl lg:text-7xl font-heading font-black text-heritage-gold block tracking-tight">
+                1969
+              </span>
+              <p class="text-lg sm:text-xl font-heading font-bold text-white tracking-wide">
+                57 YEARS OF AUTOMOTIVE EXPERIENCE
+              </p>
+            </div>
+
+            <p class="mt-6 text-sm text-charcoal-200 leading-relaxed">
+              Founded in 1969, Precision Auto Service has stood the test of time, delivering consistent technical standards, genuine automotive components, and established workshop practices to Kolhapur's motoring community.
+            </p>
+
+            <div class="mt-8 pt-6 border-t border-charcoal-700/80 grid grid-cols-2 gap-4">
+              <div>
+                <span class="text-xs text-charcoal-400 uppercase tracking-wider block font-semibold">ESTABLISHED</span>
+                <span class="text-base font-bold text-white">Year 1969</span>
+              </div>
+              <div>
+                <span class="text-xs text-charcoal-400 uppercase tracking-wider block font-semibold">LOCATION</span>
+                <span class="text-base font-bold text-white">Kolhapur, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heritage Narrative (lg:col-span-7) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs sm:text-sm font-heading font-bold text-heritage-gold uppercase tracking-widest block">
+              HERITAGE &amp; CREDIBILITY
+            </span>
+            <h2 id="heritage-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white leading-tight">
+              {businessData.branding.heritageTitle}
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-charcoal-200 leading-relaxed">
+            {businessData.branding.heritageText}
+          </p>
+
+          <p class="text-sm sm:text-base text-charcoal-300 leading-relaxed">
+            Over more than five decades, automotive engineering has evolved dramatically—from carburettors and bias-ply tyres to electronic multi-point fuel injection, advanced suspension systems, and radial compounds. Precision Auto Service has continuously evolved alongside the automobile industry, combining mechanical experience with modern diagnostic equipment.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="flex items-start gap-3 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
+              <svg class="w-5 h-5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <div>
+                <h3 class="text-sm font-heading font-bold text-white">Authorised Associations</h3>
+                <p class="text-xs text-charcoal-300 mt-1">Official tyre dealerships with Goodyear and Continental.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
+              <svg class="w-5 h-5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m4.93 4.93 4.24 4.24"/>
+                <path d="m14.83 9.17 4.24-4.24"/>
+                <path d="m14.83 14.83 4.24 4.24"/>
+                <path d="m9.17 14.83-4.24 4.24"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <div>
+                <h3 class="text-sm font-heading font-bold text-white">Automotive Distribution</h3>
+                <p class="text-xs text-charcoal-300 mt-1">Distributor for IFTEX fuel additives and ROGERAB modulators.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a
+              href="/about-us"
+              class="inline-flex items-center gap-2 text-xs font-heading font-bold tracking-wider text-heritage-gold hover:text-heritage-light transition-colors focus:outline-none"
+            >
+              <span>READ OUR COMPLETE BUSINESS PROFILE</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview Grid (7 Service Cards) -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="services-overview-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="WORKSHOP CAPABILITIES"
+        title="OUR AUTOMOTIVE SERVICES"
+        subtitle="Specialised car care, computerised chassis geometry, tyre fitment, and maintenance services performed with professional equipment."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {servicesData.map((service) => (
+          <ServiceCard service={service} />
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="/services"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-white bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 transition-colors min-h-[44px]"
+        >
+          <span>EXPLORE COMPLETE SERVICE SPECIFICATIONS</span>
+          <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Associations Section (Goodyear, Continental, IFTEX, ROGERAB) -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="brands-overview-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="MANUFACTURER PARTNERSHIPS"
+        title="OUR AUTOMOTIVE BRAND ASSOCIATIONS"
+        subtitle="Precision Auto Service proudly represents established global tyre manufacturers and specialised automotive chemical brands."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {brandsData.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+
+      <div class="mt-12 p-6 rounded-lg bg-charcoal-900 border border-charcoal-800 text-center max-w-3xl mx-auto text-xs text-charcoal-300">
+        <p>
+          All tyre products and automotive chemicals represented through Precision Auto Service are sourced directly from authorised channels. All manufacturer trademarks and logos remain the property of their respective holders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automotive Products Spotlight (IFTEX & ROGERAB) -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="products-overview-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="PRODUCT DISTRIBUTION"
+        title="AUTOMOTIVE PRODUCTS AND SOLUTIONS"
+        subtitle="Genuine fuel-system treatments and suspension enhancements represented and distributed through Precision Auto Service in Kolhapur."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {productsData.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="/products"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-white bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 transition-colors min-h-[44px]"
+        >
+          <span>VIEW DETAILED PRODUCT SPECIFICATIONS</span>
+          <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop Infrastructure Preview -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="workshop-preview-heading">
+    <div class="container-custom">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div class="max-w-2xl">
+          <span class="badge-heritage mb-3 inline-flex">INFRASTRUCTURE &amp; MACHINERY</span>
+          <h2 id="workshop-preview-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white">
+            OUR WORKSHOP AND FACILITIES
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-charcoal-200">
+            Equipped with professional two-post lifts, computerized optical wheel alignment, high-speed dynamic wheel balancers, and dedicated pneumatic systems.
+          </p>
+        </div>
+        <div class="mt-6 md:mt-0">
+          <a
+            href="/workshop"
+            class="inline-flex items-center gap-1.5 text-xs font-heading font-bold tracking-wider text-heritage-gold hover:text-heritage-light transition-colors"
+          >
+            <span>FULL WORKSHOP TOUR</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {workshopEquipment.slice(0, 3).map((item) => (
+          <div class="card-dark p-5 flex flex-col group">
+            <div class="w-full aspect-[16/10] bg-charcoal-950 rounded-md overflow-hidden border border-charcoal-700 mb-4">
+              <img
+                src={item.image}
+                alt={item.name}
+                width="600"
+                height="375"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <span class="text-[10px] font-heading font-bold text-heritage-gold uppercase tracking-wider mb-1">
+              {item.category}
+            </span>
+            <h3 class="text-base font-heading font-bold text-white mb-2">
+              {item.name}
+            </h3>
+            <p class="text-xs text-charcoal-300 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Preview -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="gallery-preview-heading">
+    <div class="container-custom">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div class="max-w-2xl">
+          <span class="badge-heritage mb-3 inline-flex">VISUAL RECORD</span>
+          <h2 id="gallery-preview-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white">
+            A GLIMPSE OF PRECISION AUTO SERVICE
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-charcoal-200">
+            A curated photographic showcase of our workshop machinery, tyre dealerships, vehicle maintenance bays, and distributed automotive products.
+          </p>
+        </div>
+        <div class="mt-6 md:mt-0">
+          <a
+            href="/gallery"
+            class="inline-flex items-center gap-1.5 text-xs font-heading font-bold tracking-wider text-heritage-gold hover:text-heritage-light transition-colors"
+          >
+            <span>VIEW ALL PHOTOGRAPHS</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        {galleryData.slice(0, 4).map((item) => (
+          <div class="card-dark overflow-hidden group">
+            <div class="w-full aspect-square bg-charcoal-950 overflow-hidden relative">
+              <img
+                src={item.image}
+                alt={item.alt}
+                width="400"
+                height="400"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+                <span class="text-[10px] font-heading font-bold text-heritage-gold uppercase">
+                  {item.categoryLabel}
+                </span>
+                <p class="text-xs text-white font-semibold">
+                  {item.title}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Contact Information Section -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950" aria-labelledby="contact-section-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="GET IN TOUCH"
+        title="BUSINESS CONTACT INFORMATION"
+        subtitle="Precision Auto Service is located in Kolhapur, Maharashtra. Reach out directly via telephone or email for information regarding our services, tyres, or distributed products."
+      />
+
+      <ContactDetails />
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <rect width="600" height="400" fill="#24282D"/>
+  <rect x="20" y="20" width="560" height="360" rx="8" fill="#1C2024" stroke="#333942" stroke-width="2"/>
+  
+  <g transform="translate(300, 200)">
+    <!-- Horizontal Air Tank Cylinder -->
+    <rect x="-140" y="-10" width="280" height="110" rx="40" fill="#1E3A8A" stroke="#3B82F6" stroke-width="3"/>
+    
+    <!-- Heavy Support Legs & Wheels -->
+    <rect x="-100" y="95" width="20" height="30" fill="#0F172A"/>
+    <circle cx="80" cy="115" r="26" fill="#111315" stroke="#475569" stroke-width="4"/>
+    <circle cx="80" cy="115" r="10" fill="#94A3B8"/>
+
+    <!-- Cast-Iron Compressor Pump Head & Cooling Fins -->
+    <rect x="-80" y="-115" width="70" height="90" rx="6" fill="#334155" stroke="#64748B" stroke-width="2"/>
+    <line x1="-80" y1="-100" x2="-10" y2="-100" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="-80" y1="-85" x2="-10" y2="-85" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="-80" y1="-70" x2="-10" y2="-70" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="-80" y1="-55" x2="-10" y2="-55" stroke="#94A3B8" stroke-width="2"/>
+
+    <!-- Electric Motor -->
+    <rect x="20" y="-100" width="85" height="75" rx="8" fill="#17191C" stroke="#475569" stroke-width="2"/>
+
+    <!-- Belt Guard Housing & Pulley -->
+    <ellipse cx="-5" cy="-70" rx="45" ry="35" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 3"/>
+
+    <!-- Pressure Gauge on Tank Top -->
+    <circle cx="-110" cy="-35" r="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+    <line x1="-110" y1="-35" x2="-104" y2="-44" stroke="#EF4444" stroke-width="2"/>
+  </g>
+
+  <!-- Title Badge -->
+  <rect x="40" y="325" width="240" height="34" rx="4" fill="#17191C" stroke="#C5A059" stroke-width="1"/>
+  <text x="54" y="347" font-family="'Montserrat', sans-serif" font-size="12" font-weight="800" fill="#E2C68A" letter-spacing="1.5">HEAVY-DUTY AIR COMPRESSOR</text>
+</svg>

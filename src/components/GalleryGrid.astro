@@ -1,0 +1,104 @@
+---
+import { galleryData, galleryCategories } from '../data/gallery';
+
+interface Props {
+  initialFilter?: string;
+  limit?: number;
+}
+
+const { initialFilter = 'all', limit } = Astro.props;
+const items = limit ? galleryData.slice(0, limit) : galleryData;
+---
+
+<div class="gallery-component">
+  <!-- Interactive Category Filter Buttons -->
+  {!limit && (
+    <div class="flex items-center justify-center flex-wrap gap-2 mb-10" role="tablist" aria-label="Gallery Categories">
+      {galleryCategories.map((cat) => (
+        <button
+          type="button"
+          class={`gallery-filter-btn px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wider transition-all min-h-[44px] ${
+            cat.id === initialFilter
+              ? 'bg-heritage-gold text-charcoal-950 shadow-md'
+              : 'bg-charcoal-800 text-charcoal-200 hover:text-white hover:bg-charcoal-700'
+          }`}
+          data-filter={cat.id}
+          role="tab"
+          aria-selected={cat.id === initialFilter ? 'true' : 'false'}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <!-- Gallery Grid (1-col on small mobile, 2-col on tablet/mobile-landscape, 3-col on desktop) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="gallery-grid">
+    {items.map((item) => (
+      <figure
+        class="gallery-item card-dark overflow-hidden flex flex-col group transition-all duration-300"
+        data-category={item.category}
+      >
+        <div class="relative w-full aspect-[4/3] bg-charcoal-950 overflow-hidden border-b border-charcoal-700">
+          <img
+            src={item.image}
+            alt={item.alt}
+            width="600"
+            height="450"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div class="absolute top-3 left-3">
+            <span class="badge-heritage text-[10px] bg-charcoal-900/90 backdrop-blur-sm">
+              {item.categoryLabel}
+            </span>
+          </div>
+        </div>
+
+        <figcaption class="p-5 flex flex-col flex-grow">
+          <h3 class="text-base sm:text-lg font-heading font-bold text-white group-hover:text-heritage-gold transition-colors">
+            {item.title}
+          </h3>
+          <p class="mt-2 text-xs text-charcoal-300 leading-relaxed">
+            {item.caption}
+          </p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Pure JavaScript, zero-dependency client filter for gallery categories
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-item');
+
+  if (filterButtons.length && galleryItems.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+
+        // Update button styles
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-heritage-gold', 'text-charcoal-950', 'shadow-md');
+          b.classList.add('bg-charcoal-800', 'text-charcoal-200');
+          b.setAttribute('aria-selected', 'false');
+        });
+
+        btn.classList.add('bg-heritage-gold', 'text-charcoal-950', 'shadow-md');
+        btn.classList.remove('bg-charcoal-800', 'text-charcoal-200');
+        btn.setAttribute('aria-selected', 'true');
+
+        // Filter items
+        galleryItems.forEach((item) => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+</script>
