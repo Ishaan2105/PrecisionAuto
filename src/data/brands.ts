@@ -67,12 +67,12 @@ export const brandsData: BrandItem[] = [
     heroImage: '/images/iftex/iftex-range.png',
     summary: 'Specialised automotive fuel-system treatments formulated for petrol and diesel engines to maintain combustion health.',
     description: [
-      'Precision Auto Service is a distributor for IFTEX Oil & Chemicals Limited, offering dedicated fuel-system additives including IFTEX Clean System G (for petrol engines) and IFTEX Clean System D (for diesel engines).',
+      'Precision Auto Service is a distributor for IFTEX Oil & Chemicals Limited, offering dedicated fuel-system additives including IFTEX Clean System G (for petrol engines), IFTEX Clean System D (for diesel engines), and IFTEX Clean System 2/3 (for 2-wheelers and 3-wheelers).',
       'Over time, carbon residues and impurities accumulate in automotive fuel injectors, intake valves, and combustion chambers. IFTEX fuel-system additives are engineered to keep fuel delivery systems clean and free of deposits.',
       'Represented through Precision Auto Service in Kolhapur, these verified formulations support consistent engine response, smooth idling, and clean combustion.'
     ],
     features: [
-      'Genuine IFTEX System G & System D availability',
+      'Genuine IFTEX System G, System D & System 2/3 availability',
       'Formulations designed for Indian fuel conditions',
       'Injector and valve deposit prevention',
       'Distributor association through Precision Auto Service'

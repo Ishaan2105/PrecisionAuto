@@ -66,7 +66,7 @@ export const galleryData: GalleryItem[] = [
   },
   {
     id: 'gal-6',
-    title: 'IFTEX Clean System G & System D',
+    title: 'IFTEX Clean System G, System D & System 2/3',
     category: 'products',
     categoryLabel: 'Automotive Products',
     image: '/images/iftex/iftex-range.png',
