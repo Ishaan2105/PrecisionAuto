@@ -17,61 +17,17 @@ const activePath = normalize(currentPath);
 ---
 
 <header class="site-header sticky top-0 z-50 bg-charcoal-900/95 backdrop-blur-md border-b border-charcoal-700/80 transition-all duration-200">
-  <!-- Top Utility Bar (Informational Contact Access) -->
-  <div class="bg-charcoal-950/80 border-b border-charcoal-800 text-xs py-1.5 px-4 hidden md:block">
-    <div class="container-custom flex justify-between items-center text-charcoal-200">
-      <div class="flex items-center gap-6">
-        <span class="flex items-center gap-1.5 text-heritage-light font-medium">
-          <svg class="w-3.5 h-3.5 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-          Automobile Service Centre &amp; Product Distribution Since 1969
-        </span>
-        <span class="text-charcoal-400">|</span>
-        <span class="text-charcoal-300">Kolhapur, Maharashtra, India</span>
-      </div>
-      
-      <div class="flex items-center gap-5">
-        <a 
-          href={`tel:${siteConfig.phoneRaw}`} 
-          class="flex items-center gap-1.5 text-white hover:text-heritage-gold transition-colors font-medium focus:outline-none focus:text-heritage-gold"
-          aria-label={`Call Precision Auto Service at ${siteConfig.phone}`}
-        >
-          <svg class="w-3.5 h-3.5 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span>{siteConfig.phone}</span>
-        </a>
-        <a 
-          href={siteConfig.instagram} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="flex items-center gap-1.5 text-charcoal-200 hover:text-white transition-colors focus:outline-none focus:text-heritage-gold"
-          aria-label="Precision Auto Service on Instagram"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-          </svg>
-          <span>{siteConfig.instagramHandle}</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- Main Navigation Row -->
   <div class="container-custom">
     <div class="flex items-center justify-between h-20 sm:h-22">
-      <!-- Business Brand Identity / Logo -->
-      <a href="/" class="flex items-center gap-3 group focus:outline-none" aria-label="Precision Auto Service Home">
+      <!-- Business Brand Identity / Full Logo Photo -->
+      <a href="/" class="flex items-center group focus:outline-none" aria-label="Precision Auto Service Home">
         <img 
-          src="/images/logo/precision-logo-brand.png" 
+          src="/images/logo/precision-logo.jpeg" 
           alt="Precision Auto Service - Since 1969" 
-          width="355" 
+          width="763" 
           height="145" 
-          class="h-12 sm:h-14 w-auto object-contain rounded"
+          class="h-11 sm:h-13 lg:h-14 w-auto object-contain rounded"
         />
       </a>
 
@@ -97,20 +53,6 @@ const activePath = normalize(currentPath);
           );
         })}
       </nav>
-
-      <!-- Right Header Actions (Phone Direct Dial Button) -->
-      <div class="hidden lg:flex items-center pl-3">
-        <a
-          href={`tel:${siteConfig.phoneRaw}`}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-heading font-bold tracking-wider text-charcoal-900 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[44px] focus:outline-none focus:ring-2 focus:ring-heritage-light"
-          aria-label={`Call direct: ${siteConfig.phone}`}
-        >
-          <svg class="w-4 h-4 text-charcoal-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span>{siteConfig.phone}</span>
-        </a>
-      </div>
 
       <!-- Mobile Hamburger Button -->
       <div class="flex items-center gap-2 lg:hidden">
