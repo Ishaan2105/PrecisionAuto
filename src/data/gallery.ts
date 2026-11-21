@@ -69,7 +69,7 @@ export const galleryData: GalleryItem[] = [
     title: 'IFTEX Clean System G, System D & System 2/3',
     category: 'products',
     categoryLabel: 'Automotive Products',
-    image: '/images/iftex/iftex-range.png',
+    image: '/images/iftex/iftex-range2.jpeg',
     alt: 'IFTEX Clean System G, System D, System G+, and System D+ fuel-system additives bottles lineup',
     caption: 'IFTEX fuel treatment products distributed through Precision Auto Service.',
   },

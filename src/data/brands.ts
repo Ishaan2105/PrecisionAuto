@@ -64,7 +64,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Authorised Distributor for IFTEX Products',
     relationshipBadge: 'AUTHORISED DISTRIBUTOR',
     logo: '/images/brands/iftex-logo.png',
-    heroImage: '/images/iftex/iftex-range.png',
+    heroImage: '/images/iftex/iftex-range2.jpeg',
     summary: 'Specialised automotive fuel-system treatments formulated for petrol and diesel engines to maintain combustion health.',
     description: [
       'Precision Auto Service is a distributor for IFTEX Oil & Chemicals Limited, offering dedicated fuel-system additives including IFTEX Clean System G (for petrol engines), IFTEX Clean System D (for diesel engines), and IFTEX Clean System 2/3 (for 2-wheelers and 3-wheelers).',
