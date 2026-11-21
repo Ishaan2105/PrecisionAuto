@@ -129,3 +129,4 @@ export const servicesData: ServiceItem[] = [
     image: '/images/services/car-detailing.svg',
   },
 ];
+

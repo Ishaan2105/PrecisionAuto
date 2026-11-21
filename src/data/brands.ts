@@ -20,7 +20,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Authorised Goodyear Tyre Dealer',
     relationshipBadge: 'AUTHORISED DEALER',
     logo: '/images/brands/goodyear-logo.svg',
-    heroImage: '/images/tyres/goodyear-tyres.svg',
+    heroImage: '/images/tyres/goodyear-tyres.png',
     summary: 'Global pioneer in tyre engineering, offering proven safety, wet traction, and durability across automotive segments.',
     description: [
       'Precision Auto Service is an Authorised Goodyear Tyre Dealer in Kolhapur, presenting vehicle owners with trusted tyre engineering developed over a century of global innovation.',
@@ -42,7 +42,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Continental Tyres Dealership',
     relationshipBadge: 'DEALERSHIP PARTNER',
     logo: '/images/brands/continental-logo.svg',
-    heroImage: '/images/tyres/continental-tyres.svg',
+    heroImage: '/images/tyres/continental-tyres.png',
     summary: 'German engineering excellence delivering precision handling, short braking distances, and premium driving comfort.',
     description: [
       'Precision Auto Service has expanded its tyre portfolio by partnering with Continental Tyres, bringing world-renowned German automotive tyre technology to Kolhapur.',
@@ -64,15 +64,15 @@ export const brandsData: BrandItem[] = [
     relationship: 'Authorised Distributor for IFTEX Products',
     relationshipBadge: 'AUTHORISED DISTRIBUTOR',
     logo: '/images/brands/iftex-logo.svg',
-    heroImage: '/images/iftex/iftex-range.svg',
+    heroImage: '/images/iftex/iftex-range.png',
     summary: 'Specialised automotive fuel-system treatments formulated for petrol and diesel engines to maintain combustion health.',
     description: [
-      'Precision Auto Service is a distributor for IFTEX Oil & Chemicals Limited, offering dedicated fuel-system additives including IFTEX System G+ (for petrol engines) and IFTEX System D+ (for diesel engines).',
+      'Precision Auto Service is a distributor for IFTEX Oil & Chemicals Limited, offering dedicated fuel-system additives including IFTEX Clean System G (for petrol engines) and IFTEX Clean System D (for diesel engines).',
       'Over time, carbon residues and impurities accumulate in automotive fuel injectors, intake valves, and combustion chambers. IFTEX fuel-system additives are engineered to keep fuel delivery systems clean and free of deposits.',
       'Represented through Precision Auto Service in Kolhapur, these verified formulations support consistent engine response, smooth idling, and clean combustion.'
     ],
     features: [
-      'Genuine IFTEX System G+ & System D+ availability',
+      'Genuine IFTEX System G & System D availability',
       'Formulations designed for Indian fuel conditions',
       'Injector and valve deposit prevention',
       'Distributor association through Precision Auto Service'
@@ -86,7 +86,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Distributor of ROGERAB Suspension-Height Modulators',
     relationshipBadge: 'AUTHORISED DISTRIBUTOR',
     logo: '/images/brands/rogerab-logo.svg',
-    heroImage: '/images/rogerab/rogerab-product.svg',
+    heroImage: '/images/rogerab/rogerab-modulator.jpg',
     summary: 'Engineered coil spring buffer systems designed to enhance suspension stability, cushion road shocks, and prevent vehicle bottoming.',
     description: [
       'Precision Auto Service represents ROGER MOTORS as a distributor for ROGERAB Suspension-Height Modulators.',

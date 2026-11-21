@@ -91,3 +91,4 @@ export const workshopEquipment: EquipmentItem[] = [
     status: 'Operational',
   },
 ];
+

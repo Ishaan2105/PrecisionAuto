@@ -63,3 +63,4 @@ export const businessData: BusinessConfig = {
     heritageText: 'Precision Auto Service has been part of the automotive service industry since 1969. Built on a long-standing commitment to automotive care, the business continues to provide vehicle servicing, tyre-related services, and automotive product solutions in Kolhapur.',
   },
 };
+

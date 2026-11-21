@@ -16,7 +16,7 @@ const {
   title,
   description = siteConfig.description,
   canonicalPath = Astro.url.pathname,
-  image = '/images/logo/precision-logo.svg',
+  image = '/images/logo/precision-logo-brand.png',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).href;
@@ -30,7 +30,7 @@ const schemaOrgData = {
   "description": businessData.branding.heroDescription,
   "foundingDate": "1969",
   "url": siteConfig.siteUrl,
-  "logo": new URL("/images/logo/precision-logo.svg", siteConfig.siteUrl).href,
+  "logo": new URL("/images/logo/precision-logo-brand.png", siteConfig.siteUrl).href,
   "image": ogImageUrl,
   "telephone": siteConfig.phoneRaw,
   "email": siteConfig.email,
@@ -52,7 +52,8 @@ const schemaOrgData = {
     "Car Detailing",
     "Goodyear Tyres",
     "Continental Tyres",
-    "IFTEX Automotive Products",
+    "IFTEX Clean System G",
+    "IFTEX Clean System D",
     "ROGERAB Suspension Modulators"
   ],
   "priceRange": "$$"
@@ -105,3 +106,4 @@ const schemaOrgData = {
     <Footer />
   </body>
 </html>
+

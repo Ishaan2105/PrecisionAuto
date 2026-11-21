@@ -33,3 +33,4 @@ export const siteConfig = {
   instagram: 'https://instagram.com/precisionautokop',
   instagramHandle: '@precisionautokop',
 };
+

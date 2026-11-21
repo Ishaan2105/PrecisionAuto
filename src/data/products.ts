@@ -14,50 +14,53 @@ export interface ProductItem {
 
 export const productsData: ProductItem[] = [
   {
-    id: 'iftex-system-g-plus',
-    name: 'IFTEX System G+',
+    id: 'iftex-system-g',
+    name: 'IFTEX Clean System G',
     brand: 'IFTEX OIL & CHEMICALS LIMITED',
     category: 'Petrol Fuel-System Treatment',
-    suitableFor: 'Petrol-Powered Passenger Vehicles',
-    image: '/images/iftex/iftex-system-g-plus.svg',
-    badge: 'PETROL ENGINES',
-    shortDescription: 'Advanced multifunctional fuel additive formulated to clean and protect petrol engine injectors and intake valves.',
+    suitableFor: 'Petrol Engines (Carburettor, MPFi & E10 / E20 Petrol Blends)',
+    image: '/images/iftex/iftex-system-g.jpeg',
+    badge: 'GENERATION 5 PETROL ADDITIVE',
+    shortDescription: 'Advanced multifunctional petrol additive formulated to clean fuel injectors, carburettors, and intake valves.',
     overview: [
-      'IFTEX System G+ is a specialised petrol fuel treatment developed by IFTEX Oil & Chemicals Limited. Regular automotive driving conditions often lead to carbon deposits accumulating on fuel injectors, intake valves, and combustion chambers.',
-      'System G+ works to keep the entire fuel induction system clean, preventing harmful deposit formation, promoting uniform spray patterns, and assisting in maintaining factory engine responsiveness.',
-      'Represented and distributed through Precision Auto Service in Kolhapur as genuine manufacturer-packaged supply.'
+      'IFTEX Clean System G is a specialised Generation 5 petrol additive developed by IFTEX Oil & Chemicals Limited to keep fuel induction systems clean and free of deposits.',
+      'Regular driving causes carbon residues to accumulate on fuel injectors and intake valves. System G works actively to clean fuel injectors and carburettors, enhance engine performance, clean deposits on intake valves and combustion chambers, keep inlet manifolds clean, reduce internal friction, and protect the fuel system against corrosion. It is fully compatible with modern E10 and E20 petrol blends.',
+      'Distributed through Precision Auto Service in Kolhapur in genuine manufacturer-sealed bottles. Noticeable performance difference in two tank fills.'
     ],
     features: [
-      'Specially formulated for petrol fuel delivery systems',
-      'Helps prevent and remove carbon deposits on fuel injectors',
-      'Assists in maintaining smooth engine idling and acceleration',
-      'Supports fuel atomization and clean combustion',
-      'Genuine manufacturer-packaged product'
+      'Cleans fuel injectors & carburettor',
+      'Enhances fuel engine performance',
+      'Cleans deposits on intake valves & combustion chamber',
+      'Keeps inlet & manifold clean',
+      'Reduces friction & prevents fuel system corrosion',
+      'Suitable for modern E10 / E20 petrol',
+      'Feel the difference in 2 tank fills'
     ],
-    manufacturerStatement: 'Manufactured by IFTEX Oil & Chemicals Limited. Formulated for automotive petrol engines.',
+    manufacturerStatement: 'Manufactured by IFTEX Oil & Chemicals Limited. Clean System G Generation 5 Petrol Additive.',
   },
   {
-    id: 'iftex-system-d-plus',
-    name: 'IFTEX System D+',
+    id: 'iftex-system-d',
+    name: 'IFTEX Clean System D',
     brand: 'IFTEX OIL & CHEMICALS LIMITED',
     category: 'Diesel Fuel-System Treatment',
-    suitableFor: 'Diesel-Powered Passenger & Commercial Vehicles',
-    image: '/images/iftex/iftex-system-d-plus.svg',
-    badge: 'DIESEL ENGINES',
-    shortDescription: 'Heavy-duty diesel fuel conditioner engineered to clean common-rail injectors and safeguard diesel fuel systems.',
+    suitableFor: 'Diesel-Powered Passenger Cars, SUVs & Commercial Vehicles',
+    image: '/images/iftex/iftex-system-d.png',
+    badge: 'DIESEL SYSTEM CLEANER & ADDITIVE',
+    shortDescription: 'Engineered diesel fuel conditioner and system cleaner designed to clean injectors, protect common rail systems, and ensure smooth running.',
     overview: [
-      'IFTEX System D+ is an engineered diesel fuel conditioner from IFTEX Oil & Chemicals Limited, designed to address the specific demands of modern high-pressure common-rail and conventional diesel injection systems.',
-      'Diesel fuels are susceptible to waxing, moisture intrusion, and injector fouling. System D+ helps maintain injector nozzle cleanliness, protects against corrosion, and promotes consistent fuel atomisation.',
-      'Available through Precision Auto Service in Kolhapur for private and fleet diesel automobile maintenance.'
+      'IFTEX Clean System D is an engineered diesel fuel conditioner and system cleaner from IFTEX Oil & Chemicals Limited, designed to address the specific demands of modern high-pressure common-rail and conventional diesel injection systems.',
+      'System D cleans, protects, and improves diesel engine performance. It prevents injector fouling, removes carbon deposits, promotes smoother running, protects high-precision fuel pump components, and supports better fuel atomisation and cleaner combustion.',
+      'Distributed through Precision Auto Service in Kolhapur as genuine manufacturer-sealed supply. For the difference in two tank fulls.'
     ],
     features: [
-      'Formulated specifically for high-pressure diesel injection systems',
-      'Aids in keeping diesel injector nozzles clean of carbon residues',
-      'Provides lubricity support to high-precision fuel pump components',
-      'Supports efficient fuel delivery and combustion stability',
-      'Genuine sealed manufacturer containers'
+      'Cleans, protects & improves performance',
+      'Cleans complete fuel system & injector nozzles',
+      'Supports better combustion & fuel atomisation',
+      'Delivers smoother engine ride & idling stability',
+      'Safeguards high-pressure common rail fuel components',
+      'For the difference in 2 tank fulls'
     ],
-    manufacturerStatement: 'Manufactured by IFTEX Oil & Chemicals Limited. Formulated for automotive diesel engines.',
+    manufacturerStatement: 'Manufactured by IFTEX Oil & Chemicals Limited. Diesel System Cleaner & Additive.',
   },
   {
     id: 'rogerab-suspension-modulator',
@@ -65,7 +68,7 @@ export const productsData: ProductItem[] = [
     brand: 'ROGER MOTORS',
     category: 'Suspension Buffer & Spring Damper',
     suitableFor: 'Coil Spring Suspension Systems',
-    image: '/images/rogerab/rogerab-modulator.svg',
+    image: '/images/rogerab/rogerab-modulator.jpg',
     badge: 'SUSPENSION ENHANCEMENT',
     shortDescription: 'Engineered urethane coil spring cushion designed to stabilize ride height and reduce suspension bottoming.',
     overview: [
