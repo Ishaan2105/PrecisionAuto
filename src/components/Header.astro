@@ -19,26 +19,26 @@ const activePath = normalize(currentPath);
 <header class="site-header sticky top-0 z-50 bg-charcoal-900/95 backdrop-blur-md border-b border-charcoal-700/80 transition-all duration-200">
   <!-- Main Navigation Row -->
   <div class="container-custom">
-    <div class="flex items-center justify-between h-20 sm:h-22">
+    <div class="flex items-center justify-between h-20 sm:h-22 gap-4">
       <!-- Business Brand Identity / Full Logo Photo -->
-      <a href="/" class="flex items-center group focus:outline-none" aria-label="Precision Auto Service Home">
+      <a href="/" class="flex items-center shrink-0 mr-2 xl:mr-6 group focus:outline-none" aria-label="Precision Auto Service Home">
         <img 
           src="/images/logo/precision-logo.jpeg" 
           alt="Precision Auto Service - Since 1969" 
           width="763" 
           height="145" 
-          class="h-11 sm:h-13 lg:h-14 w-auto object-contain rounded"
+          class="h-10 sm:h-11 lg:h-10 xl:h-12 w-auto object-contain rounded"
         />
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center justify-end gap-1 xl:gap-2 ml-auto" aria-label="Primary Navigation">
         {navItems.map((item) => {
           const isCurrent = activePath === normalize(item.href);
           return (
             <a
               href={item.href}
-              class={`px-3 py-2 text-xs xl:text-sm font-heading font-bold tracking-wider rounded-md transition-colors relative min-h-[44px] flex items-center ${
+              class={`whitespace-nowrap px-2 py-1.5 xl:px-3 xl:py-2 text-[11px] xl:text-xs 2xl:text-sm font-heading font-bold tracking-wider rounded-md transition-colors relative min-h-[40px] xl:min-h-[44px] flex items-center justify-center ${
                 isCurrent
                   ? 'text-heritage-gold bg-charcoal-800'
                   : 'text-charcoal-200 hover:text-white hover:bg-charcoal-800/60'
@@ -47,7 +47,7 @@ const activePath = normalize(currentPath);
             >
               {item.title}
               {isCurrent && (
-                <span class="absolute bottom-1.5 left-3 right-3 h-0.5 bg-heritage-gold rounded-full" />
+                <span class="absolute bottom-1 left-2 right-2 xl:left-3 xl:right-3 h-0.5 bg-heritage-gold rounded-full" />
               )}
             </a>
           );
