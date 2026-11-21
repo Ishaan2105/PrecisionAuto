@@ -194,14 +194,14 @@ const pageDescription = "Learn about the heritage, business philosophy, workshop
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {brandsData.map((brand) => (
           <div class="card-dark p-6 text-center flex flex-col items-center">
-            <div class="px-4 py-2 bg-white rounded-lg shadow-sm flex items-center justify-center w-full h-14 mb-4">
+            <div class="w-full max-w-[220px] h-14 bg-white rounded-lg border-2 border-white shadow-sm overflow-hidden flex items-center justify-center mb-4 mx-auto">
               <img
                 src={brand.logo}
                 alt={brand.name}
-                width="200"
-                height="55"
+                width="220"
+                height="56"
                 loading="lazy"
-                class="max-h-10 max-w-full object-contain mx-auto"
+                class={`w-full h-full ${brand.id === 'continental' ? 'object-cover' : 'object-contain p-1'}`}
               />
             </div>
             <span class="badge-heritage text-[10px] mb-2">
