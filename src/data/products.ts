@@ -68,7 +68,7 @@ export const productsData: ProductItem[] = [
     brand: 'ROGER MOTORS',
     category: 'Suspension Buffer & Spring Damper',
     suitableFor: 'Coil Spring Suspension Systems',
-    image: '/images/rogerab/rogerab-modulator.jpg',
+    image: '/images/rogerab/rogerab-product.jpg',
     badge: 'SUSPENSION ENHANCEMENT',
     shortDescription: 'Engineered urethane coil spring cushion designed to stabilize ride height and reduce suspension bottoming.',
     overview: [

@@ -291,12 +291,12 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         {galleryData.slice(0, 4).map((item) => (
           <div class="card-dark overflow-hidden group">
-            <div class="w-full aspect-square bg-charcoal-950 overflow-hidden relative">
+            <div class="w-full aspect-[16/10] bg-charcoal-950 overflow-hidden relative flex items-center justify-center">
               <img
                 src={item.image}
                 alt={item.alt}
-                width="400"
-                height="400"
+                width="600"
+                height="375"
                 loading="lazy"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
