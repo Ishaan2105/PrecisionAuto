@@ -63,6 +63,30 @@ export const productsData: ProductItem[] = [
     manufacturerStatement: 'Manufactured by IFTEX Oil & Chemicals Limited. Diesel System Cleaner & Additive.',
   },
   {
+    id: 'iftex-system-23',
+    name: 'IFTEX Clean System 23',
+    brand: 'IFTEX OIL & CHEMICALS LIMITED',
+    category: '2-Wheeler & 3-Wheeler Petrol Treatment',
+    suitableFor: '2-Stroke & 4-Stroke Petrol Engines (Motorcycles, Scooters & Auto-Rickshaws)',
+    image: '/images/iftex/iftex-system-23.jpeg',
+    badge: '2 & 3-WHEELER FUEL TREATMENT',
+    shortDescription: 'Dedicated petrol fuel additive specifically formulated for 2-wheeler and 3-wheeler engines to clean fuel lines, carburettors, and intake valves.',
+    overview: [
+      'IFTEX Clean System 23 (System 2/3) is a specialised fuel treatment developed by IFTEX Oil & Chemicals Limited to meet the operating requirements of modern two-wheelers and three-wheelers.',
+      'Formulated for both 2-stroke and 4-stroke petrol engines, System 23 clears carbon deposits and gum from carburettor jets, fuel injectors, and intake valves. It optimizes fuel atomisation, ensures smoother idling, aids rapid throttle response, and counters the effects of modern ethanol-blended petrol.',
+      'Distributed through Precision Auto Service in Kolhapur in genuine manufacturer-sealed bottles.'
+    ],
+    features: [
+      'Engineered specifically for 2-wheelers & 3-wheelers',
+      'Cleans carburettor jets, injectors & intake valves',
+      'Removes gum, varnish & harmful carbon buildup',
+      'Promotes smoother engine idling & throttle response',
+      'Suitable for 2-stroke & 4-stroke petrol engines',
+      'Compatible with modern E10 & E20 ethanol petrol blends'
+    ],
+    manufacturerStatement: 'Manufactured by IFTEX Oil & Chemicals Limited. Clean System 23 Fuel Treatment for 2 & 3-Wheelers.',
+  },
+  {
     id: 'rogerab-suspension-modulator',
     name: 'ROGERAB Suspension-Height Modulator',
     brand: 'ROGER MOTORS',
