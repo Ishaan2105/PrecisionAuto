@@ -12,14 +12,16 @@ const { brand, featured = false } = Astro.props;
 <article class={`card-dark flex flex-col h-full overflow-hidden ${featured ? 'border-heritage-gold/40' : ''}`}>
   <!-- Brand Header & Official Logo Showcase -->
   <div class="p-6 bg-charcoal-900 border-b border-charcoal-700/80 flex flex-col items-center justify-center min-h-[140px] text-center">
-    <img
-      src={brand.logo}
-      alt={`${brand.name} official logo`}
-      width="240"
-      height="68"
-      loading="lazy"
-      class="max-h-16 w-auto object-contain mx-auto"
-    />
+    <div class="px-5 py-2.5 bg-white rounded-lg shadow-md border border-white/20 flex items-center justify-center max-w-[260px] h-16 w-full mx-auto">
+      <img
+        src={brand.logo}
+        alt={`${brand.name} official logo`}
+        width="240"
+        height="60"
+        loading="lazy"
+        class="max-h-11 max-w-full object-contain mx-auto"
+      />
+    </div>
     <div class="mt-4">
       <span class="badge-heritage text-[10px]">
         {brand.relationship}

@@ -19,7 +19,7 @@ export const brandsData: BrandItem[] = [
     category: 'Automotive Tyres',
     relationship: 'Authorised Goodyear Tyre Dealer',
     relationshipBadge: 'AUTHORISED DEALER',
-    logo: '/images/brands/goodyear-logo.svg',
+    logo: '/images/brands/goodyear-logo.png',
     heroImage: '/images/tyres/goodyear-tyres.png',
     summary: 'Global pioneer in tyre engineering, offering proven safety, wet traction, and durability across automotive segments.',
     description: [
@@ -41,7 +41,7 @@ export const brandsData: BrandItem[] = [
     category: 'Automotive Tyres',
     relationship: 'Continental Tyres Dealership',
     relationshipBadge: 'DEALERSHIP PARTNER',
-    logo: '/images/brands/continental-logo.svg',
+    logo: '/images/brands/continental-logo.png',
     heroImage: '/images/tyres/continental-tyres.png',
     summary: 'German engineering excellence delivering precision handling, short braking distances, and premium driving comfort.',
     description: [
@@ -63,7 +63,7 @@ export const brandsData: BrandItem[] = [
     category: 'Automotive Fuel Additives',
     relationship: 'Authorised Distributor for IFTEX Products',
     relationshipBadge: 'AUTHORISED DISTRIBUTOR',
-    logo: '/images/brands/iftex-logo.svg',
+    logo: '/images/brands/iftex-logo.png',
     heroImage: '/images/iftex/iftex-range.png',
     summary: 'Specialised automotive fuel-system treatments formulated for petrol and diesel engines to maintain combustion health.',
     description: [
@@ -85,7 +85,7 @@ export const brandsData: BrandItem[] = [
     category: 'Suspension Enhancement Systems',
     relationship: 'Distributor of ROGERAB Suspension-Height Modulators',
     relationshipBadge: 'AUTHORISED DISTRIBUTOR',
-    logo: '/images/brands/rogerab-logo.svg',
+    logo: '/images/brands/rogerab-logo.png',
     heroImage: '/images/rogerab/rogerab-modulator.jpg',
     summary: 'Engineered coil spring buffer systems designed to enhance suspension stability, cushion road shocks, and prevent vehicle bottoming.',
     description: [
