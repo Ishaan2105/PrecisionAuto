@@ -12,11 +12,6 @@ const { fullWidth = false } = Astro.props;
 <div class={`card-dark p-6 sm:p-8 ${fullWidth ? 'w-full' : 'max-w-2xl mx-auto'}`}>
   <!-- Heading & Heritage -->
   <div class="border-b border-charcoal-700/80 pb-6 mb-6">
-    <div class="flex items-center gap-2 mb-2">
-      <span class="badge-heritage">
-        SINCE {businessData.since} • 57 YEARS
-      </span>
-    </div>
     <h3 class="text-2xl sm:text-3xl font-heading font-black tracking-tight text-white">
       {businessData.name}
     </h3>

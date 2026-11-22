@@ -19,11 +19,13 @@ const { product } = Astro.props;
       loading="lazy"
       class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
     />
-    <div class="absolute top-3 left-3">
-      <span class="badge-heritage text-[10px] bg-charcoal-900/90 backdrop-blur-sm">
-        {product.badge}
-      </span>
-    </div>
+    {product.badge && (
+      <div class="absolute top-3 left-3">
+        <span class="badge-heritage text-[10px] bg-charcoal-900/90 backdrop-blur-sm">
+          {product.badge}
+        </span>
+      </div>
+    )}
   </div>
 
   <!-- Product Information -->

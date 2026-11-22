@@ -5,7 +5,7 @@ export interface ProductItem {
   category: string;
   suitableFor: string;
   image: string;
-  badge: string;
+  badge?: string;
   shortDescription: string;
   overview: string[];
   features: string[];
@@ -20,7 +20,6 @@ export const productsData: ProductItem[] = [
     category: 'Petrol Fuel-System Treatment',
     suitableFor: 'Petrol Engines (Carburettor, MPFi & E10 / E20 Petrol Blends)',
     image: '/images/iftex/iftex-system-g.jpeg',
-    badge: 'GENERATION 5 PETROL ADDITIVE',
     shortDescription: 'Advanced multifunctional petrol additive formulated to clean fuel injectors, carburettors, and intake valves.',
     overview: [
       'IFTEX Clean System G is a specialised Generation 5 petrol additive developed by IFTEX Oil & Chemicals Limited to keep fuel induction systems clean and free of deposits.',
@@ -45,7 +44,6 @@ export const productsData: ProductItem[] = [
     category: 'Diesel Fuel-System Treatment',
     suitableFor: 'Diesel-Powered Passenger Cars, SUVs & Commercial Vehicles',
     image: '/images/iftex/iftex-system-d.png',
-    badge: 'DIESEL SYSTEM CLEANER & ADDITIVE',
     shortDescription: 'Engineered diesel fuel conditioner and system cleaner designed to clean injectors, protect common rail systems, and ensure smooth running.',
     overview: [
       'IFTEX Clean System D is an engineered diesel fuel conditioner and system cleaner from IFTEX Oil & Chemicals Limited, designed to address the specific demands of modern high-pressure common-rail and conventional diesel injection systems.',
@@ -69,7 +67,6 @@ export const productsData: ProductItem[] = [
     category: '2-Wheeler & 3-Wheeler Petrol Treatment',
     suitableFor: '2-Stroke & 4-Stroke Petrol Engines (Motorcycles, Scooters & Auto-Rickshaws)',
     image: '/images/iftex/iftex-system-23.jpeg',
-    badge: '2 & 3-WHEELER FUEL TREATMENT',
     shortDescription: 'Dedicated petrol fuel additive specifically formulated for 2-wheeler and 3-wheeler engines to clean fuel lines, carburettors, and intake valves.',
     overview: [
       'IFTEX Clean System 2/3 is a specialised fuel treatment developed by IFTEX Oil & Chemicals Limited to meet the operating requirements of modern two-wheelers and three-wheelers.',
@@ -93,7 +90,6 @@ export const productsData: ProductItem[] = [
     category: 'Suspension Buffer & Spring Damper',
     suitableFor: 'Coil Spring Suspension Systems',
     image: '/images/rogerab/rogerab-product.jpg',
-    badge: 'SUSPENSION ENHANCEMENT',
     shortDescription: 'Engineered urethane coil spring cushion designed to stabilize ride height and reduce suspension bottoming.',
     overview: [
       'ROGERAB is an engineered suspension-height modulator produced by Roger Motors. Installed between the active coils of a car\'s coil-spring suspension, it acts as a progressive damper and cushion.',
