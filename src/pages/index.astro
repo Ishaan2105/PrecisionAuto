@@ -13,15 +13,15 @@ import { workshopEquipment } from '../data/workshop';
 import { galleryData } from '../data/gallery';
 import { businessData } from '../data/business';
 
-const pageTitle = "Precision Auto Service | Automobile Services in Kolhapur Since 1969";
-const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Serving the automotive industry since 1969. Authorised Goodyear & Continental tyre dealer, distributor for IFTEX & ROGERAB products.";
+const pageTitle = "Precision Auto Service | 57 Years of Automotive Care Since 1969";
+const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Serving the automotive industry since 1969. Comprehensive car servicing, complimentary inspection reports, Goodyear & Continental tyres, and IFTEX & ROGERAB distribution.";
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
   <!-- Hero Section -->
   <Hero />
 
-  <!-- Heritage Section: Since 1969 -->
+  <!-- Heritage Section: Since 1969 & The Founder's Philosophy -->
   <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="heritage-heading">
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -44,17 +44,17 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
             </div>
 
             <p class="mt-6 text-sm text-charcoal-200 leading-relaxed">
-              Founded in 1969, Precision Auto Service has stood the test of time, delivering consistent technical standards, genuine automotive components, and established workshop practices to Kolhapur's motoring community.
+              Founded on 31st August 1969 by <strong>Mr. Arun Hingway</strong>, Precision Auto Service commenced operations on 1st September 1969. For over five decades, we have provided comprehensive car maintenance, mechanical inspection, and genuine components to Kolhapur's motoring community.
             </p>
 
             <div class="mt-8 pt-6 border-t border-charcoal-700/80 grid grid-cols-2 gap-4">
               <div>
-                <span class="text-xs text-charcoal-400 uppercase tracking-wider block font-semibold">ESTABLISHED</span>
-                <span class="text-base font-bold text-white">Year 1969</span>
+                <span class="text-xs text-charcoal-400 uppercase tracking-wider block font-semibold">FOUNDED</span>
+                <span class="text-base font-bold text-white">31 Aug 1969</span>
               </div>
               <div>
-                <span class="text-xs text-charcoal-400 uppercase tracking-wider block font-semibold">LOCATION</span>
-                <span class="text-base font-bold text-white">Kolhapur, India</span>
+                <span class="text-xs text-charcoal-400 uppercase tracking-wider block font-semibold">FOUNDER</span>
+                <span class="text-base font-bold text-white">Arun Hingway</span>
               </div>
             </div>
           </div>
@@ -63,43 +63,38 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
         <!-- Heritage Narrative (lg:col-span-7) -->
         <div class="lg:col-span-7 space-y-6">
           <div class="space-y-3">
+            <span class="badge-heritage text-xs">OUR FOUNDING PHILOSOPHY</span>
             <h2 id="heritage-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white leading-tight">
-              {businessData.branding.heritageTitle}
+              {businessData.motto}
             </h2>
           </div>
 
           <p class="text-base sm:text-lg text-charcoal-200 leading-relaxed">
-            {businessData.branding.heritageText}
+            At a time when most service centres in Kolhapur concentrated solely on washing vehicles, Precision Auto Service introduced a more comprehensive philosophy: understanding the vehicle, checking essential components, and helping customers identify potential problems before they became major concerns.
           </p>
 
           <p class="text-sm sm:text-base text-charcoal-300 leading-relaxed">
-            Over more than five decades, automotive engineering has evolved dramatically—from carburettors and bias-ply tyres to electronic multi-point fuel injection, advanced suspension systems, and radial compounds. Precision Auto Service has continuously evolved alongside the automobile industry, combining mechanical experience with modern diagnostic equipment.
+            From our founder's experience at <strong>Tata Motors</strong> and as Service Manager at <strong>Premier Automobiles</strong>, to second-generation leadership under <strong>Abhijeet Arun Hingway</strong> and sister concern <strong>Precision Services</strong> (est. 1999), our journey combines traditional workshop values with modern automotive technology.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-            <div class="flex items-start gap-3 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
-              <svg class="w-5 h-5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <!-- Signature USP Banner -->
+          <div class="p-5 rounded-xl bg-charcoal-900 border border-heritage-gold/40 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-heritage-gold/15 border border-heritage-gold/40 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
               </svg>
-              <div>
-                <h3 class="text-sm font-heading font-bold text-white">Authorised Associations</h3>
-                <p class="text-xs text-charcoal-300 mt-1">Official tyre dealerships with Goodyear and Continental.</p>
-              </div>
             </div>
-
-            <div class="flex items-start gap-3 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
-              <svg class="w-5 h-5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="m4.93 4.93 4.24 4.24"/>
-                <path d="m14.83 9.17 4.24-4.24"/>
-                <path d="m14.83 14.83 4.24 4.24"/>
-                <path d="m9.17 14.83-4.24 4.24"/>
-                <circle cx="12" cy="12" r="4"/>
-              </svg>
-              <div>
-                <h3 class="text-sm font-heading font-bold text-white">Automotive Distribution</h3>
-                <p class="text-xs text-charcoal-300 mt-1">Distributor for IFTEX fuel additives and ROGERAB modulators.</p>
-              </div>
+            <div>
+              <span class="text-[11px] font-heading font-bold text-heritage-light uppercase tracking-wider block">
+                SIGNATURE USP INTRODUCED IN 1969
+              </span>
+              <h3 class="text-sm sm:text-base font-heading font-bold text-white mt-0.5">
+                Complimentary Vehicle Inspection Report with Every Car Wash
+              </h3>
+              <p class="text-xs text-charcoal-300 mt-1 leading-relaxed">
+                A distinctive tradition introduced by our founder that continues to be an integral part of our service philosophy today.
+              </p>
             </div>
           </div>
 
@@ -108,7 +103,7 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
               href="/about-us"
               class="inline-flex items-center gap-2 text-xs font-heading font-bold tracking-wider text-heritage-gold hover:text-heritage-light transition-colors focus:outline-none"
             >
-              <span>READ OUR COMPLETE BUSINESS PROFILE</span>
+              <span>READ OUR COMPLETE COMPANY PROFILE &amp; TIMELINE</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"/>
               </svg>
@@ -120,15 +115,45 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
     </div>
   </section>
 
-  <!-- Services Overview Grid (7 Service Cards) -->
-  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="services-overview-heading">
+  <!-- The Four Core Principles Section -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="principles-heading">
     <div class="container-custom">
       <SectionHeading
-        title="OUR AUTOMOTIVE SERVICES"
-        subtitle="Specialised car care, computerised chassis geometry, tyre fitment, and maintenance services performed with professional equipment."
+        badge="CORE VALUES"
+        title="Our Four Core Principles"
+        subtitle="Centred around the technical health and roadworthiness of your vehicle, not just its cosmetic shine."
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        {businessData.fourPrinciples.map((principle) => (
+          <div class="card-dark p-6 border-charcoal-700/80 hover:border-heritage-gold/40 transition-colors flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="text-2xl font-heading font-black text-heritage-gold/50">
+                0{principle.number}
+              </span>
+              <h3 class="text-base font-heading font-bold text-white">
+                {principle.title}
+              </h3>
+              <p class="text-xs text-charcoal-300 leading-relaxed">
+                {principle.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview Grid (7 Service Cards) -->
+  <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="services-overview-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="WORKSHOP CAPABILITIES"
+        title="Our Automotive Services"
+        subtitle="Comprehensive car servicing, underchassis cleaning, complimentary inspection reports, computerized wheel geometry, and authorised tyre fitment."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12">
         {servicesData.map((service) => (
           <ServiceCard service={service} />
         ))}
@@ -148,23 +173,62 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
     </div>
   </section>
 
+  <!-- Generational Reach: Vintage to Modern Electric Vehicles -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="vintage-to-ev-heading">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto text-center space-y-4">
+        <span class="badge-heritage text-xs">EXPERIENCE ACROSS EVERY MOTOTING ERA</span>
+        <h2 id="vintage-to-ev-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-white">
+          Vintage Cars to Modern Electric Vehicles
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal-200 leading-relaxed max-w-2xl mx-auto">
+          Over 57 years, vehicles have evolved from mechanical carburetted engines to sophisticated electronic, hybrid, and electric powertrains. Precision Auto Service caters to vehicles from every generation.
+        </p>
+
+        <!-- Categories tags -->
+        <div class="pt-4 flex flex-wrap justify-center gap-3">
+          {businessData.generationalReach.vehicleCategories.map((cat) => (
+            <span class="px-3.5 py-1.5 rounded-full bg-charcoal-800 border border-charcoal-700 text-xs font-bold text-white">
+              {cat}
+            </span>
+          ))}
+        </div>
+
+        <div class="pt-6">
+          <p class="text-sm font-heading font-bold text-heritage-gold italic">
+            "{businessData.generationalReach.tagline}"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Brand Associations Section (Goodyear, Continental, IFTEX, ROGERAB) -->
   <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="brands-overview-heading">
     <div class="container-custom">
       <SectionHeading
-        title="OUR AUTOMOTIVE BRAND ASSOCIATIONS"
-        subtitle="Precision Auto Service proudly represents established global tyre manufacturers and specialised automotive chemical brands."
+        badge="PARTNERSHIPS &amp; DEALERSHIPS"
+        title="Our Automotive Brand Associations"
+        subtitle="Current authorised tyre dealerships with Goodyear and Continental, alongside long-standing distribution of IFTEX fuel additives and ROGERAB suspension modulators."
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 mt-12">
         {brandsData.map((brand) => (
           <BrandCard brand={brand} />
         ))}
       </div>
 
-      <div class="mt-12 p-6 rounded-lg bg-charcoal-900 border border-charcoal-800 text-center max-w-3xl mx-auto text-xs text-charcoal-300">
-        <p>
-          All tyre products and automotive chemicals represented through Precision Auto Service are sourced directly from authorised channels. All manufacturer trademarks and logos remain the property of their respective holders.
+      <!-- Historical Tyre Legacy Note -->
+      <div class="mt-12 p-6 rounded-xl bg-charcoal-900 border border-charcoal-800 max-w-3xl mx-auto text-xs text-charcoal-300 space-y-3">
+        <div class="flex items-center gap-2 text-heritage-light font-bold text-sm">
+          <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Our Historical Tyre Brand Associations:</span>
+        </div>
+        <p class="leading-relaxed">
+          Our entry into the organised tyre business commenced in 1999 with an authorised dealership of <strong>Apollo Tyres</strong>, followed by authorised dealerships for <strong>Michelin Tyres</strong> and <strong>Falken Tyres</strong>. In 2026, we expanded further with authorised dealerships for <strong>Goodyear</strong> and <strong>Continental Tyres</strong>.
         </p>
       </div>
     </div>
@@ -174,11 +238,12 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
   <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="products-overview-heading">
     <div class="container-custom">
       <SectionHeading
-        title="AUTOMOTIVE PRODUCTS AND SOLUTIONS"
-        subtitle="Genuine fuel-system treatments and suspension enhancements represented and distributed through Precision Auto Service in Kolhapur."
+        badge="SPECIALISED SOLUTIONS"
+        title="Automotive Products and Solutions"
+        subtitle="Genuine fuel-system treatments from IFTEX (associated since 2002) and suspension enhancement modulators from Roger Motors (associated since 2016)."
       />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-12">
         {productsData.map((product) => (
           <ProductCard product={product} />
         ))}
@@ -203,8 +268,9 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
     <div class="container-custom">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
         <div class="max-w-2xl">
+          <span class="badge-heritage text-xs mb-2">INFRASTRUCTURE &amp; MACHINERY</span>
           <h2 id="workshop-preview-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white">
-            OUR WORKSHOP AND FACILITIES
+            Our Workshop and Facilities
           </h2>
           <p class="mt-3 text-sm sm:text-base text-charcoal-200">
             Equipped with professional two-post lifts, computerized optical wheel alignment, high-speed dynamic wheel balancers, and dedicated pneumatic systems.
@@ -256,8 +322,9 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
     <div class="container-custom">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
         <div class="max-w-2xl">
+          <span class="badge-heritage text-xs mb-2">VISUAL RECORD</span>
           <h2 id="gallery-preview-heading" class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white">
-            A GLIMPSE OF PRECISION AUTO SERVICE
+            A Glimpse of Precision Auto Service
           </h2>
           <p class="mt-3 text-sm sm:text-base text-charcoal-200">
             A curated photographic showcase of our workshop machinery, tyre dealerships, vehicle maintenance bays, and distributed automotive products.
@@ -307,7 +374,8 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
   <section class="py-16 sm:py-20 lg:py-24 bg-charcoal-950" aria-labelledby="contact-section-heading">
     <div class="container-custom">
       <SectionHeading
-        title="BUSINESS CONTACT INFORMATION"
+        badge="GET IN TOUCH"
+        title="Business Contact Information"
         subtitle="Precision Auto Service is located in Kolhapur, Maharashtra. Reach out directly via telephone or email for information regarding our services, tyres, or distributed products."
       />
 

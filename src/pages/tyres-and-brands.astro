@@ -2,11 +2,11 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { brandsData } from '../data/brands';
+import { brandsData, historicalTyreBrands } from '../data/brands';
 import { siteConfig } from '../config/site';
 
 const pageTitle = "Goodyear & Continental Tyres | Precision Auto Service";
-const pageDescription = "Authorised Goodyear Tyre Dealer and Continental Tyres Dealership Partner in Kolhapur. Genuine tyres, professional fitment, wheel balancing, and technical guidance.";
+const pageDescription = "Authorised Goodyear Tyre Dealer and Continental Tyres Dealership Partner in Kolhapur. Explore our current tyre brands and our historical tyre heritage since 1999.";
 
 const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
 ---
@@ -17,21 +17,24 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
   <!-- Page Header -->
   <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
     <div class="container-custom">
-      <div class="max-w-3xl">
+      <div class="max-w-4xl">
         <span class="badge-heritage mb-3 inline-flex">
-          AUTHORISED DEALERSHIPS • KOLHAPUR
+          AUTHORISED TYRE DEALERSHIPS • KOLHAPUR
         </span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
           GOODYEAR &amp; CONTINENTAL TYRES
         </h1>
+        <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-gold">
+          Current Dealerships Commenced in 2026 • Organised Tyre Sales Since 1999
+        </p>
         <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
-          Precision Auto Service is an established tyre sales and service centre representing global tyre innovators Goodyear and Continental. Genuine tyres, expert sizing advice, and computerised balancing.
+          Precision Auto Service and sister concern Precision Services represent globally recognised tyre innovators Goodyear and Continental. Genuine tyres, manufacturer warranty backing, computerized balancing, and technical sizing guidance in Kolhapur.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Tyre Brand Showcases -->
+  <!-- Current Tyre Brand Showcases (Goodyear & Continental) -->
   <section class="py-16 sm:py-20 bg-charcoal-950 divide-y divide-charcoal-800">
     {tyreBrands.map((brand, index) => {
       const isEven = index % 2 === 1;
@@ -74,7 +77,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
               <div class={`lg:col-span-6 space-y-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                 <div>
                   <span class="badge-heritage text-xs mb-2">
-                    {brand.relationship}
+                    {brand.relationshipBadge}
                   </span>
                   <h2 class="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight">
                     {brand.name} TYRES
@@ -90,7 +93,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
                 <!-- Engineering Attributes -->
                 <div class="pt-4 border-t border-charcoal-800">
                   <h3 class="text-xs font-heading font-bold text-white uppercase tracking-wider mb-3">
-                    Authorised Dealership Highlights:
+                    Dealership Highlights:
                   </h3>
                   <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-charcoal-300">
                     {brand.features.map((feature) => (
@@ -118,8 +121,56 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
     })}
   </section>
 
+  <!-- Our Tyre Journey & Historical Brand Associations Section -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-t border-b border-charcoal-800" aria-labelledby="tyre-heritage-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="TYRE HERITAGE SINCE 1999"
+        title="Our Tyre Business Evolution"
+        subtitle="Our expansion into the tyre industry began in 1999 with the formation of sister concern Precision Services by Abhijeet Arun Hingway."
+      />
+
+      <div class="max-w-4xl mx-auto space-y-6 mt-12">
+        <div class="p-6 rounded-xl bg-charcoal-950 border border-charcoal-800 text-sm text-charcoal-200 leading-relaxed space-y-3">
+          <h3 class="text-base font-heading font-bold text-white">
+            The Founding of Sister Concern Precision Services (31st August 1999)
+          </h3>
+          <p>
+            On 31st August 1999, exactly 30 years after the establishment of Precision Auto Service, Abhijeet Arun Hingway formed a sister concern named <strong>Precision Services</strong> as a proprietorship firm under his ownership.
+          </p>
+          <p>
+            While the original entity focused on comprehensive mechanical servicing, Precision Services was established primarily as a trading concern. This enabled the business to expand into authorised tyre sales, dealership networks, and specialised product distribution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {historicalTyreBrands.map((hist) => (
+            <div class="card-dark p-6 border-charcoal-800 space-y-3">
+              <span class="badge-heritage text-[11px]">{hist.dealershipYear}</span>
+              <h4 class="text-lg font-heading font-black text-white">
+                {hist.name}
+              </h4>
+              <p class="text-xs text-heritage-light font-semibold">
+                {hist.role}
+              </p>
+              <p class="text-xs text-charcoal-300 leading-relaxed">
+                {hist.summary}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="p-4 rounded-lg bg-charcoal-950 border border-charcoal-800 text-center text-xs text-charcoal-300">
+          <p>
+            Today, our tyre business continues to thrive with <strong>Goodyear</strong> and <strong>Continental</strong>, combining decades of tyre knowledge with computerized wheel alignment and dynamic balancing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Technical Tyre Guidance Section (Educational Informational Content) -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-t border-charcoal-800">
+  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800">
     <div class="container-custom">
       <SectionHeading
         badge="TECHNICAL ADVICE"
@@ -127,7 +178,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
         subtitle="Tyres are your vehicle's sole point of road contact. Regular inspection, balanced inflation, and timely rotation ensure safe motoring."
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
         <div class="card-dark p-6 sm:p-8">
           <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -175,7 +226,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
       </div>
 
       <!-- Direct Informational Contact -->
-      <div class="mt-12 p-8 rounded-xl bg-charcoal-950 border border-charcoal-800 text-center max-w-2xl mx-auto space-y-4">
+      <div class="mt-12 p-8 rounded-xl bg-charcoal-900 border border-charcoal-800 text-center max-w-2xl mx-auto space-y-4">
         <h3 class="text-lg font-heading font-bold text-white">
           Inquire About Tyre Availability in Kolhapur
         </h3>
@@ -197,4 +248,3 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
     </div>
   </section>
 </MainLayout>
-

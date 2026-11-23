@@ -2,10 +2,10 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { brandsData } from '../data/brands';
+import { businessData } from '../data/business';
 
-const pageTitle = "About Precision Auto Service | Established 1969";
-const pageDescription = "Learn about the heritage, business philosophy, workshop capabilities, and authorised brand associations of Precision Auto Service, serving Kolhapur since 1969.";
+const pageTitle = "About Precision Auto Service | 57 Years of Heritage (Since 1969)";
+const pageDescription = "Complete company profile, history, founder profiles of Mr. Arun Hingway and Abhijeet Hingway, our 1969–2026 milestones, core philosophy, and business activities in Kolhapur.";
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
@@ -13,104 +13,133 @@ const pageDescription = "Learn about the heritage, business philosophy, workshop
   <Breadcrumbs items={[{ title: 'About Us' }]} />
 
   <!-- Page Header Banner -->
-  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="about-header-title">
     <div class="container-custom">
-      <div class="max-w-3xl">
+      <div class="max-w-4xl">
         <span class="badge-heritage mb-3 inline-flex">
-          SINCE 1969 • 57 YEARS OF HERITAGE
+          ESTABLISHED 1969 • 57 YEARS OF AUTOMOTIVE EXPERIENCE
         </span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
-          A LEGACY OF TRUST SINCE 1969
+        <h1 id="about-header-title" class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white leading-tight">
+          A TRADITION OF AUTOMOTIVE CARE SINCE 1969
         </h1>
+        <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-gold">
+          {businessData.mainBrandStatement}
+        </p>
         <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
-          The story of Precision Auto Service in Kolhapur, Maharashtra—built on five decades of automotive maintenance experience, technical discipline, and respected automotive manufacturer partnerships.
+          {businessData.brandStatementSubtitle}
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Business Heritage & History Narrative -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800">
+  <!-- Section 1: About Precision Auto Service & Business Profile -->
+  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="overview-heading">
     <div class="container-custom">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
+        <!-- Story & Philosophy (lg:col-span-7) -->
         <div class="lg:col-span-7 space-y-6">
           <SectionHeading
             align="left"
-            badge="OUR HERITAGE"
-            title="Over Five Decades of Motoring Dedication"
-            subtitle="Precision Auto Service was founded in 1969. For approximately 57 years, the business has maintained an active presence in Kolhapur's automobile sector."
+            badge="COMPANY PROFILE"
+            title="Automobile Care, Technical Expertise & Customer Trust"
+            subtitle="Precision Auto Service is a name associated with automobile care, technical expertise, and customer trust in Kolhapur since 1969."
           />
 
-          <p class="text-charcoal-200 leading-relaxed text-sm sm:text-base">
-            In 1969, the automotive landscape was defined by classic motoring principles: mechanical simplicity, carburetted petrol engines, heavy cast components, and bias-ply tyres. As consumer and commercial vehicles transformed through successive generations into electronically governed, aerodynamically refined machines, Precision Auto Service continually adapted its workshop capabilities, tooling, and methods.
-          </p>
-
-          <p class="text-charcoal-300 leading-relaxed text-sm sm:text-base">
-            Throughout its operating history, the business has prioritized mechanical integrity, honest vehicle assessments, and genuine component selection over transient shortcuts. Today, Precision Auto Service provides complete car maintenance facilities, optical wheel alignment, dynamic wheel balancing, tyre sales, interior cleaning, detailing, and specialised automotive chemical distribution.
-          </p>
-
-          <!-- Historical Placeholder Note for Owner Expansion -->
-          <div class="p-5 rounded-lg bg-charcoal-900 border border-charcoal-800 text-xs text-charcoal-300 space-y-2">
-            <div class="flex items-center gap-2 text-heritage-light font-bold">
-              <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="16" x2="12" y2="12"/>
-                <line x1="12" y1="8" x2="12.01" y2="8"/>
-              </svg>
-              <span>Archival Milestone Notice</span>
-            </div>
+          <div class="space-y-4 text-sm sm:text-base text-charcoal-200 leading-relaxed">
             <p>
-              Detailed archival milestones, founders' profiles, and historical workshop documentation are maintained in our historical business records. Additional authenticated milestones will be published as verified documentation is compiled.
+              Founded by <strong>Mr. Arun Hingway</strong> on <strong>31st August 1969</strong>, Precision Auto Service commenced commercial operations on <strong>1st September 1969</strong>. What began as a visionary initiative to introduce a more comprehensive approach to vehicle maintenance in Kolhapur has evolved into a multi-faceted automotive service and tyre business spanning over five decades.
+            </p>
+            <p>
+              At a time when most automobile service centres in Kolhapur primarily concentrated on washing vehicles, Precision Auto Service introduced a fundamentally different philosophy: servicing a car meant much more than simply cleaning its exterior. It meant understanding the vehicle, inspecting its mechanical condition, examining moving parts, and helping customers identify potential problems before they became major concerns.
+            </p>
+            <p>
+              One of our earliest and most distinctive initiatives was providing customers with a <strong>complimentary vehicle inspection report</strong> along with their car wash. This practice, introduced by our founder in 1969, continues to be an integral part of our service philosophy even today.
+            </p>
+          </div>
+
+          <!-- Signature Motto Quote Box -->
+          <div class="p-6 rounded-xl bg-charcoal-900 border-l-4 border-heritage-gold border border-charcoal-800 space-y-2">
+            <span class="text-xs font-heading font-bold text-heritage-light uppercase tracking-wider block">
+              OUR FOUNDING PRINCIPLE
+            </span>
+            <blockquote class="text-base sm:text-lg font-heading font-bold text-white italic">
+              "{businessData.motto}"
+            </blockquote>
+            <p class="text-xs text-charcoal-300">
+              From vintage automobiles to the latest branded vehicles, including modern hybrid and electric cars, our approach remains anchored in this unchanging standard.
             </p>
           </div>
         </div>
 
-        <!-- Visual Milestone Stat Card (lg:col-span-5) -->
+        <!-- Business Profile Summary Card (lg:col-span-5) -->
         <div class="lg:col-span-5">
-          <div class="card-dark p-8 border-heritage-gold/30 bg-gradient-to-b from-charcoal-800 to-charcoal-900 space-y-6">
-            <h3 class="text-xl font-heading font-black text-white">
-              Business Profile Summary
-            </h3>
+          <div class="card-dark p-6 sm:p-8 border-heritage-gold/30 bg-gradient-to-b from-charcoal-800 to-charcoal-900 space-y-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-charcoal-700/80 pb-4">
+              <h3 class="text-lg sm:text-xl font-heading font-black text-white">
+                Business Profile Summary
+              </h3>
+              <span class="badge-heritage text-[11px]">1969–2026</span>
+            </div>
 
-            <dl class="space-y-4 text-sm divide-y divide-charcoal-700/60">
-              <div class="pt-3 flex justify-between items-center">
+            <dl class="space-y-3.5 text-xs sm:text-sm divide-y divide-charcoal-700/60">
+              <div class="pt-2 flex justify-between items-start gap-4">
                 <dt class="text-charcoal-400 font-medium">Business Name</dt>
                 <dd class="text-white font-bold text-right">PRECISION AUTO SERVICE</dd>
               </div>
 
-              <div class="pt-3 flex justify-between items-center">
-                <dt class="text-charcoal-400 font-medium">Year Established</dt>
-                <dd class="text-heritage-gold font-bold text-right">1969</dd>
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Founded By</dt>
+                <dd class="text-white font-bold text-right">Mr. Arun Hingway</dd>
               </div>
 
-              <div class="pt-3 flex justify-between items-center">
-                <dt class="text-charcoal-400 font-medium">Industry Tenure</dt>
-                <dd class="text-white font-bold text-right">57 Years (as of 2026)</dd>
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Foundation Date</dt>
+                <dd class="text-heritage-gold font-bold text-right">31st August 1969</dd>
               </div>
 
-              <div class="pt-3 flex justify-between items-center">
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Operations Commenced</dt>
+                <dd class="text-white font-bold text-right">1st September 1969</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Tenure</dt>
+                <dd class="text-white font-bold text-right">57 Years of Automotive Experience</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Sister Concern</dt>
+                <dd class="text-white font-bold text-right">Precision Services (Est. 31 Aug 1999)</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Second Generation</dt>
+                <dd class="text-white font-bold text-right">Abhijeet Arun Hingway (Joined 1999)</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Current Tyre Dealerships</dt>
+                <dd class="text-white font-bold text-right">Goodyear &amp; Continental Tyres (2026)</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-start gap-4">
+                <dt class="text-charcoal-400 font-medium">Distribution Solutions</dt>
+                <dd class="text-white font-bold text-right">IFTEX Additives &amp; Rogerab Modulators</dd>
+              </div>
+
+              <div class="pt-3 flex justify-between items-start gap-4">
                 <dt class="text-charcoal-400 font-medium">Primary Hub</dt>
-                <dd class="text-white font-bold text-right">Kolhapur, Maharashtra</dd>
-              </div>
-
-              <div class="pt-3 flex justify-between items-center">
-                <dt class="text-charcoal-400 font-medium">Core Capabilities</dt>
-                <dd class="text-white font-bold text-right">Automotive Service &amp; Distribution</dd>
-              </div>
-
-              <div class="pt-3 flex justify-between items-center">
-                <dt class="text-charcoal-400 font-medium">Dealerships</dt>
-                <dd class="text-white font-bold text-right">Goodyear &amp; Continental Tyres</dd>
+                <dd class="text-white font-bold text-right">Kolhapur, Maharashtra, India</dd>
               </div>
             </dl>
 
-            <div class="p-4 rounded-md bg-charcoal-950 border border-charcoal-800 text-center">
-              <span class="text-xs font-heading font-bold text-heritage-light tracking-wider block">
-                OFFICIAL MOTTO
+            <div class="p-4 rounded-lg bg-charcoal-950 border border-charcoal-800 text-center">
+              <span class="text-[11px] font-heading font-bold text-heritage-light tracking-wider block">
+                CORE BRAND STATEMENT
               </span>
               <p class="text-sm font-bold text-white mt-1">
-                Precision in Service. Trust Through Experience.
+                57 Years of Trust. A Lifetime of Automotive Passion.
               </p>
             </div>
           </div>
@@ -120,102 +149,354 @@ const pageDescription = "Learn about the heritage, business philosophy, workshop
     </div>
   </section>
 
-  <!-- Business Philosophy & Operating Principles -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800">
+  <!-- Section 2: Leadership & Founder Profiles -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="leadership-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="LEADERSHIP &amp; HERITAGE"
+        title="Visionaries Behind Five Decades of Excellence"
+        subtitle="The legacy of Precision Auto Service is defined by deep technical background, professional discipline, and continuous adaptation to changing automotive technology."
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mt-12 items-stretch">
+        
+        <!-- Founder Profile Card: Mr. Arun Hingway -->
+        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="badge-heritage text-xs mb-2">FOUNDER &amp; VISIONARY</span>
+                <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">
+                  {businessData.founder.name}
+                </h3>
+                <p class="text-sm font-medium text-heritage-gold mt-0.5">
+                  The Visionary Behind Precision Auto Service (Est. 1969)
+                </p>
+              </div>
+              <div class="w-14 h-14 rounded-full bg-heritage-gold/15 border border-heritage-gold/40 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-sm text-charcoal-200 leading-relaxed pt-2">
+              <p>
+                Originally from <strong>Nagpur, Maharashtra</strong>, Mr. Arun Hingway came from a strong automobile industry background. His professional journey began in the 1960s with <strong>Tata Motors</strong>, where he gained valuable experience and technical discipline in the automobile sector.
+              </p>
+              <p>
+                He subsequently served as <strong>Service Manager at Premier Automobiles</strong>, gaining comprehensive exposure to automobile servicing, technical workshop operations, and vehicle maintenance systems.
+              </p>
+              <p>
+                In 1968, he moved to Kolhapur with his extensive professional experience and the vision of establishing a dedicated automobile service facility. On <strong>31st August 1969</strong>, he founded Precision Auto Service, commencing operations on 1st September 1969.
+              </p>
+              <p>
+                At a time when organised servicing was still developing in Kolhapur and centres were primarily engaged in basic washing, Mr. Arun Hingway envisioned something different. He introduced the complimentary vehicle inspection report, creating an enduring culture of preventive automotive health.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-charcoal-700/80">
+            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-light italic">
+              "{businessData.founder.legacyQuote}"
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Next Generation Profile Card: Abhijeet Arun Hingway -->
+        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="badge-heritage text-xs mb-2">SECOND GENERATION LEADERSHIP</span>
+                <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">
+                  {businessData.leadership.name}
+                </h3>
+                <p class="text-sm font-medium text-heritage-gold mt-0.5">
+                  Continuing the Legacy, Expanding the Vision (Since 1999)
+                </p>
+              </div>
+              <div class="w-14 h-14 rounded-full bg-heritage-gold/15 border border-heritage-gold/40 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-sm text-charcoal-200 leading-relaxed pt-2">
+              <p>
+                The journey entered another defining chapter with the involvement of the next generation. <strong>Abhijeet Arun Hingway</strong> joined the business in <strong>1999</strong>, becoming actively involved in workshop operations, management, customer relationships, and long-term business development.
+              </p>
+              <p>
+                On <strong>31st August 1999</strong>—exactly 30 years after the establishment of Precision Auto Service—he founded sister concern <strong>Precision Services</strong> as a proprietorship firm under his ownership.
+              </p>
+              <p>
+                Unlike the original service-oriented business, Precision Services was established primarily as a trading concern. This enabled the business to expand into authorised tyre dealerships, automotive product distribution, and specialised suspension solutions.
+              </p>
+              <p>
+                Under his leadership, the business secured associations with leading global names including <strong>Apollo, Michelin, Falken, IFTEX, Roger Motors, Goodyear, and Continental</strong>, combining traditional workshop values with contemporary automotive technology.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-charcoal-700/80">
+            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-light italic">
+              "{businessData.leadership.visionQuote}"
+            </blockquote>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Our Journey – Milestones Timeline (1969 to 2026) -->
+  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="milestones-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="HISTORICAL MILESTONES"
+        title="Our Journey – A Legacy Since 1969"
+        subtitle="A story of continuous evolution, expansion, and adaptation across 57 years of Indian automotive history."
+      />
+
+      <div class="mt-12 max-w-4xl mx-auto space-y-6">
+        {businessData.milestones.map((milestone) => (
+          <div class="card-dark p-6 sm:p-7 border-charcoal-800 hover:border-heritage-gold/50 transition-colors flex flex-col sm:flex-row items-start gap-5 sm:gap-6 relative overflow-hidden">
+            <!-- Year Badge -->
+            <div class="shrink-0 flex sm:flex-col items-center gap-2 sm:gap-1 sm:w-28 pt-1">
+              <span class="text-2xl sm:text-3xl font-heading font-black text-heritage-gold tracking-tight">
+                {milestone.year}
+              </span>
+              {milestone.exactDate && (
+                <span class="text-[10px] text-charcoal-400 font-bold uppercase tracking-wider text-center block">
+                  {milestone.exactDate}
+                </span>
+              )}
+            </div>
+
+            <!-- Milestone Details -->
+            <div class="space-y-2 border-t sm:border-t-0 sm:border-l border-charcoal-700/80 pt-3 sm:pt-0 sm:pl-6 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-heading font-black text-white">
+                  {milestone.title}
+                </h3>
+                {milestone.subtitle && (
+                  <span class="text-xs text-heritage-light font-medium">
+                    • {milestone.subtitle}
+                  </span>
+                )}
+              </div>
+              <p class="text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+                {milestone.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Our Philosophy – The Four Core Principles & Signature USP -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="philosophy-heading">
     <div class="container-custom">
       <SectionHeading
         badge="OUR PHILOSOPHY"
-        title="Foundational Principles of Operation"
-        subtitle="The core values that guide our customer interactions, workshop practices, and commercial relationships."
+        title="More Than Just Car Washing"
+        subtitle="We care about your car beyond its appearance. Our approach has always been centered around the technical health and roadworthiness of the vehicle."
       />
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Principle 1 -->
-        <div class="card-dark p-6 sm:p-8 flex flex-col">
-          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
+      <!-- Four Core Principles Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-12">
+        {businessData.fourPrinciples.map((principle) => (
+          <div class="card-dark p-7 sm:p-8 border-charcoal-700/80 hover:border-heritage-gold/40 transition-colors space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-3xl font-heading font-black text-heritage-gold/50">
+                  0{principle.number}
+                </span>
+                <span class="text-xs font-heading font-bold text-heritage-light uppercase tracking-wider">
+                  {principle.summary}
+                </span>
+              </div>
+              <h3 class="text-xl font-heading font-black text-white">
+                {principle.title}
+              </h3>
+              <p class="text-sm text-charcoal-200 leading-relaxed">
+                {principle.description}
+              </p>
+            </div>
           </div>
-          <h3 class="text-lg font-heading font-black text-white mb-3">
-            Technical Precision
-          </h3>
-          <p class="text-sm text-charcoal-200 leading-relaxed">
-            Automotive maintenance requires exact tolerances. Whether measuring camber and toe angles to fractions of a degree or balancing wheels to zero grams of rotational disparity, we adhere to rigorous technical parameters.
+        ))}
+      </div>
+
+      <!-- Signature USP Feature Box -->
+      <div class="mt-10 p-8 rounded-2xl bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-800 border-2 border-heritage-gold/40 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2 max-w-2xl">
+            <span class="badge-heritage text-xs">
+              OUR SIGNATURE USP • PRACTISED SINCE 1969
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">
+              {businessData.signatureUSP.title}
+            </h3>
+            <p class="text-sm text-charcoal-200 leading-relaxed">
+              {businessData.signatureUSP.description}
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-charcoal-950/80 border border-charcoal-700 shrink-0 text-center sm:text-right">
+            <span class="text-xs text-charcoal-400 font-semibold uppercase block">CONTINUOUS TRADITION</span>
+            <span class="text-2xl font-heading font-black text-heritage-gold">57 Years</span>
+            <span class="text-xs text-white block mt-0.5">Surviving Every Era</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 5: Vintage Cars to Modern Electric Vehicles -->
+  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="generations-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="GENERATIONAL EXPERTISE"
+        title={businessData.generationalReach.headline}
+        subtitle="Experience that evolves with every generation of automobiles—from simple mechanical machines to modern hybrid and electric propulsion."
+      />
+
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Narrative (lg:col-span-7) -->
+        <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+          <p>
+            The automobile industry has undergone monumental changes since 1969. Vehicles have progressed from mechanical carburettors and bias-ply tyres to electronically managed multi-point injection, active chassis stability, hybrid powertrains, and dedicated battery-electric vehicles.
           </p>
+          <p>
+            Throughout this transformation, Precision Auto Service has continuously evolved its workshop capabilities, diagnostic tooling, and technical acumen.
+          </p>
+          <p>
+            We are proud that customers from the first generation of our business have continued their association with us. Today, even the <strong>third generation</strong> of some Kolhapur families brings their automobiles to Precision Auto Service.
+          </p>
+
+          <!-- Vehicle Categories Grid -->
+          <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {businessData.generationalReach.vehicleCategories.map((cat) => (
+              <div class="flex items-center gap-3 p-3.5 rounded-lg bg-charcoal-900 border border-charcoal-800 text-xs sm:text-sm font-semibold text-white">
+                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>{cat}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <!-- Principle 2 -->
-        <div class="card-dark p-6 sm:p-8 flex flex-col">
-          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
+        <!-- Generational Quote & Stat (lg:col-span-5) -->
+        <div class="lg:col-span-5">
+          <div class="card-dark p-8 sm:p-10 border-heritage-gold/30 bg-charcoal-900 text-center space-y-4">
+            <span class="text-4xl sm:text-5xl font-heading font-black text-heritage-gold block">
+              3
+            </span>
+            <h3 class="text-xl font-heading font-black text-white">
+              Generations of Customer Trust
+            </h3>
+            <p class="text-sm text-charcoal-200 leading-relaxed">
+              Families who started servicing with us in 1969 continue to bring their cars to us across three successive generations.
+            </p>
+            <div class="pt-4 border-t border-charcoal-800">
+              <p class="text-xs font-heading font-bold text-heritage-light uppercase tracking-wider">
+                {businessData.generationalReach.tagline}
+              </p>
+            </div>
           </div>
-          <h3 class="text-lg font-heading font-black text-white mb-3">
-            Authenticity &amp; Integrity
-          </h3>
-          <p class="text-sm text-charcoal-200 leading-relaxed">
-            We represent globally respected brands—Goodyear, Continental, IFTEX, and ROGERAB. We guarantee 100% genuine product provenance, direct manufacturer sourcing, and transparent technical consultation.
-          </p>
-        </div>
-
-        <!-- Principle 3 -->
-        <div class="card-dark p-6 sm:p-8 flex flex-col">
-          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-heading font-black text-white mb-3">
-            Long-Standing Relationships
-          </h3>
-          <p class="text-sm text-charcoal-200 leading-relaxed">
-            Operating since 1969 means our relationships with vehicle owners span multiple decades. We value long-term client trust over single transactions, offering dependable advice focused on vehicle safety and lifespan.
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Brand Associations Summary on About Us -->
-  <section class="py-16 sm:py-20 bg-charcoal-950">
+  <!-- Section 6: What Makes Us Different (9 Key Differentiators) -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="differentiators-heading">
     <div class="container-custom">
       <SectionHeading
-        badge="ESTABLISHED ASSOCIATIONS"
-        title="Authorised Dealerships &amp; Distribution Channels"
-        subtitle="Precision Auto Service maintains formal relationships with industry leaders across tyres, additives, and suspension components."
+        badge="WHY PRECISION AUTO SERVICE"
+        title="What Makes Precision Auto Service Different?"
+        subtitle="There are many places where a customer can get a car washed or serviced. What makes Precision Auto Service different is the philosophy behind our work."
       />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {brandsData.map((brand) => (
-          <div class="card-dark p-6 text-center flex flex-col items-center">
-            <div class="w-full max-w-[220px] h-14 bg-white rounded-lg border-2 border-white shadow-sm overflow-hidden flex items-center justify-center mb-4 mx-auto">
-              <img
-                src={brand.logo}
-                alt={brand.name}
-                width="220"
-                height="56"
-                loading="lazy"
-                class={`w-full h-full ${brand.id === 'continental' ? 'object-cover' : 'object-contain p-1'}`}
-              />
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {businessData.differentiators.map((diff, idx) => {
+          const [title, desc] = diff.split(': ');
+          return (
+            <div class="card-dark p-6 border-charcoal-800 space-y-2.5">
+              <div class="flex items-center gap-2 text-heritage-gold font-bold text-xs uppercase tracking-wider">
+                <span>0{idx + 1}</span>
+                <span>•</span>
+                <span>{title}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+                {desc}
+              </p>
             </div>
-            <span class="badge-heritage text-[10px] mb-2">
-              {brand.relationshipBadge}
-            </span>
-            <h3 class="text-sm font-heading font-bold text-white mb-2">
-              {brand.name}
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Vision, Mission & Brand Statement -->
+  <section class="py-16 sm:py-20 bg-charcoal-950" aria-labelledby="vision-heading">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        
+        <!-- Vision -->
+        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-charcoal-900 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="badge-heritage text-xs">OUR FORWARD VISION</span>
+            <h3 class="text-2xl font-heading font-black text-white">
+              Our Vision
             </h3>
-            <p class="text-xs text-charcoal-300 leading-relaxed">
-              {brand.summary}
+            <p class="text-sm sm:text-base text-charcoal-200 leading-relaxed pt-2">
+              {businessData.vision}
             </p>
           </div>
-        ))}
+        </div>
+
+        <!-- Mission -->
+        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-charcoal-900 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="badge-heritage text-xs">OUR DAILY COMMITMENT</span>
+            <h3 class="text-2xl font-heading font-black text-white">
+              Our Mission
+            </h3>
+            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-charcoal-200">
+              {businessData.mission.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-heritage-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
       </div>
+
+      <!-- Grand Closing Brand Statement Banner -->
+      <div class="mt-12 p-8 sm:p-12 rounded-2xl bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-800 border border-heritage-gold/40 text-center space-y-4">
+        <span class="badge-heritage text-xs">A TRADITION OF AUTOMOTIVE CARE SINCE 1969</span>
+        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-white max-w-3xl mx-auto leading-tight">
+          "{businessData.brandPhilosophy}"
+        </h3>
+        <p class="text-sm sm:text-base text-charcoal-200 max-w-2xl mx-auto leading-relaxed">
+          From the original vision of our founder, Mr. Arun Hingway, to the expanded automotive business under the next generation, our journey has always been driven by a passion for automobiles and a commitment to customer trust.
+        </p>
+      </div>
+
     </div>
   </section>
 </MainLayout>

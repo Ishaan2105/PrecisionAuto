@@ -20,24 +20,29 @@ import { siteConfig } from '../config/site';
             <span class="text-charcoal-200">AUTO SERVICE</span>
           </h1>
           <p class="text-base sm:text-lg lg:text-xl font-heading font-bold tracking-wide text-heritage-gold">
-            TRUSTED AUTOMOTIVE CARE SINCE 1969
+            {businessData.mainBrandStatement}
           </p>
         </div>
 
         <!-- Supporting Corporate Copy -->
-        <p class="text-base sm:text-lg text-charcoal-200 leading-relaxed max-w-2xl">
-          {businessData.branding.heroDescription}
-        </p>
+        <div class="space-y-3">
+          <p class="text-base sm:text-lg text-white font-medium leading-relaxed max-w-2xl">
+            A Tradition of Automotive Care Since 1969 • 57 Years of Automotive Experience. Three Generations of Trust. One Commitment to Your Car.
+          </p>
+          <p class="text-sm sm:text-base text-charcoal-200 leading-relaxed max-w-2xl">
+            {businessData.brandStatementSubtitle}
+          </p>
+        </div>
 
-        <!-- Informational Key Indicators (Heritage, Dealerships, Distribution) -->
+        <!-- Informational Key Indicators -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-charcoal-800">
           <div class="p-3 rounded-md bg-charcoal-800/60 border border-charcoal-700/60">
             <span class="text-2xl sm:text-3xl font-heading font-black text-white block">1969</span>
             <span class="text-xs text-heritage-light font-medium uppercase tracking-wider">Established</span>
           </div>
           <div class="p-3 rounded-md bg-charcoal-800/60 border border-charcoal-700/60">
-            <span class="text-2xl sm:text-3xl font-heading font-black text-white block">2+</span>
-            <span class="text-xs text-heritage-light font-medium uppercase tracking-wider">Authorised Tyres</span>
+            <span class="text-2xl sm:text-3xl font-heading font-black text-white block">57 Years</span>
+            <span class="text-xs text-heritage-light font-medium uppercase tracking-wider">Experience</span>
           </div>
           <div class="p-3 rounded-md bg-charcoal-800/60 border border-charcoal-700/60 col-span-2 sm:col-span-1">
             <span class="text-2xl sm:text-3xl font-heading font-black text-white block">Kolhapur</span>
@@ -45,7 +50,7 @@ import { siteConfig } from '../config/site';
           </div>
         </div>
 
-        <!-- Informational Navigation Links (Strictly No Booking / Shopping buttons!) -->
+        <!-- Informational Action Links -->
         <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
           <a
             href={`tel:${siteConfig.phoneRaw}`}
@@ -95,4 +100,3 @@ import { siteConfig } from '../config/site';
     </div>
   </div>
 </section>
-

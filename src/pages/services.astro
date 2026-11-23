@@ -1,11 +1,13 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { servicesData } from '../data/services';
+import { businessData } from '../data/business';
 import { siteConfig } from '../config/site';
 
-const pageTitle = "Car Servicing, Wheel Alignment & Detailing | Precision Auto Service";
-const pageDescription = "Explore the 7 core automotive services offered by Precision Auto Service in Kolhapur: Car Servicing, Inspection, Wheel Alignment, Balancing, Tyre Sales, Interior Cleaning, and Detailing.";
+const pageTitle = "Automotive Services & Care Since 1969 | Precision Auto Service";
+const pageDescription = "Comprehensive car servicing, underchassis cleaning, complimentary inspection reports, computerized wheel alignment & balancing, Goodyear & Continental tyres in Kolhapur.";
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
@@ -14,21 +16,51 @@ const pageDescription = "Explore the 7 core automotive services offered by Preci
   <!-- Page Header -->
   <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
     <div class="container-custom">
-      <div class="max-w-3xl">
+      <div class="max-w-4xl">
         <span class="badge-heritage mb-3 inline-flex">
-          WORKSHOP EXPERTISE SINCE 1969
+          A TRADITION OF AUTOMOTIVE CARE SINCE 1969
         </span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
           AUTOMOTIVE SERVICES &amp; CARE
         </h1>
+        <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-gold">
+          "{businessData.motto}"
+        </p>
         <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
-          Comprehensive vehicle servicing, computerised wheel geometry, authorised tyre fitment, and thorough detailing performed in Kolhapur with professional workshop equipment.
+          Comprehensive vehicle servicing, deep underchassis cleaning, signature complimentary inspection reports, computerized wheel geometry, and authorised tyre fitment performed in Kolhapur with professional workshop equipment.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Detailed Service Showcase (Iterating over 7 core services with alternating layout) -->
+  <!-- Signature USP Hero Highlight: Complimentary Inspection Report -->
+  <section class="py-12 bg-charcoal-950 border-b border-charcoal-800">
+    <div class="container-custom">
+      <div class="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-800 border-2 border-heritage-gold/40 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-3 max-w-3xl">
+            <span class="badge-heritage text-xs">
+              OUR SIGNATURE USP • INTRODUCED IN 1969 BY MR. ARUN HINGWAY
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-black text-white">
+              {businessData.signatureUSP.title}
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal-200 leading-relaxed">
+              At a time when most service stations only washed cars, our founder introduced a complimentary vehicle inspection report with every wash. Examining fluid levels, mechanical components, and accessible undercarriage moving parts, this practice continues to define our commitment to your car's roadworthiness.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-charcoal-950 border border-charcoal-700 shrink-0 text-center sm:text-right">
+            <span class="text-xs text-charcoal-400 font-semibold uppercase block">SERVICE TRADITION</span>
+            <span class="text-3xl font-heading font-black text-heritage-gold">57 Years</span>
+            <span class="text-xs text-white block mt-0.5">Continuous Practice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Service Showcase (Iterating over core services with alternating layout) -->
   <section class="py-16 sm:py-20 bg-charcoal-950 divide-y divide-charcoal-800">
     {servicesData.map((service, index) => {
       const isEven = index % 2 === 1;
@@ -97,8 +129,58 @@ const pageDescription = "Explore the 7 core automotive services offered by Preci
     })}
   </section>
 
-  <!-- Informational Callout Banner -->
-  <section class="py-16 bg-charcoal-900 border-t border-charcoal-800">
+  <!-- Four Core Principles Section -->
+  <section class="py-16 sm:py-20 bg-charcoal-900 border-t border-b border-charcoal-800" aria-labelledby="principles-heading">
+    <div class="container-custom">
+      <SectionHeading
+        badge="OUR PRINCIPLES"
+        title="Our Four Core Service Principles"
+        subtitle="Every vehicle undergoing service at Precision Auto Service is evaluated against these four standards."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        {businessData.fourPrinciples.map((principle) => (
+          <div class="card-dark p-6 border-charcoal-700/80 hover:border-heritage-gold/40 transition-colors flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <span class="text-2xl font-heading font-black text-heritage-gold/50">
+                0{principle.number}
+              </span>
+              <h3 class="text-base font-heading font-bold text-white">
+                {principle.title}
+              </h3>
+              <p class="text-xs text-charcoal-300 leading-relaxed">
+                {principle.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Generational Vehicles Catered -->
+  <section class="py-16 bg-charcoal-950 border-b border-charcoal-800">
+    <div class="container-custom text-center max-w-4xl">
+      <span class="badge-heritage text-xs mb-3 inline-flex">BROAD TECHNICAL VERSATILITY</span>
+      <h2 class="text-2xl sm:text-3xl font-heading font-black text-white">
+        Catering to Every Era of Automobiles
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-charcoal-200 leading-relaxed max-w-2xl mx-auto">
+        From vintage classics to modern petrol, diesel, hybrid, and electric vehicles, our technicians combine mechanical experience with contemporary diagnostic systems.
+      </p>
+
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        {businessData.generationalReach.vehicleCategories.map((cat) => (
+          <span class="px-3.5 py-1.5 rounded-full bg-charcoal-900 border border-charcoal-700 text-xs font-bold text-white">
+            {cat}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Consultation Banner -->
+  <section class="py-16 bg-charcoal-900">
     <div class="container-custom text-center max-w-3xl">
       <span class="badge-heritage mb-3 inline-flex">
         DIRECT WORKSHOP ENQUIRIES

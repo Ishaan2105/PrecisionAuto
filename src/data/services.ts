@@ -6,127 +6,128 @@ export interface ServiceItem {
   keyHighlights: string[];
   icon: string;
   image: string;
+  isUSP?: boolean;
 }
 
 export const servicesData: ServiceItem[] = [
   {
     id: 'car-servicing',
-    title: 'CAR SERVICING',
-    shortDescription: 'Comprehensive automobile maintenance and routine servicing to keep vehicles operating dependably.',
+    title: 'COMPREHENSIVE CAR SERVICING',
+    shortDescription: 'Thorough vehicle maintenance, mechanical condition checks, and essential fluid reviews.',
     fullDescription: [
-      'Precision Auto Service provides automobile servicing and maintenance facilities designed to help vehicle owners keep their cars in optimal mechanical health.',
-      'Routine vehicle maintenance is vital for engine longevity, fuel efficiency, and road safety. Servicing focuses on preventive care, routine fluid checks, and general vehicle condition evaluations based on vehicle usage and manufacturer intervals.'
+      'Our approach to car servicing goes far beyond routine cleaning. Founded on the principle that servicing means understanding the vehicle and inspecting its mechanical condition, we help customers detect potential concerns before they become major problems.',
+      'Our comprehensive servicing protocol includes checking engine oil levels, inspecting accessible moving parts underneath the vehicle, examining mechanical components, and providing honest technical recommendations tailored to the car\'s operating requirements.'
     ],
     keyHighlights: [
-      'Routine periodic maintenance',
-      'Preventive vehicle health care',
-      'Engine fluid & operational checks',
-      'General mechanical condition assessment'
+      'Thorough vehicle mechanical condition inspection',
+      'Engine oil levels and essential fluid checks',
+      'Inspection of accessible moving parts underneath',
+      'Catering to vintage cars, modern petrol/diesel, hybrids & EVs'
     ],
     icon: 'Wrench',
     image: '/images/services/car-servicing.svg',
   },
   {
     id: 'car-inspection',
-    title: 'CAR INSPECTION',
-    shortDescription: 'Systematic vehicle evaluation to understand mechanical health and detect potential maintenance requirements.',
+    title: 'COMPLIMENTARY VEHICLE INSPECTION REPORT',
+    shortDescription: 'Our signature USP introduced in 1969: a detailed complimentary condition report provided with every car wash.',
     fullDescription: [
-      'Regular vehicle inspection helps identify the general condition of a car and highlights areas that may require attention before they develop into major mechanical problems.',
-      'A structured visual and mechanical inspection provides vehicle owners with clarity regarding their automobile\'s condition, wear patterns, and upcoming service needs.'
+      'Introduced in 1969 by our founder, Mr. Arun Hingway, providing a complimentary vehicle inspection report alongside a car wash is our most distinctive tradition. While others stopped at washing, we believed car owners deserved an understanding of their vehicle\'s mechanical health.',
+      'During every service, our technicians review undercarriage parts, fluid levels, tyre condition, and accessible mechanical components. This complimentary report helps you drive away with complete confidence in your vehicle.'
     ],
     keyHighlights: [
-      'Comprehensive vehicle walk-around',
-      'Under-body and structural review',
-      'Wear and tear observation',
-      'Maintenance requirements assessment'
+      'Signature practice continuous since 1969',
+      'Complimentary with every car wash',
+      'Early detection of mechanical wear & tear',
+      'Clear, transparent vehicle condition review'
     ],
     icon: 'ClipboardCheck',
     image: '/images/services/car-inspection.svg',
+    isUSP: true,
+  },
+  {
+    id: 'car-washing',
+    title: 'CAR WASHING & UNDERCHASSIS CLEANING',
+    shortDescription: 'Deep exterior washing and specialized underchassis cleaning to remove road mud, grime, and corrosive deposits.',
+    fullDescription: [
+      'We believe in thorough car washing rather than superficial exterior cleaning. A vehicle\'s underside is continually exposed to mud, road dust, salt, and corrosive grime that remains unseen.',
+      'Our dedicated high-pressure underchassis washing dislodges caked mud and road debris from wheel wells, suspension mountings, and the chassis floor, helping prevent corrosion and preserving vehicle integrity.'
+    ],
+    keyHighlights: [
+      'Thorough exterior body foam and pressure wash',
+      'Specialised underchassis high-pressure cleaning',
+      'Wheel arch and underbody debris extraction',
+      'Critical corrosion prevention for long-term health'
+    ],
+    icon: 'Shield',
+    image: '/images/services/car-detailing.svg',
   },
   {
     id: 'wheel-alignment',
-    title: 'WHEEL ALIGNMENT',
-    shortDescription: 'Precision angle calibration ensuring directional stability, responsive handling, and uniform tyre wear.',
+    title: 'COMPUTERIZED WHEEL ALIGNMENT',
+    shortDescription: 'Precision angle calibration to eliminate tyre drag, prevent uneven wear, and enhance directional stability.',
     fullDescription: [
-      'Professional wheel alignment is an indispensable aspect of vehicle maintenance. Proper alignment ensures that wheels are perpendicular to the road and parallel to each other.',
-      'Correct alignment contributes significantly to vehicle handling, prevents steering pull, improves high-speed driving stability, and prevents premature or uneven tyre wear.'
+      'Correct wheel alignment plays a vital role in vehicle handling, tyre longevity, and driving comfort. Using computerized alignment systems, we measure camber, caster, and toe angles against precise manufacturer specifications.',
+      'Proper alignment reduces uneven tyre wear, improves high-speed straight-line stability, ensures responsive steering feedback, and eliminates unnecessary suspension strain.'
     ],
     keyHighlights: [
-      'Camber, caster, and toe angle calibration',
-      'Straight-line driving stability',
-      'Even tyre contact and wear management',
-      'Enhanced steering responsiveness'
+      'Computerized multi-angle optical calibration',
+      'Reduces uneven tyre tread wear',
+      'Improves directional stability and steering control',
+      'Optimizes rolling resistance and fuel efficiency'
     ],
     icon: 'Compass',
     image: '/images/services/wheel-alignment.svg',
   },
   {
     id: 'wheel-balancing',
-    title: 'WHEEL BALANCING',
-    shortDescription: 'Computerized dynamic balancing to eliminate wheel vibrations and deliver smooth, comfortable rides.',
+    title: 'COMPUTERIZED WHEEL BALANCING',
+    shortDescription: 'High-speed dynamic balancing eliminating wheel vibrations for a smooth, stable, and comfortable drive.',
     fullDescription: [
-      'Wheel balancing corrects weight discrepancies across the wheel-and-tyre assembly. Even a microscopic difference in weight distribution can generate noticeable vibrations at driving speeds.',
-      'Properly balanced wheels eliminate steering vibration, minimize suspension stress, protect wheel bearings, and extend the overall lifespan of the tyres.'
+      'Wheel balancing ensures that the rotational weight of the tyre and rim assembly is evenly distributed. Even minor mass discrepancies create noticeable steering wheel vibrations at highway speeds.',
+      'Our computerized wheel balancing machine detects microscopic weight imbalances and applies precision balancing weights, protecting wheel bearings and delivering a smooth, vibration-free ride.'
     ],
     keyHighlights: [
-      'Dynamic rotational balance correction',
-      'Steering vibration reduction',
-      'Smooth high-speed driving comfort',
-      'Protection of suspension and wheel bearings'
+      'Computerized dynamic spin balancing',
+      'Eliminates steering wheel and cabin vibration',
+      'Protects suspension arms and wheel bearings',
+      'Promotes even tyre wear and highway smoothness'
     ],
     icon: 'Disc',
     image: '/images/services/wheel-balancing.svg',
   },
   {
     id: 'tyre-sales',
-    title: 'TYRE SALES',
-    shortDescription: 'Authorised dealership access to Goodyear and Continental tyre ranges tailored to passenger cars.',
+    title: 'TYRE SALES & EXPERT FITMENT',
+    shortDescription: 'Authorised dealership for Goodyear and Continental Tyres with professional sizing and fitment guidance.',
     fullDescription: [
-      'Precision Auto Service is proudly associated with world-leading tyre manufacturers Goodyear and Continental. Selecting the correct tyre pattern and construction is fundamental to braking efficiency, wet grip, and vehicle safety.',
-      'Our team provides knowledgeable guidance to help vehicle owners select the right tyre configuration matching their driving conditions, vehicle specifications, and performance requirements.'
+      'Precision Auto Service is an authorised dealer for Goodyear Tyres and Continental Tyres. Tyres are the only contact between your vehicle and the road, making correct compound and tread selection critical for braking safety.',
+      'Backed by our decades of tyre experience dating back to our Apollo dealership in 1999 and subsequent associations with Michelin and Falken, we provide honest advice on tyre specifications tailored to your car and driving conditions.'
     ],
     keyHighlights: [
-      'Authorised Goodyear tyre dealer',
-      'Continental Tyres dealership partner',
-      'Tyre selection guidance based on usage',
-      'Genuine manufacturer-backed products'
+      'Authorised dealer for Goodyear & Continental Tyres',
+      'Legacy in organised tyre sales since 1999',
+      'Expert sizing, load index, and tread consultation',
+      'Professional mounting, inflation, and balancing'
     ],
     icon: 'CircleDot',
     image: '/images/services/tyre-sales.svg',
   },
   {
-    id: 'interior-cleaning',
-    title: 'CAR INTERIOR CLEANING',
-    shortDescription: 'Detailed cabin cleaning and hygiene care for upholstery, dashboard, and vehicle carpets.',
+    id: 'car-detailing',
+    title: 'CAR DETAILING & INTERIOR CARE',
+    shortDescription: 'Meticulous exterior paint refinement, cabin sanitization, and aesthetic preservation.',
     fullDescription: [
-      'Vehicle interior cleaning helps maintain a fresh, clean, and comfortable cabin environment for drivers and passengers alike.',
-      'Regular interior care removes dust, dirt accumulation, and debris from carpets, seats, door trims, and dashboard surfaces, preserving vehicle cabin aesthetics and hygiene.'
+      'Car detailing complements our traditional servicing philosophy by giving vehicle owners the option to take care of both the appearance and physical condition of their cars.',
+      'Through careful washing, paint decontamination, trim protection, and deep interior cabin hygiene, our detailing care preserves exterior lustre and maintains a pristine interior environment.'
     ],
     keyHighlights: [
-      'Deep interior cabin vacuuming',
-      'Upholstery and seat hygiene maintenance',
-      'Dashboard and trim surface care',
-      'Odor and dust reduction'
+      'Deep exterior paint cleaning and decontamination',
+      'Interior upholstery vacuuming and cabin sanitization',
+      'Dashboard, trim, and leather/fabric preservation',
+      'Enhanced vehicle presentation and long-term value'
     ],
     icon: 'Sparkles',
     image: '/images/services/interior-cleaning.svg',
   },
-  {
-    id: 'car-detailing',
-    title: 'CAR DETAILING',
-    shortDescription: 'Meticulous exterior and interior cosmetic care focused on preserving aesthetic presentation and finish.',
-    fullDescription: [
-      'Car detailing focuses on the deep aesthetic cleanliness, exterior paint preservation, and visual refinement of the vehicle.',
-      'Through careful washing, surface decontamination, and high-quality protective techniques, car detailing helps preserve the vehicle\'s exterior lustre and showroom presentation.'
-    ],
-    keyHighlights: [
-      'Thorough exterior wash and decontamination',
-      'Paintwork finish refinement',
-      'Glass and trim enhancement',
-      'Long-lasting aesthetic protection'
-    ],
-    icon: 'ShieldCheck',
-    image: '/images/services/car-detailing.svg',
-  },
 ];
-
