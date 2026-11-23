@@ -9,10 +9,10 @@ interface Props {
 const { brand, featured = false } = Astro.props;
 ---
 
-<article class={`card-dark flex flex-col h-full overflow-hidden ${featured ? 'border-heritage-gold/50' : ''}`}>
+<article class={`card-dark flex flex-col h-full overflow-hidden ${featured ? 'ring-2 ring-heritage-gold' : ''}`}>
   <!-- Brand Header & Official Logo Showcase -->
-  <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-col items-center justify-center min-h-[140px] text-center">
-    <div class="w-full max-w-[250px] h-[68px] bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden flex items-center justify-center mx-auto">
+  <div class="p-6 bg-white/80 border-b-2 border-black flex flex-col items-center justify-center min-h-[140px] text-center">
+    <div class="w-full max-w-[250px] h-[68px] bg-white rounded-lg border-2 border-black shadow-xs overflow-hidden flex items-center justify-center mx-auto">
       <img
         src={brand.logo}
         alt={`${brand.name} official logo`}
@@ -30,7 +30,7 @@ const { brand, featured = false } = Astro.props;
   </div>
 
   <!-- Hero Product Representation -->
-  <div class="w-full aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200 flex items-center justify-center">
+  <div class="w-full aspect-[16/10] bg-slate-200/60 overflow-hidden border-b-2 border-black flex items-center justify-center">
     <img
       src={brand.heroImage}
       alt={`${brand.name} automotive products at Precision Auto Service`}

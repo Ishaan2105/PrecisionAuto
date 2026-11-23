@@ -19,8 +19,8 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
           type="button"
           class={`gallery-filter-btn px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wider transition-all min-h-[44px] ${
             cat.id === initialFilter
-              ? 'bg-heritage-gold text-charcoal-950 shadow-xs'
-              : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 border border-slate-200 shadow-xs'
+              ? 'bg-heritage-gold text-charcoal-950 border-2 border-black shadow-xs'
+              : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 border-2 border-black shadow-xs'
           }`}
           data-filter={cat.id}
           role="tab"
@@ -39,7 +39,7 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
         class="gallery-item card-dark overflow-hidden flex flex-col group transition-all duration-300"
         data-category={item.category}
       >
-        <div class="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200 flex items-center justify-center">
+        <div class="relative w-full aspect-[16/10] bg-slate-200/60 overflow-hidden border-b-2 border-black flex items-center justify-center">
           <img
             src={item.image}
             alt={item.alt}

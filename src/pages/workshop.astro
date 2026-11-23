@@ -45,7 +45,7 @@ const pageDescription = "Explore the workshop infrastructure and equipment at Pr
         {workshopEquipment.map((item, index) => (
           <article class="card-dark flex flex-col h-full overflow-hidden group">
             <!-- Equipment Media Container -->
-            <div class="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200">
+            <div class="relative w-full aspect-[16/10] bg-slate-200/60 overflow-hidden border-b-2 border-black">
               <img
                 src={item.image}
                 alt={item.name}
@@ -117,14 +117,14 @@ const pageDescription = "Explore the workshop infrastructure and equipment at Pr
         </div>
 
         <div class="lg:col-span-6">
-          <div class="p-6 sm:p-8 rounded-xl bg-white border border-slate-200 shadow-xs space-y-4">
+          <div class="p-6 sm:p-8 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-xs space-y-4">
             <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900">
               Workshop Location &amp; Premises Notes
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Precision Auto Service has provided continuous automotive workshop facilities in Kolhapur since 1969. As part of our commitment to maintaining modern service facilities, relocation planning is underway.
             </p>
-            <div class="p-4 rounded-md bg-amber-50/70 border border-amber-200 text-xs text-heritage-light">
+            <div class="p-4 rounded-md bg-white border-2 border-black text-xs text-slate-800">
               <strong>Notice for Visitors:</strong> Please telephone <a href={`tel:${siteConfig.phoneRaw}`} class="underline font-bold text-heritage-dark font-black">{siteConfig.phone}</a> prior to arrival for updated directions to the current workshop bays.
             </div>
           </div>

@@ -28,7 +28,7 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
         
         <!-- Big Stat Block (lg:col-span-5) -->
         <div class="lg:col-span-5">
-          <div class="card-dark p-8 sm:p-10 border-heritage-gold/40 bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 relative overflow-hidden shadow-xs">
+          <div class="card-dark p-8 sm:p-10 relative overflow-hidden shadow-xs">
             <!-- Background Decorative Year Watermark -->
             <div class="absolute -right-6 -bottom-8 text-8xl sm:text-9xl font-heading font-black text-slate-900/5 select-none pointer-events-none">
               1969
@@ -78,8 +78,8 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
           </p>
 
           <!-- Signature USP Banner -->
-          <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-300/80 shadow-xs flex items-start gap-4">
-            <div class="w-10 h-10 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+          <div class="p-5 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-xs flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 border-2 border-black flex items-center justify-center shrink-0 mt-0.5">
               <svg class="w-5 h-5 text-heritage-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M9 11l3 3L22 4"/>
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
@@ -126,7 +126,7 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
         {businessData.fourPrinciples.map((principle) => (
-          <div class="card-dark p-6 border-slate-200 hover:border-heritage-gold/50 shadow-xs transition-colors flex flex-col justify-between space-y-3">
+          <div class="card-dark p-6 shadow-xs flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <span class="text-2xl font-heading font-black text-heritage-dark/40">
                 0{principle.number}
@@ -219,7 +219,7 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
       </div>
 
       <!-- Historical Tyre Legacy Note -->
-      <div class="mt-12 p-6 rounded-xl bg-white border border-slate-200 shadow-xs max-w-3xl mx-auto text-xs text-slate-600 space-y-3">
+      <div class="mt-12 p-6 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-xs max-w-3xl mx-auto text-xs text-slate-600 space-y-3">
         <div class="flex items-center gap-2 text-heritage-dark font-bold text-sm">
           <svg class="w-4 h-4 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/>
@@ -292,7 +292,7 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {workshopEquipment.slice(0, 3).map((item) => (
           <div class="card-dark p-5 flex flex-col group">
-            <div class="w-full aspect-[16/10] bg-slate-100 rounded-md overflow-hidden border border-slate-200 mb-4">
+            <div class="w-full aspect-[16/10] bg-slate-200/60 rounded-md overflow-hidden border-2 border-black mb-4">
               <img
                 src={item.image}
                 alt={item.name}
