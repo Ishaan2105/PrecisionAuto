@@ -11,11 +11,11 @@ const { fullWidth = false } = Astro.props;
 
 <div class={`card-dark p-6 sm:p-8 ${fullWidth ? 'w-full' : 'max-w-2xl mx-auto'}`}>
   <!-- Heading & Heritage -->
-  <div class="border-b border-charcoal-700/80 pb-6 mb-6">
-    <h3 class="text-2xl sm:text-3xl font-heading font-black tracking-tight text-white">
+  <div class="border-b border-slate-200 pb-6 mb-6">
+    <h3 class="text-2xl sm:text-3xl font-heading font-black tracking-tight text-slate-900">
       {businessData.name}
     </h3>
-    <p class="text-sm text-charcoal-200 mt-1">
+    <p class="text-sm text-slate-600 mt-1">
       {businessData.tagline}
     </p>
   </div>
@@ -23,51 +23,51 @@ const { fullWidth = false } = Astro.props;
   <!-- Contact Information Grid -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
     <!-- Telephone -->
-    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
-      <div class="p-2.5 rounded-md bg-heritage-gold/10 text-heritage-gold flex-shrink-0">
+    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-slate-50 border border-slate-200">
+      <div class="p-2.5 rounded-md bg-amber-100 text-heritage-dark flex-shrink-0">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
       </div>
       <div>
-        <span class="text-xs font-heading font-bold text-charcoal-400 block tracking-wider uppercase">
+        <span class="text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
           TELEPHONE
         </span>
         <a 
           href={`tel:${siteConfig.phoneRaw}`} 
-          class="text-base sm:text-lg font-bold text-white hover:text-heritage-gold transition-colors inline-block mt-0.5"
+          class="text-base sm:text-lg font-bold text-slate-900 hover:text-heritage-dark transition-colors inline-block mt-0.5"
         >
           {siteConfig.phone}
         </a>
-        <span class="text-[11px] text-charcoal-400 block mt-0.5">Direct workshop line</span>
+        <span class="text-[11px] text-slate-500 block mt-0.5">Direct workshop line</span>
       </div>
     </div>
 
     <!-- Email Address -->
-    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
-      <div class="p-2.5 rounded-md bg-heritage-gold/10 text-heritage-gold flex-shrink-0">
+    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-slate-50 border border-slate-200">
+      <div class="p-2.5 rounded-md bg-amber-100 text-heritage-dark flex-shrink-0">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect width="20" height="16" x="2" y="4" rx="2"/>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
         </svg>
       </div>
       <div>
-        <span class="text-xs font-heading font-bold text-charcoal-400 block tracking-wider uppercase">
+        <span class="text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
           EMAIL ADDRESS
         </span>
         <a 
           href={`mailto:${siteConfig.email}`} 
-          class="text-sm sm:text-base font-bold text-white hover:text-heritage-gold transition-colors inline-block mt-0.5 break-all"
+          class="text-sm sm:text-base font-bold text-slate-900 hover:text-heritage-dark transition-colors inline-block mt-0.5 break-all"
         >
           {siteConfig.email}
         </a>
-        <span class="text-[11px] text-charcoal-400 block mt-0.5">Official communication</span>
+        <span class="text-[11px] text-slate-500 block mt-0.5">Official communication</span>
       </div>
     </div>
 
     <!-- Instagram Profile -->
-    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
-      <div class="p-2.5 rounded-md bg-heritage-gold/10 text-heritage-gold flex-shrink-0">
+    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-slate-50 border border-slate-200">
+      <div class="p-2.5 rounded-md bg-amber-100 text-heritage-dark flex-shrink-0">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
@@ -75,57 +75,57 @@ const { fullWidth = false } = Astro.props;
         </svg>
       </div>
       <div>
-        <span class="text-xs font-heading font-bold text-charcoal-400 block tracking-wider uppercase">
+        <span class="text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
           INSTAGRAM
         </span>
         <a 
           href={siteConfig.instagram} 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="text-base font-bold text-white hover:text-heritage-gold transition-colors inline-block mt-0.5"
+          class="text-base font-bold text-slate-900 hover:text-heritage-dark transition-colors inline-block mt-0.5"
         >
           {siteConfig.instagramHandle}
         </a>
-        <span class="text-[11px] text-charcoal-400 block mt-0.5">Official social channel</span>
+        <span class="text-[11px] text-slate-500 block mt-0.5">Official social channel</span>
       </div>
     </div>
 
     <!-- Location Context -->
-    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-charcoal-900 border border-charcoal-800">
-      <div class="p-2.5 rounded-md bg-heritage-gold/10 text-heritage-gold flex-shrink-0">
+    <div class="flex items-start gap-3.5 p-4 rounded-lg bg-slate-50 border border-slate-200">
+      <div class="p-2.5 rounded-md bg-amber-100 text-heritage-dark flex-shrink-0">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
           <circle cx="12" cy="10" r="3"/>
         </svg>
       </div>
       <div>
-        <span class="text-xs font-heading font-bold text-charcoal-400 block tracking-wider uppercase">
+        <span class="text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
           LOCATION
         </span>
-        <span class="text-base font-bold text-white block mt-0.5">
+        <span class="text-base font-bold text-slate-900 block mt-0.5">
           {businessData.location.city}, Maharashtra
         </span>
-        <span class="text-[11px] text-charcoal-400 block mt-0.5">India</span>
+        <span class="text-[11px] text-slate-500 block mt-0.5">India</span>
       </div>
     </div>
   </div>
 
   <!-- Location & Relocation Information Box -->
-  <div class="mt-6 p-4 rounded-lg bg-charcoal-950 border border-charcoal-800">
+  <div class="mt-6 p-4 rounded-lg bg-amber-50/60 border border-amber-200/80">
     <div class="flex items-start gap-3">
       <svg class="w-5 h-5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="10"/>
         <line x1="12" y1="8" x2="12" y2="12"/>
         <line x1="12" y1="16" x2="12.01" y2="16"/>
       </svg>
-      <div class="text-xs text-charcoal-200 space-y-1">
-        <p class="font-bold text-white">
+      <div class="text-xs text-slate-700 space-y-1">
+        <p class="font-bold text-slate-900">
           Workshop Premises Notice:
         </p>
         <p class="leading-relaxed">
           {businessData.location.addressNote}
         </p>
-        <p class="text-[11px] text-charcoal-400 pt-1">
+        <p class="text-[11px] text-slate-500 pt-1">
           Historical Reference Address: {businessData.location.historicalAddress} (Under relocation transition)
         </p>
       </div>

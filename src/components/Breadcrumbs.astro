@@ -11,11 +11,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumbs" class="py-4 border-b border-charcoal-700 bg-charcoal-900/60 text-xs sm:text-sm">
+<nav aria-label="Breadcrumbs" class="py-4 border-b border-slate-200 bg-white/80 backdrop-blur-sm text-xs sm:text-sm">
   <div class="container-custom">
-    <ol class="flex items-center flex-wrap gap-2 text-charcoal-200">
+    <ol class="flex items-center flex-wrap gap-2 text-slate-600">
       <li>
-        <a href="/" class="hover:text-white transition-colors flex items-center gap-1 focus:outline-none focus:text-heritage-gold">
+        <a href="/" class="hover:text-slate-950 transition-colors flex items-center gap-1 focus:outline-none focus:text-heritage-dark">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
             <polyline points="9 22 9 12 15 12 15 22"/>
@@ -27,15 +27,15 @@ const { items } = Astro.props;
         const isLast = index === items.length - 1;
         return (
           <li class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 text-charcoal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"/>
             </svg>
             {isLast || !item.href ? (
-              <span class="text-heritage-gold font-semibold" aria-current="page">
+              <span class="text-heritage-dark font-bold" aria-current="page">
                 {item.title}
               </span>
             ) : (
-              <a href={item.href} class="hover:text-white transition-colors focus:outline-none focus:text-heritage-gold">
+              <a href={item.href} class="hover:text-slate-950 transition-colors focus:outline-none focus:text-heritage-dark">
                 {item.title}
               </a>
             )}

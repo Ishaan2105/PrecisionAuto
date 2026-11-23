@@ -16,7 +16,7 @@ const normalize = (path: string) => {
 const activePath = normalize(currentPath);
 ---
 
-<header class="site-header sticky top-0 z-50 bg-charcoal-900/95 backdrop-blur-md border-b border-charcoal-700/80 transition-all duration-200">
+<header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs transition-all duration-200">
   <!-- Main Navigation Row -->
   <div class="container-custom">
     <div class="flex items-center justify-between h-20 sm:h-22 gap-4">
@@ -40,8 +40,8 @@ const activePath = normalize(currentPath);
               href={item.href}
               class={`whitespace-nowrap px-2 py-1.5 xl:px-3 xl:py-2 text-[11px] xl:text-xs 2xl:text-sm font-heading font-bold tracking-wider rounded-md transition-colors relative min-h-[40px] xl:min-h-[44px] flex items-center justify-center ${
                 isCurrent
-                  ? 'text-heritage-gold bg-charcoal-800'
-                  : 'text-charcoal-200 hover:text-white hover:bg-charcoal-800/60'
+                  ? 'text-heritage-dark font-black bg-amber-50/90'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
               }`}
               aria-current={isCurrent ? 'page' : undefined}
             >
@@ -58,7 +58,7 @@ const activePath = normalize(currentPath);
       <div class="flex items-center gap-2 lg:hidden">
         <a 
           href={`tel:${siteConfig.phoneRaw}`} 
-          class="p-2.5 rounded-md text-heritage-gold bg-charcoal-800 min-h-[44px] min-w-[44px] flex items-center justify-center"
+          class="p-2.5 rounded-md text-heritage-dark bg-amber-50 hover:bg-amber-100 border border-amber-200/60 min-h-[44px] min-w-[44px] flex items-center justify-center"
           aria-label="Call Precision Auto Service"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -69,7 +69,7 @@ const activePath = normalize(currentPath);
         <button
           type="button"
           id="mobile-menu-toggle"
-          class="p-2.5 rounded-md text-charcoal-200 hover:text-white bg-charcoal-800 focus:outline-none focus:ring-2 focus:ring-heritage-gold min-h-[44px] min-w-[44px] flex items-center justify-center"
+          class="p-2.5 rounded-md text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-heritage-gold min-h-[44px] min-w-[44px] flex items-center justify-center"
           aria-controls="mobile-navigation-drawer"
           aria-expanded="false"
           aria-label="Toggle navigation menu"
@@ -91,11 +91,11 @@ const activePath = normalize(currentPath);
   <!-- Mobile Navigation Drawer -->
   <div
     id="mobile-navigation-drawer"
-    class="lg:hidden hidden bg-charcoal-900 border-b border-charcoal-700 shadow-2xl transition-all"
+    class="lg:hidden hidden bg-white border-b border-slate-200 shadow-xl transition-all"
     aria-label="Mobile Navigation Menu"
   >
     <div class="container-custom py-6 space-y-4">
-      <div class="pb-3 border-b border-charcoal-800">
+      <div class="pb-3 border-b border-slate-200">
         <span class="badge-heritage text-xs">
           SINCE 1969 • 57 YEARS IN KOLHAPUR
         </span>
@@ -109,8 +109,8 @@ const activePath = normalize(currentPath);
               href={item.href}
               class={`px-4 py-3 rounded-lg text-sm font-heading font-bold tracking-wider flex items-center justify-between min-h-[44px] transition-colors ${
                 isCurrent
-                  ? 'text-heritage-gold bg-charcoal-800 border-l-4 border-heritage-gold'
-                  : 'text-charcoal-200 hover:text-white hover:bg-charcoal-800/50'
+                  ? 'text-heritage-dark bg-amber-50 border-l-4 border-heritage-gold'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-current={isCurrent ? 'page' : undefined}
             >
@@ -126,7 +126,7 @@ const activePath = normalize(currentPath);
       </nav>
 
       <!-- Direct Contact Informational Panel in Mobile Drawer -->
-      <div class="pt-4 border-t border-charcoal-800 space-y-3">
+      <div class="pt-4 border-t border-slate-200 space-y-3">
         <a
           href={`tel:${siteConfig.phoneRaw}`}
           class="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-md font-heading font-bold text-sm tracking-wider text-charcoal-900 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[48px]"
@@ -137,9 +137,9 @@ const activePath = normalize(currentPath);
           <span>TELEPHONE: {siteConfig.phone}</span>
         </a>
 
-        <div class="flex items-center justify-between text-xs text-charcoal-300 px-2 pt-1">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-2 pt-1">
           <span>{siteConfig.email}</span>
-          <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="text-heritage-light hover:underline">
+          <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="text-heritage-dark font-medium hover:underline">
             {siteConfig.instagramHandle}
           </a>
         </div>

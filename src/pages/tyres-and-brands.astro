@@ -15,19 +15,19 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
   <Breadcrumbs items={[{ title: 'Tyres & Brands' }]} />
 
   <!-- Page Header -->
-  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+  <section class="py-12 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
     <div class="container-custom">
       <div class="max-w-4xl">
         <span class="badge-heritage mb-3 inline-flex">
           AUTHORISED TYRE DEALERSHIPS • KOLHAPUR
         </span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
           GOODYEAR &amp; CONTINENTAL TYRES
         </h1>
         <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-gold">
           Current Dealerships Commenced in 2026 • Organised Tyre Sales Since 1999
         </p>
-        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
           Precision Auto Service and sister concern Precision Services represent globally recognised tyre innovators Goodyear and Continental. Genuine tyres, manufacturer warranty backing, computerized balancing, and technical sizing guidance in Kolhapur.
         </p>
       </div>
@@ -35,7 +35,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
   </section>
 
   <!-- Current Tyre Brand Showcases (Goodyear & Continental) -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 divide-y divide-charcoal-800">
+  <section class="py-16 sm:py-20 bg-transparent divide-y divide-slate-200">
     {tyreBrands.map((brand, index) => {
       const isEven = index % 2 === 1;
       return (
@@ -45,9 +45,9 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
               
               <!-- Brand Logo & Product Media (lg:col-span-6) -->
               <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                <div class="card-dark overflow-hidden border-charcoal-700 shadow-2xl">
+                <div class="card-dark overflow-hidden border-slate-200 shadow-md">
                   <!-- Official Logo Header Box -->
-                  <div class="p-6 bg-charcoal-900 border-b border-charcoal-700/80 flex items-center justify-center">
+                  <div class="p-6 bg-slate-50 border-b border-slate-200 flex items-center justify-center">
                     <div class="w-full max-w-[250px] h-[68px] bg-white rounded-lg border-2 border-white shadow-md overflow-hidden flex items-center justify-center mx-auto">
                       <img
                         src={brand.logo}
@@ -60,7 +60,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
                     </div>
                   </div>
                   <!-- Tyre Visual Representation -->
-                  <div class="w-full aspect-[16/10] bg-charcoal-950 overflow-hidden">
+                  <div class="w-full aspect-[16/10] bg-slate-100 overflow-hidden">
                     <img
                       src={brand.heroImage}
                       alt={`${brand.name} tyres at Precision Auto Service`}
@@ -79,23 +79,23 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
                   <span class="badge-heritage text-xs mb-2">
                     {brand.relationshipBadge}
                   </span>
-                  <h2 class="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight">
+                  <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900 tracking-tight">
                     {brand.name} TYRES
                   </h2>
                 </div>
 
-                <div class="space-y-4 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+                <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                   {brand.description.map((p) => (
                     <p>{p}</p>
                   ))}
                 </div>
 
                 <!-- Engineering Attributes -->
-                <div class="pt-4 border-t border-charcoal-800">
-                  <h3 class="text-xs font-heading font-bold text-white uppercase tracking-wider mb-3">
+                <div class="pt-4 border-t border-slate-200">
+                  <h3 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-3">
                     Dealership Highlights:
                   </h3>
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-charcoal-300">
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600">
                     {brand.features.map((feature) => (
                       <li class="flex items-start gap-2">
                         <svg class="w-4 h-4 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -108,7 +108,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
                 </div>
 
                 {brand.disclaimer && (
-                  <p class="text-[11px] text-charcoal-400 italic pt-2">
+                  <p class="text-[11px] text-slate-500 italic pt-2">
                     {brand.disclaimer}
                   </p>
                 )}
@@ -122,7 +122,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
   </section>
 
   <!-- Our Tyre Journey & Historical Brand Associations Section -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-t border-b border-charcoal-800" aria-labelledby="tyre-heritage-heading">
+  <section class="py-16 sm:py-20 bg-white/60 border-t border-b border-slate-200 backdrop-blur-xs" aria-labelledby="tyre-heritage-heading">
     <div class="container-custom">
       <SectionHeading
         badge="TYRE HERITAGE SINCE 1999"
@@ -131,8 +131,8 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
       />
 
       <div class="max-w-4xl mx-auto space-y-6 mt-12">
-        <div class="p-6 rounded-xl bg-charcoal-950 border border-charcoal-800 text-sm text-charcoal-200 leading-relaxed space-y-3">
-          <h3 class="text-base font-heading font-bold text-white">
+        <div class="p-6 rounded-xl bg-white border border-slate-200 shadow-xs text-sm text-slate-600 leading-relaxed space-y-3">
+          <h3 class="text-base font-heading font-bold text-slate-900">
             The Founding of Sister Concern Precision Services (31st August 1999)
           </h3>
           <p>
@@ -145,22 +145,22 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {historicalTyreBrands.map((hist) => (
-            <div class="card-dark p-6 border-charcoal-800 space-y-3">
+            <div class="card-dark p-6 border-slate-200 space-y-3">
               <span class="badge-heritage text-[11px]">{hist.dealershipYear}</span>
-              <h4 class="text-lg font-heading font-black text-white">
+              <h4 class="text-lg font-heading font-black text-slate-900">
                 {hist.name}
               </h4>
               <p class="text-xs text-heritage-light font-semibold">
                 {hist.role}
               </p>
-              <p class="text-xs text-charcoal-300 leading-relaxed">
+              <p class="text-xs text-slate-600 leading-relaxed">
                 {hist.summary}
               </p>
             </div>
           ))}
         </div>
 
-        <div class="p-4 rounded-lg bg-charcoal-950 border border-charcoal-800 text-center text-xs text-charcoal-300">
+        <div class="p-4 rounded-lg bg-white border border-slate-200 shadow-xs text-center text-xs text-slate-600">
           <p>
             Today, our tyre business continues to thrive with <strong>Goodyear</strong> and <strong>Continental</strong>, combining decades of tyre knowledge with computerized wheel alignment and dynamic balancing.
           </p>
@@ -170,7 +170,7 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
   </section>
 
   <!-- Technical Tyre Guidance Section (Educational Informational Content) -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800">
+  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200">
     <div class="container-custom">
       <SectionHeading
         badge="TECHNICAL ADVICE"
@@ -187,10 +187,10 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
               <line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
           </div>
-          <h3 class="text-base sm:text-lg font-heading font-black text-white mb-2">
+          <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
             Tread Depth &amp; Wet Braking
           </h3>
-          <p class="text-sm text-charcoal-200 leading-relaxed">
+          <p class="text-sm text-slate-600 leading-relaxed">
             Sufficient tread depth is essential for water dispersion on monsoon roads. Worn tyres significantly increase hydroplaning risk and extend wet-braking distances.
           </p>
         </div>
@@ -202,10 +202,10 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
               <polyline points="12 6 12 12 16 14"/>
             </svg>
           </div>
-          <h3 class="text-base sm:text-lg font-heading font-black text-white mb-2">
+          <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
             Pressure &amp; Nitrogen Inflation
           </h3>
-          <p class="text-sm text-charcoal-200 leading-relaxed">
+          <p class="text-sm text-slate-600 leading-relaxed">
             Maintaining manufacturer-specified tyre pressure prevents abnormal shoulder or center tread wear, maximizes fuel efficiency, and protects tyre sidewalls.
           </p>
         </div>
@@ -216,21 +216,21 @@ const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
           </div>
-          <h3 class="text-base sm:text-lg font-heading font-black text-white mb-2">
+          <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
             Wheel Alignment &amp; Balancing
           </h3>
-          <p class="text-sm text-charcoal-200 leading-relaxed">
+          <p class="text-sm text-slate-600 leading-relaxed">
             New tyres should always be accompanied by computerized wheel balancing and alignment calibration to ensure even wear patterns and protect suspension bushings.
           </p>
         </div>
       </div>
 
       <!-- Direct Informational Contact -->
-      <div class="mt-12 p-8 rounded-xl bg-charcoal-900 border border-charcoal-800 text-center max-w-2xl mx-auto space-y-4">
-        <h3 class="text-lg font-heading font-bold text-white">
+      <div class="mt-12 p-8 rounded-xl bg-white border border-slate-200 shadow-xs text-center max-w-2xl mx-auto space-y-4">
+        <h3 class="text-lg font-heading font-bold text-slate-900">
           Inquire About Tyre Availability in Kolhapur
         </h3>
-        <p class="text-xs sm:text-sm text-charcoal-200">
+        <p class="text-xs sm:text-sm text-slate-600">
           Precision Auto Service provides direct consultation on Goodyear and Continental tyre sizes suitable for your vehicle make and driving requirements.
         </p>
         <div class="pt-2">

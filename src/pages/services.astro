@@ -14,19 +14,19 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
   <Breadcrumbs items={[{ title: 'Our Services' }]} />
 
   <!-- Page Header -->
-  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800">
+  <section class="py-12 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
     <div class="container-custom">
       <div class="max-w-4xl">
         <span class="badge-heritage mb-3 inline-flex">
           A TRADITION OF AUTOMOTIVE CARE SINCE 1969
         </span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
           AUTOMOTIVE SERVICES &amp; CARE
         </h1>
         <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-gold">
           "{businessData.motto}"
         </p>
-        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
           Comprehensive vehicle servicing, deep underchassis cleaning, signature complimentary inspection reports, computerized wheel geometry, and authorised tyre fitment performed in Kolhapur with professional workshop equipment.
         </p>
       </div>
@@ -34,26 +34,26 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
   </section>
 
   <!-- Signature USP Hero Highlight: Complimentary Inspection Report -->
-  <section class="py-12 bg-charcoal-950 border-b border-charcoal-800">
+  <section class="py-12 bg-transparent border-b border-slate-200">
     <div class="container-custom">
-      <div class="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-800 border-2 border-heritage-gold/40 shadow-2xl relative overflow-hidden">
+      <div class="p-8 sm:p-10 rounded-2xl bg-gradient-to-r bg-amber-50/70 border-2 border-amber-300 shadow-md relative overflow-hidden">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           <div class="space-y-3 max-w-3xl">
             <span class="badge-heritage text-xs">
               OUR SIGNATURE USP • INTRODUCED IN 1969 BY MR. ARUN HINGWAY
             </span>
-            <h2 class="text-2xl sm:text-3xl font-heading font-black text-white">
+            <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
               {businessData.signatureUSP.title}
             </h2>
-            <p class="text-sm sm:text-base text-charcoal-200 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               At a time when most service stations only washed cars, our founder introduced a complimentary vehicle inspection report with every wash. Examining fluid levels, mechanical components, and accessible undercarriage moving parts, this practice continues to define our commitment to your car's roadworthiness.
             </p>
           </div>
 
-          <div class="p-5 rounded-xl bg-charcoal-950 border border-charcoal-700 shrink-0 text-center sm:text-right">
-            <span class="text-xs text-charcoal-400 font-semibold uppercase block">SERVICE TRADITION</span>
+          <div class="p-5 rounded-xl bg-white border border-amber-200 shadow-xs shrink-0 text-center sm:text-right">
+            <span class="text-xs text-slate-500 font-semibold uppercase block">SERVICE TRADITION</span>
             <span class="text-3xl font-heading font-black text-heritage-gold">57 Years</span>
-            <span class="text-xs text-white block mt-0.5">Continuous Practice</span>
+            <span class="text-xs text-slate-900 block mt-0.5">Continuous Practice</span>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
   </section>
 
   <!-- Detailed Service Showcase (Iterating over core services with alternating layout) -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 divide-y divide-charcoal-800">
+  <section class="py-16 sm:py-20 bg-transparent divide-y divide-slate-200">
     {servicesData.map((service, index) => {
       const isEven = index % 2 === 1;
       return (
@@ -71,7 +71,7 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
               
               <!-- Service Media Image (lg:col-span-6) -->
               <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                <div class="relative w-full aspect-[16/10] bg-charcoal-900 rounded-xl overflow-hidden border border-charcoal-700/80 shadow-2xl">
+                <div class="relative w-full aspect-[16/10] bg-white rounded-xl overflow-hidden border border-slate-200 shadow-md">
                   <img
                     src={service.image}
                     alt={service.title}
@@ -81,7 +81,7 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
                     class="w-full h-full object-cover"
                   />
                   <div class="absolute top-4 left-4">
-                    <span class="badge-heritage text-xs bg-charcoal-900/90 backdrop-blur-sm">
+                    <span class="badge-heritage text-xs bg-white/95 backdrop-blur-xs shadow-xs">
                       SERVICE CATEGORY 0{index + 1}
                     </span>
                   </div>
@@ -94,22 +94,22 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
                   <span class="text-xs font-heading font-bold text-heritage-gold tracking-widest uppercase block mb-1">
                     PRECISION AUTO SERVICE
                   </span>
-                  <h2 class="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight">
+                  <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900 tracking-tight">
                     {service.title}
                   </h2>
                 </div>
 
-                <div class="space-y-4 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+                <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                   {service.fullDescription.map((paragraph) => (
                     <p>{paragraph}</p>
                   ))}
                 </div>
 
-                <div class="pt-4 border-t border-charcoal-800">
-                  <h3 class="text-xs font-heading font-bold text-white uppercase tracking-wider mb-3">
+                <div class="pt-4 border-t border-slate-200">
+                  <h3 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-3">
                     Service Focus &amp; Parameters:
                   </h3>
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-charcoal-300">
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600">
                     {service.keyHighlights.map((highlight) => (
                       <li class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -130,7 +130,7 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
   </section>
 
   <!-- Four Core Principles Section -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-t border-b border-charcoal-800" aria-labelledby="principles-heading">
+  <section class="py-16 sm:py-20 bg-white/60 border-t border-b border-slate-200 backdrop-blur-xs" aria-labelledby="principles-heading">
     <div class="container-custom">
       <SectionHeading
         badge="OUR PRINCIPLES"
@@ -140,15 +140,15 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
         {businessData.fourPrinciples.map((principle) => (
-          <div class="card-dark p-6 border-charcoal-700/80 hover:border-heritage-gold/40 transition-colors flex flex-col justify-between space-y-3">
+          <div class="card-dark p-6 border-slate-200 hover:border-heritage-gold/40 transition-colors flex flex-col justify-between space-y-3">
             <div class="space-y-2">
               <span class="text-2xl font-heading font-black text-heritage-gold/50">
                 0{principle.number}
               </span>
-              <h3 class="text-base font-heading font-bold text-white">
+              <h3 class="text-base font-heading font-bold text-slate-900">
                 {principle.title}
               </h3>
-              <p class="text-xs text-charcoal-300 leading-relaxed">
+              <p class="text-xs text-slate-600 leading-relaxed">
                 {principle.description}
               </p>
             </div>
@@ -159,19 +159,19 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
   </section>
 
   <!-- Generational Vehicles Catered -->
-  <section class="py-16 bg-charcoal-950 border-b border-charcoal-800">
+  <section class="py-16 bg-transparent border-b border-slate-200">
     <div class="container-custom text-center max-w-4xl">
       <span class="badge-heritage text-xs mb-3 inline-flex">BROAD TECHNICAL VERSATILITY</span>
-      <h2 class="text-2xl sm:text-3xl font-heading font-black text-white">
+      <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
         Catering to Every Era of Automobiles
       </h2>
-      <p class="mt-3 text-sm sm:text-base text-charcoal-200 leading-relaxed max-w-2xl mx-auto">
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
         From vintage classics to modern petrol, diesel, hybrid, and electric vehicles, our technicians combine mechanical experience with contemporary diagnostic systems.
       </p>
 
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         {businessData.generationalReach.vehicleCategories.map((cat) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-charcoal-900 border border-charcoal-700 text-xs font-bold text-white">
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-800 shadow-xs">
             {cat}
           </span>
         ))}
@@ -180,15 +180,15 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
   </section>
 
   <!-- Direct Consultation Banner -->
-  <section class="py-16 bg-charcoal-900">
+  <section class="py-16 bg-white/80 border-t border-slate-200">
     <div class="container-custom text-center max-w-3xl">
       <span class="badge-heritage mb-3 inline-flex">
         DIRECT WORKSHOP ENQUIRIES
       </span>
-      <h2 class="text-2xl sm:text-3xl font-heading font-black text-white">
+      <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
         Consult With Our Workshop Team in Kolhapur
       </h2>
-      <p class="mt-4 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+      <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
         For technical questions regarding car inspection, wheel alignment parameters, tyre specifications, or preventive vehicle maintenance, reach out directly to our workshop via telephone or email.
       </p>
 
@@ -205,7 +205,7 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
 
         <a
           href={`mailto:${siteConfig.email}`}
-          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-white bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-700 transition-colors min-h-[48px] w-full sm:w-auto"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-colors min-h-[48px] w-full sm:w-auto"
         >
           <span>EMAIL: {siteConfig.email}</span>
         </a>

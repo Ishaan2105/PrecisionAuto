@@ -13,19 +13,19 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   <Breadcrumbs items={[{ title: 'About Us' }]} />
 
   <!-- Page Header Banner -->
-  <section class="py-12 sm:py-16 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="about-header-title">
+  <section class="py-12 sm:py-16 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="about-header-title">
     <div class="container-custom">
       <div class="max-w-4xl">
         <span class="badge-heritage mb-3 inline-flex">
           ESTABLISHED 1969 • 57 YEARS OF AUTOMOTIVE EXPERIENCE
         </span>
-        <h1 id="about-header-title" class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white leading-tight">
+        <h1 id="about-header-title" class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900 leading-tight">
           A TRADITION OF AUTOMOTIVE CARE SINCE 1969
         </h1>
-        <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-gold">
+        <p class="mt-3 text-lg sm:text-xl font-heading font-bold text-heritage-dark font-bold">
           {businessData.mainBrandStatement}
         </p>
-        <p class="mt-4 text-base sm:text-lg text-charcoal-200 leading-relaxed">
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
           {businessData.brandStatementSubtitle}
         </p>
       </div>
@@ -33,7 +33,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 1: About Precision Auto Service & Business Profile -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="overview-heading">
+  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200" aria-labelledby="overview-heading">
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
@@ -46,7 +46,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
             subtitle="Precision Auto Service is a name associated with automobile care, technical expertise, and customer trust in Kolhapur since 1969."
           />
 
-          <div class="space-y-4 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+          <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
             <p>
               Founded by <strong>Mr. Arun Hingway</strong> on <strong>31st August 1969</strong>, Precision Auto Service commenced commercial operations on <strong>1st September 1969</strong>. What began as a visionary initiative to introduce a more comprehensive approach to vehicle maintenance in Kolhapur has evolved into a multi-faceted automotive service and tyre business spanning over five decades.
             </p>
@@ -59,14 +59,14 @@ const pageDescription = "Complete company profile, history, founder profiles of 
           </div>
 
           <!-- Signature Motto Quote Box -->
-          <div class="p-6 rounded-xl bg-charcoal-900 border-l-4 border-heritage-gold border border-charcoal-800 space-y-2">
-            <span class="text-xs font-heading font-bold text-heritage-light uppercase tracking-wider block">
+          <div class="p-6 rounded-xl bg-slate-50 border-l-4 border-heritage-gold border border-slate-200 space-y-2">
+            <span class="text-xs font-heading font-bold text-heritage-dark font-semibold uppercase tracking-wider block">
               OUR FOUNDING PRINCIPLE
             </span>
-            <blockquote class="text-base sm:text-lg font-heading font-bold text-white italic">
+            <blockquote class="text-base sm:text-lg font-heading font-bold text-slate-900 italic">
               "{businessData.motto}"
             </blockquote>
-            <p class="text-xs text-charcoal-300">
+            <p class="text-xs text-slate-600">
               From vintage automobiles to the latest branded vehicles, including modern hybrid and electric cars, our approach remains anchored in this unchanging standard.
             </p>
           </div>
@@ -74,71 +74,71 @@ const pageDescription = "Complete company profile, history, founder profiles of 
 
         <!-- Business Profile Summary Card (lg:col-span-5) -->
         <div class="lg:col-span-5">
-          <div class="card-dark p-6 sm:p-8 border-heritage-gold/30 bg-gradient-to-b from-charcoal-800 to-charcoal-900 space-y-6 shadow-xl">
-            <div class="flex items-center justify-between border-b border-charcoal-700/80 pb-4">
-              <h3 class="text-lg sm:text-xl font-heading font-black text-white">
+          <div class="card-dark p-6 sm:p-8 border-amber-300 bg-white border-slate-200 shadow-xs space-y-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+              <h3 class="text-lg sm:text-xl font-heading font-black text-slate-900">
                 Business Profile Summary
               </h3>
               <span class="badge-heritage text-[11px]">1969–2026</span>
             </div>
 
-            <dl class="space-y-3.5 text-xs sm:text-sm divide-y divide-charcoal-700/60">
+            <dl class="space-y-3.5 text-xs sm:text-sm divide-y divide-slate-200">
               <div class="pt-2 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Business Name</dt>
-                <dd class="text-white font-bold text-right">PRECISION AUTO SERVICE</dd>
+                <dt class="text-slate-500 font-medium">Business Name</dt>
+                <dd class="text-slate-900 font-bold text-right">PRECISION AUTO SERVICE</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Founded By</dt>
-                <dd class="text-white font-bold text-right">Mr. Arun Hingway</dd>
+                <dt class="text-slate-500 font-medium">Founded By</dt>
+                <dd class="text-slate-900 font-bold text-right">Mr. Arun Hingway</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Foundation Date</dt>
-                <dd class="text-heritage-gold font-bold text-right">31st August 1969</dd>
+                <dt class="text-slate-500 font-medium">Foundation Date</dt>
+                <dd class="text-heritage-dark font-bold font-bold text-right">31st August 1969</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Operations Commenced</dt>
-                <dd class="text-white font-bold text-right">1st September 1969</dd>
+                <dt class="text-slate-500 font-medium">Operations Commenced</dt>
+                <dd class="text-slate-900 font-bold text-right">1st September 1969</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Tenure</dt>
-                <dd class="text-white font-bold text-right">57 Years of Automotive Experience</dd>
+                <dt class="text-slate-500 font-medium">Tenure</dt>
+                <dd class="text-slate-900 font-bold text-right">57 Years of Automotive Experience</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Sister Concern</dt>
-                <dd class="text-white font-bold text-right">Precision Services (Est. 31 Aug 1999)</dd>
+                <dt class="text-slate-500 font-medium">Sister Concern</dt>
+                <dd class="text-slate-900 font-bold text-right">Precision Services (Est. 31 Aug 1999)</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Second Generation</dt>
-                <dd class="text-white font-bold text-right">Abhijeet Arun Hingway (Joined 1999)</dd>
+                <dt class="text-slate-500 font-medium">Second Generation</dt>
+                <dd class="text-slate-900 font-bold text-right">Abhijeet Arun Hingway (Joined 1999)</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Current Tyre Dealerships</dt>
-                <dd class="text-white font-bold text-right">Goodyear &amp; Continental Tyres (2026)</dd>
+                <dt class="text-slate-500 font-medium">Current Tyre Dealerships</dt>
+                <dd class="text-slate-900 font-bold text-right">Goodyear &amp; Continental Tyres (2026)</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Distribution Solutions</dt>
-                <dd class="text-white font-bold text-right">IFTEX Additives &amp; Rogerab Modulators</dd>
+                <dt class="text-slate-500 font-medium">Distribution Solutions</dt>
+                <dd class="text-slate-900 font-bold text-right">IFTEX Additives &amp; Rogerab Modulators</dd>
               </div>
 
               <div class="pt-3 flex justify-between items-start gap-4">
-                <dt class="text-charcoal-400 font-medium">Primary Hub</dt>
-                <dd class="text-white font-bold text-right">Kolhapur, Maharashtra, India</dd>
+                <dt class="text-slate-500 font-medium">Primary Hub</dt>
+                <dd class="text-slate-900 font-bold text-right">Kolhapur, Maharashtra, India</dd>
               </div>
             </dl>
 
-            <div class="p-4 rounded-lg bg-charcoal-950 border border-charcoal-800 text-center">
-              <span class="text-[11px] font-heading font-bold text-heritage-light tracking-wider block">
+            <div class="p-4 rounded-lg bg-transparent border border-slate-200 text-center">
+              <span class="text-[11px] font-heading font-bold text-heritage-dark font-semibold tracking-wider block">
                 CORE BRAND STATEMENT
               </span>
-              <p class="text-sm font-bold text-white mt-1">
+              <p class="text-sm font-bold text-slate-900 mt-1">
                 57 Years of Trust. A Lifetime of Automotive Passion.
               </p>
             </div>
@@ -150,7 +150,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 2: Leadership & Founder Profiles -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="leadership-heading">
+  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="leadership-heading">
     <div class="container-custom">
       <SectionHeading
         badge="LEADERSHIP &amp; HERITAGE"
@@ -161,27 +161,27 @@ const pageDescription = "Complete company profile, history, founder profiles of 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mt-12 items-stretch">
         
         <!-- Founder Profile Card: Mr. Arun Hingway -->
-        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex flex-col justify-between space-y-6">
+        <div class="card-dark p-8 sm:p-10 border-slate-200 bg-white border-slate-200 shadow-xs flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-4">
               <div>
                 <span class="badge-heritage text-xs mb-2">FOUNDER &amp; VISIONARY</span>
-                <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">
+                <h3 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
                   {businessData.founder.name}
                 </h3>
-                <p class="text-sm font-medium text-heritage-gold mt-0.5">
+                <p class="text-sm font-medium text-heritage-dark font-bold mt-0.5">
                   The Visionary Behind Precision Auto Service (Est. 1969)
                 </p>
               </div>
-              <div class="w-14 h-14 rounded-full bg-heritage-gold/15 border border-heritage-gold/40 flex items-center justify-center shrink-0">
-                <svg class="w-7 h-7 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="w-14 h-14 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-heritage-dark font-bold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                   <circle cx="12" cy="7" r="4"/>
                 </svg>
               </div>
             </div>
 
-            <div class="space-y-3 text-sm text-charcoal-200 leading-relaxed pt-2">
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed pt-2">
               <p>
                 Originally from <strong>Nagpur, Maharashtra</strong>, Mr. Arun Hingway came from a strong automobile industry background. His professional journey began in the 1960s with <strong>Tata Motors</strong>, where he gained valuable experience and technical discipline in the automobile sector.
               </p>
@@ -197,28 +197,28 @@ const pageDescription = "Complete company profile, history, founder profiles of 
             </div>
           </div>
 
-          <div class="pt-5 border-t border-charcoal-700/80">
-            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-light italic">
+          <div class="pt-5 border-t border-slate-200">
+            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-dark font-semibold italic">
               "{businessData.founder.legacyQuote}"
             </blockquote>
           </div>
         </div>
 
         <!-- Next Generation Profile Card: Abhijeet Arun Hingway -->
-        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex flex-col justify-between space-y-6">
+        <div class="card-dark p-8 sm:p-10 border-slate-200 bg-white border-slate-200 shadow-xs flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-4">
               <div>
                 <span class="badge-heritage text-xs mb-2">SECOND GENERATION LEADERSHIP</span>
-                <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">
+                <h3 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
                   {businessData.leadership.name}
                 </h3>
-                <p class="text-sm font-medium text-heritage-gold mt-0.5">
+                <p class="text-sm font-medium text-heritage-dark font-bold mt-0.5">
                   Continuing the Legacy, Expanding the Vision (Since 1999)
                 </p>
               </div>
-              <div class="w-14 h-14 rounded-full bg-heritage-gold/15 border border-heritage-gold/40 flex items-center justify-center shrink-0">
-                <svg class="w-7 h-7 text-heritage-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="w-14 h-14 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-heritage-dark font-bold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                   <circle cx="9" cy="7" r="4"/>
                   <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
@@ -227,7 +227,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
               </div>
             </div>
 
-            <div class="space-y-3 text-sm text-charcoal-200 leading-relaxed pt-2">
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed pt-2">
               <p>
                 The journey entered another defining chapter with the involvement of the next generation. <strong>Abhijeet Arun Hingway</strong> joined the business in <strong>1999</strong>, becoming actively involved in workshop operations, management, customer relationships, and long-term business development.
               </p>
@@ -243,8 +243,8 @@ const pageDescription = "Complete company profile, history, founder profiles of 
             </div>
           </div>
 
-          <div class="pt-5 border-t border-charcoal-700/80">
-            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-light italic">
+          <div class="pt-5 border-t border-slate-200">
+            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-dark font-semibold italic">
               "{businessData.leadership.visionQuote}"
             </blockquote>
           </div>
@@ -255,7 +255,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 3: Our Journey – Milestones Timeline (1969 to 2026) -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="milestones-heading">
+  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200" aria-labelledby="milestones-heading">
     <div class="container-custom">
       <SectionHeading
         badge="HISTORICAL MILESTONES"
@@ -265,32 +265,32 @@ const pageDescription = "Complete company profile, history, founder profiles of 
 
       <div class="mt-12 max-w-4xl mx-auto space-y-6">
         {businessData.milestones.map((milestone) => (
-          <div class="card-dark p-6 sm:p-7 border-charcoal-800 hover:border-heritage-gold/50 transition-colors flex flex-col sm:flex-row items-start gap-5 sm:gap-6 relative overflow-hidden">
+          <div class="card-dark p-6 sm:p-7 border-slate-200 hover:border-heritage-gold/50 transition-colors flex flex-col sm:flex-row items-start gap-5 sm:gap-6 relative overflow-hidden">
             <!-- Year Badge -->
             <div class="shrink-0 flex sm:flex-col items-center gap-2 sm:gap-1 sm:w-28 pt-1">
-              <span class="text-2xl sm:text-3xl font-heading font-black text-heritage-gold tracking-tight">
+              <span class="text-2xl sm:text-3xl font-heading font-black text-heritage-dark font-bold tracking-tight">
                 {milestone.year}
               </span>
               {milestone.exactDate && (
-                <span class="text-[10px] text-charcoal-400 font-bold uppercase tracking-wider text-center block">
+                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center block">
                   {milestone.exactDate}
                 </span>
               )}
             </div>
 
             <!-- Milestone Details -->
-            <div class="space-y-2 border-t sm:border-t-0 sm:border-l border-charcoal-700/80 pt-3 sm:pt-0 sm:pl-6 flex-1">
+            <div class="space-y-2 border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-6 flex-1">
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-lg sm:text-xl font-heading font-black text-white">
+                <h3 class="text-lg sm:text-xl font-heading font-black text-slate-900">
                   {milestone.title}
                 </h3>
                 {milestone.subtitle && (
-                  <span class="text-xs text-heritage-light font-medium">
+                  <span class="text-xs text-heritage-dark font-semibold font-medium">
                     • {milestone.subtitle}
                   </span>
                 )}
               </div>
-              <p class="text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {milestone.description}
               </p>
             </div>
@@ -301,7 +301,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 4: Our Philosophy – The Four Core Principles & Signature USP -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="philosophy-heading">
+  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="philosophy-heading">
     <div class="container-custom">
       <SectionHeading
         badge="OUR PHILOSOPHY"
@@ -312,20 +312,20 @@ const pageDescription = "Complete company profile, history, founder profiles of 
       <!-- Four Core Principles Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-12">
         {businessData.fourPrinciples.map((principle) => (
-          <div class="card-dark p-7 sm:p-8 border-charcoal-700/80 hover:border-heritage-gold/40 transition-colors space-y-4 flex flex-col justify-between">
+          <div class="card-dark p-7 sm:p-8 border-slate-200 hover:border-amber-300 transition-colors space-y-4 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-3xl font-heading font-black text-heritage-gold/50">
+                <span class="text-3xl font-heading font-black text-heritage-dark font-bold/50">
                   0{principle.number}
                 </span>
-                <span class="text-xs font-heading font-bold text-heritage-light uppercase tracking-wider">
+                <span class="text-xs font-heading font-bold text-heritage-dark font-semibold uppercase tracking-wider">
                   {principle.summary}
                 </span>
               </div>
-              <h3 class="text-xl font-heading font-black text-white">
+              <h3 class="text-xl font-heading font-black text-slate-900">
                 {principle.title}
               </h3>
-              <p class="text-sm text-charcoal-200 leading-relaxed">
+              <p class="text-sm text-slate-600 leading-relaxed">
                 {principle.description}
               </p>
             </div>
@@ -334,24 +334,24 @@ const pageDescription = "Complete company profile, history, founder profiles of 
       </div>
 
       <!-- Signature USP Feature Box -->
-      <div class="mt-10 p-8 rounded-2xl bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-800 border-2 border-heritage-gold/40 shadow-2xl relative overflow-hidden">
+      <div class="mt-10 p-8 rounded-2xl bg-gradient-to-r from-amber-50/70 via-white to-amber-50/40 border-amber-200/80 shadow-xs border-2 border-amber-300 shadow-2xl relative overflow-hidden">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           <div class="space-y-2 max-w-2xl">
             <span class="badge-heritage text-xs">
               OUR SIGNATURE USP • PRACTISED SINCE 1969
             </span>
-            <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">
+            <h3 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
               {businessData.signatureUSP.title}
             </h3>
-            <p class="text-sm text-charcoal-200 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed">
               {businessData.signatureUSP.description}
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-charcoal-950/80 border border-charcoal-700 shrink-0 text-center sm:text-right">
-            <span class="text-xs text-charcoal-400 font-semibold uppercase block">CONTINUOUS TRADITION</span>
-            <span class="text-2xl font-heading font-black text-heritage-gold">57 Years</span>
-            <span class="text-xs text-white block mt-0.5">Surviving Every Era</span>
+          <div class="p-4 rounded-xl bg-transparent/80 border border-slate-200 shrink-0 text-center sm:text-right">
+            <span class="text-xs text-slate-500 font-semibold uppercase block">CONTINUOUS TRADITION</span>
+            <span class="text-2xl font-heading font-black text-heritage-dark font-bold">57 Years</span>
+            <span class="text-xs text-slate-900 block mt-0.5">Surviving Every Era</span>
           </div>
         </div>
       </div>
@@ -360,7 +360,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 5: Vintage Cars to Modern Electric Vehicles -->
-  <section class="py-16 sm:py-20 bg-charcoal-950 border-b border-charcoal-800" aria-labelledby="generations-heading">
+  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200" aria-labelledby="generations-heading">
     <div class="container-custom">
       <SectionHeading
         badge="GENERATIONAL EXPERTISE"
@@ -370,7 +370,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
 
       <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Narrative (lg:col-span-7) -->
-        <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-charcoal-200 leading-relaxed">
+        <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-600 leading-relaxed">
           <p>
             The automobile industry has undergone monumental changes since 1969. Vehicles have progressed from mechanical carburettors and bias-ply tyres to electronically managed multi-point injection, active chassis stability, hybrid powertrains, and dedicated battery-electric vehicles.
           </p>
@@ -384,8 +384,8 @@ const pageDescription = "Complete company profile, history, founder profiles of 
           <!-- Vehicle Categories Grid -->
           <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             {businessData.generationalReach.vehicleCategories.map((cat) => (
-              <div class="flex items-center gap-3 p-3.5 rounded-lg bg-charcoal-900 border border-charcoal-800 text-xs sm:text-sm font-semibold text-white">
-                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <div class="flex items-center gap-3 p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900">
+                <svg class="w-4 h-4 text-heritage-dark font-bold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
                 <span>{cat}</span>
@@ -396,18 +396,18 @@ const pageDescription = "Complete company profile, history, founder profiles of 
 
         <!-- Generational Quote & Stat (lg:col-span-5) -->
         <div class="lg:col-span-5">
-          <div class="card-dark p-8 sm:p-10 border-heritage-gold/30 bg-charcoal-900 text-center space-y-4">
-            <span class="text-4xl sm:text-5xl font-heading font-black text-heritage-gold block">
+          <div class="card-dark p-8 sm:p-10 border-amber-300 bg-slate-50 text-center space-y-4">
+            <span class="text-4xl sm:text-5xl font-heading font-black text-heritage-dark font-bold block">
               3
             </span>
-            <h3 class="text-xl font-heading font-black text-white">
+            <h3 class="text-xl font-heading font-black text-slate-900">
               Generations of Customer Trust
             </h3>
-            <p class="text-sm text-charcoal-200 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed">
               Families who started servicing with us in 1969 continue to bring their cars to us across three successive generations.
             </p>
-            <div class="pt-4 border-t border-charcoal-800">
-              <p class="text-xs font-heading font-bold text-heritage-light uppercase tracking-wider">
+            <div class="pt-4 border-t border-slate-200">
+              <p class="text-xs font-heading font-bold text-heritage-dark font-semibold uppercase tracking-wider">
                 {businessData.generationalReach.tagline}
               </p>
             </div>
@@ -418,7 +418,7 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 6: What Makes Us Different (9 Key Differentiators) -->
-  <section class="py-16 sm:py-20 bg-charcoal-900 border-b border-charcoal-800" aria-labelledby="differentiators-heading">
+  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="differentiators-heading">
     <div class="container-custom">
       <SectionHeading
         badge="WHY PRECISION AUTO SERVICE"
@@ -430,13 +430,13 @@ const pageDescription = "Complete company profile, history, founder profiles of 
         {businessData.differentiators.map((diff, idx) => {
           const [title, desc] = diff.split(': ');
           return (
-            <div class="card-dark p-6 border-charcoal-800 space-y-2.5">
-              <div class="flex items-center gap-2 text-heritage-gold font-bold text-xs uppercase tracking-wider">
+            <div class="card-dark p-6 border-slate-200 space-y-2.5">
+              <div class="flex items-center gap-2 text-heritage-dark font-bold font-bold text-xs uppercase tracking-wider">
                 <span>0{idx + 1}</span>
                 <span>•</span>
                 <span>{title}</span>
               </div>
-              <p class="text-xs sm:text-sm text-charcoal-200 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {desc}
               </p>
             </div>
@@ -447,34 +447,34 @@ const pageDescription = "Complete company profile, history, founder profiles of 
   </section>
 
   <!-- Section 7: Vision, Mission & Brand Statement -->
-  <section class="py-16 sm:py-20 bg-charcoal-950" aria-labelledby="vision-heading">
+  <section class="py-16 sm:py-20 bg-transparent" aria-labelledby="vision-heading">
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
         
         <!-- Vision -->
-        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-charcoal-900 flex flex-col justify-between space-y-4">
+        <div class="card-dark p-8 sm:p-10 border-slate-200 bg-slate-50 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <span class="badge-heritage text-xs">OUR FORWARD VISION</span>
-            <h3 class="text-2xl font-heading font-black text-white">
+            <h3 class="text-2xl font-heading font-black text-slate-900">
               Our Vision
             </h3>
-            <p class="text-sm sm:text-base text-charcoal-200 leading-relaxed pt-2">
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pt-2">
               {businessData.vision}
             </p>
           </div>
         </div>
 
         <!-- Mission -->
-        <div class="card-dark p-8 sm:p-10 border-charcoal-700 bg-charcoal-900 flex flex-col justify-between space-y-4">
+        <div class="card-dark p-8 sm:p-10 border-slate-200 bg-slate-50 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <span class="badge-heritage text-xs">OUR DAILY COMMITMENT</span>
-            <h3 class="text-2xl font-heading font-black text-white">
+            <h3 class="text-2xl font-heading font-black text-slate-900">
               Our Mission
             </h3>
-            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-charcoal-200">
+            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-600">
               {businessData.mission.map((item) => (
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-4 h-4 text-heritage-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <svg class="w-4 h-4 text-heritage-dark font-bold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <polyline points="20 6 9 17 4 12"/>
                   </svg>
                   <span>{item}</span>
@@ -487,12 +487,12 @@ const pageDescription = "Complete company profile, history, founder profiles of 
       </div>
 
       <!-- Grand Closing Brand Statement Banner -->
-      <div class="mt-12 p-8 sm:p-12 rounded-2xl bg-gradient-to-r from-charcoal-800 via-charcoal-900 to-charcoal-800 border border-heritage-gold/40 text-center space-y-4">
+      <div class="mt-12 p-8 sm:p-12 rounded-2xl bg-gradient-to-r from-amber-50/70 via-white to-amber-50/40 border-amber-200/80 shadow-xs border border-amber-300 text-center space-y-4">
         <span class="badge-heritage text-xs">A TRADITION OF AUTOMOTIVE CARE SINCE 1969</span>
-        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-white max-w-3xl mx-auto leading-tight">
+        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-slate-900 max-w-3xl mx-auto leading-tight">
           "{businessData.brandPhilosophy}"
         </h3>
-        <p class="text-sm sm:text-base text-charcoal-200 max-w-2xl mx-auto leading-relaxed">
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
           From the original vision of our founder, Mr. Arun Hingway, to the expanded automotive business under the next generation, our journey has always been driven by a passion for automobiles and a commitment to customer trust.
         </p>
       </div>

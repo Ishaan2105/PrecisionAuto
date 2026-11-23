@@ -19,8 +19,8 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
           type="button"
           class={`gallery-filter-btn px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wider transition-all min-h-[44px] ${
             cat.id === initialFilter
-              ? 'bg-heritage-gold text-charcoal-950 shadow-md'
-              : 'bg-charcoal-800 text-charcoal-200 hover:text-white hover:bg-charcoal-700'
+              ? 'bg-heritage-gold text-charcoal-950 shadow-xs'
+              : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 border border-slate-200 shadow-xs'
           }`}
           data-filter={cat.id}
           role="tab"
@@ -39,7 +39,7 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
         class="gallery-item card-dark overflow-hidden flex flex-col group transition-all duration-300"
         data-category={item.category}
       >
-        <div class="relative w-full aspect-[16/10] bg-charcoal-950 overflow-hidden border-b border-charcoal-700 flex items-center justify-center">
+        <div class="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200 flex items-center justify-center">
           <img
             src={item.image}
             alt={item.alt}
@@ -49,17 +49,17 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           <div class="absolute top-3 left-3">
-            <span class="badge-heritage text-[10px] bg-charcoal-900/90 backdrop-blur-sm">
+            <span class="badge-heritage text-[10px] bg-white/95 backdrop-blur-sm shadow-xs">
               {item.categoryLabel}
             </span>
           </div>
         </div>
 
         <figcaption class="p-5 flex flex-col flex-grow">
-          <h3 class="text-base sm:text-lg font-heading font-bold text-white group-hover:text-heritage-gold transition-colors">
+          <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 group-hover:text-heritage-dark transition-colors">
             {item.title}
           </h3>
-          <p class="mt-2 text-xs text-charcoal-300 leading-relaxed">
+          <p class="mt-2 text-xs text-slate-600 leading-relaxed">
             {item.caption}
           </p>
         </figcaption>
