@@ -6,6 +6,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   output: 'static',
   site: 'https://precisionautoservice.in',
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [
     tailwind(),
     sitemap(),
