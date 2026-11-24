@@ -119,12 +119,12 @@ export const productsData: ProductItem[] = [
       'Available through Precision Auto Service in Kolhapur with professional sizing and complimentary installation for all major passenger car and SUV models.'
     ],
     features: [
-      'Aerodynamic curved "banana" beam profile for uniform pressure',
-      'Frameless design eliminates clogged hinges, snow & grime buildup',
-      'Graphite-coated super synthetic rubber for noiseless, streak-free sweeps',
-      'All-weather performance engineered for monsoon rain & harsh UV heat',
-      'High-speed anti-wind-lift integrated spoiler design',
-      'Universal quick-clip connector compatible with standard U/J-hook wiper arms'
+      'Aerodynamic curved "banana" beam profile',
+      'Frameless design eliminates hinge clogging',
+      'Graphite-coated rubber for silent, streak-free wiping',
+      'All-weather monsoon rain & UV durability',
+      'High-speed anti-wind-lift spoiler design',
+      'Universal U/J-hook quick-clip fitment'
     ],
     manufacturerStatement: 'Manufactured by Roger Motors. Distributed through Precision Auto Service.',
   }
