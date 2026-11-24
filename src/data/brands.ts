@@ -96,17 +96,18 @@ export const brandsData: BrandItem[] = [
     sinceYear: '2016',
     logo: '/images/brands/rogerab-logo.png',
     heroImage: '/images/rogerab/rogerab-modulator.jpg',
-    summary: 'Engineered coil spring buffer systems designed to enhance suspension stability, cushion road shocks, and prevent vehicle bottoming.',
+    summary: 'Specialised automotive solutions from Roger Motors, including ROGERAB suspension modulators and aerodynamic banana-shaped all-weather wiper blades.',
     description: [
       'In 2016, Precision Auto Service commenced its business association with Roger Motors as a distributor and installation partner for ROGERAB Suspension-Height Modulators.',
       'The ROGERAB modulator is a specially engineered urethane buffer installed within the vehicle\'s suspension coil springs. It dampens harsh road shocks, improves cornering stability, and helps maintain vehicle ground clearance even under full passenger load.',
-      'This specialised solution added a technical dimension to our automotive offerings, extending our capabilities into suspension dynamics.'
+      'Our distribution also includes ROGER aerodynamic banana-shaped all-weather wiper blades, engineered with curved frameless beam profiles for quiet, streak-free visibility and high-speed stability across Indian motoring conditions.'
     ],
     features: [
       'Business relationship with Roger Motors since 2016',
       'Authentic ROGERAB urethane suspension buffer installation',
+      'ROGER aerodynamic curved banana wiper blade distribution',
       'Helps maintain ride height and prevent chassis bottoming',
-      'Absorbs sudden pothole and speed breaker impacts'
+      'Streak-free all-weather visibility solutions for passenger cars'
     ],
     disclaimer: 'ROGERAB and Roger Motors trademarks are the property of Roger Motors.',
     status: 'current',

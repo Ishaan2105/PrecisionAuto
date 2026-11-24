@@ -104,5 +104,28 @@ export const productsData: ProductItem[] = [
       'Long-lasting durability engineered for Indian road environments'
     ],
     manufacturerStatement: 'Engineered and manufactured by Roger Motors. Distributed through Precision Auto Service.',
+  },
+  {
+    id: 'roger-banana-wiper-blade',
+    name: 'ROGER Aerodynamic Banana Wiper Blade',
+    brand: 'ROGER MOTORS',
+    category: 'All-Weather Windshield Wiper Blade',
+    suitableFor: 'Universal U/J-Hook Fitment for Cars, Sedans & SUVs',
+    image: '/images/rogerab/rogerab-wiper.png',
+    shortDescription: 'Frameless curved banana beam wiper blade engineered for streak-free all-weather visibility and whisper-quiet operation.',
+    overview: [
+      'The ROGER Aerodynamic Banana Wiper Blade by Roger Motors represents the next generation in automotive windshield wiping technology. Designed with a curved frameless "banana" beam profile, it eliminates traditional metal hinges and joints.',
+      'The curved spring-steel spine applies uniform downward pressure across the entire curvature of the glass, delivering crystal-clear, streak-free visibility even during heavy downpours. The integrated aerodynamic wind deflector prevents blade lift at high speeds, while the graphite-coated super-synthetic rubber ensures smooth, judder-free, quiet sweeps.',
+      'Available through Precision Auto Service in Kolhapur with professional sizing and complimentary installation for all major passenger car and SUV models.'
+    ],
+    features: [
+      'Aerodynamic curved "banana" beam profile for uniform pressure',
+      'Frameless design eliminates clogged hinges, snow & grime buildup',
+      'Graphite-coated super synthetic rubber for noiseless, streak-free sweeps',
+      'All-weather performance engineered for monsoon rain & harsh UV heat',
+      'High-speed anti-wind-lift integrated spoiler design',
+      'Universal quick-clip connector compatible with standard U/J-hook wiper arms'
+    ],
+    manufacturerStatement: 'Manufactured by Roger Motors. Distributed through Precision Auto Service.',
   }
 ];

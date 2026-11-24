@@ -83,6 +83,15 @@ export const galleryData: GalleryItem[] = [
     caption: 'Authentic ROGERAB urethane suspension buffers for ground clearance stability.',
   },
   {
+    id: 'gal-7b',
+    title: 'ROGER Aerodynamic Banana Wiper Blade',
+    category: 'products',
+    categoryLabel: 'Automotive Products',
+    image: '/images/rogerab/rogerab-wiper.png',
+    alt: 'ROGER Aerodynamic Banana Wiper Blade packaging and curved frameless beam wiper blade',
+    caption: 'All-weather curved banana beam wiper blades for streak-free windshield visibility.',
+  },
+  {
     id: 'gal-8',
     title: 'Automobile Routine Servicing Bay',
     category: 'servicing',
