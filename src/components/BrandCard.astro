@@ -30,14 +30,14 @@ const { brand, featured = false } = Astro.props;
   </div>
 
   <!-- Hero Product Representation -->
-  <div class="w-full aspect-[16/10] bg-slate-200/60 overflow-hidden border-b-2 border-black flex items-center justify-center">
+  <div class="w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center">
     <img
       src={brand.heroImage}
       alt={`${brand.name} automotive products at Precision Auto Service`}
       width="600"
       height="375"
       loading="lazy"
-      class="w-full h-full object-cover"
+      class={`w-full h-full ${brand.id === 'rogerab' ? 'object-contain' : 'object-cover'}`}
     />
   </div>
 
