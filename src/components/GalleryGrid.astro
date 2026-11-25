@@ -46,7 +46,7 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
             width="600"
             height="375"
             loading="lazy"
-            class={`w-full h-full ${item.category === 'products' ? 'object-contain p-2' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
+            class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
           />
           <div class="absolute top-3 left-3">
             <span class="badge-heritage text-[10px] bg-white/95 backdrop-blur-sm shadow-xs">
@@ -80,13 +80,13 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
 
         // Update button styles
         filterButtons.forEach((b) => {
-          b.classList.remove('bg-heritage-gold', 'text-charcoal-950', 'shadow-md');
-          b.classList.add('bg-charcoal-800', 'text-charcoal-200');
+          b.classList.remove('bg-heritage-gold', 'text-charcoal-950');
+          b.classList.add('bg-white', 'text-slate-700');
           b.setAttribute('aria-selected', 'false');
         });
 
-        btn.classList.add('bg-heritage-gold', 'text-charcoal-950', 'shadow-md');
-        btn.classList.remove('bg-charcoal-800', 'text-charcoal-200');
+        btn.classList.add('bg-heritage-gold', 'text-charcoal-950');
+        btn.classList.remove('bg-white', 'text-slate-700');
         btn.setAttribute('aria-selected', 'true');
 
         // Filter items
