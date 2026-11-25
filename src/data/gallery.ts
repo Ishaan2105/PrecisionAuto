@@ -32,21 +32,21 @@ export const galleryData: GalleryItem[] = [
   // --- INAUGURATION CEREMONY ---
   {
     id: 'inaug-1',
-    title: 'Traditional Lamp Lighting Ceremony',
-    category: 'inauguration',
-    categoryLabel: 'Inauguration Ceremony',
-    image: '/images/gallery/inauguration/inauguration-1.png',
-    alt: 'Traditional lamp lighting ceremony marking the inauguration of Precision workshop facilities',
-    caption: 'Auspicious lamp lighting ceremony marking the formal inauguration of Precision workshop facilities.',
-  },
-  {
-    id: 'inaug-2',
     title: 'Inaugural Ribbon Cutting Ceremony',
     category: 'inauguration',
     categoryLabel: 'Inauguration Ceremony',
-    image: '/images/gallery/inauguration/inauguration-2.png',
-    alt: 'Ceremonial ribbon cutting with esteemed guests and founders at the workshop entry',
+    image: '/images/gallery/inauguration/inauguration-1.png',
+    alt: 'Inaugural ribbon cutting ceremony marking the formal opening of Precision Auto Service',
     caption: 'Ceremonial ribbon cutting with esteemed guests and founders at the workshop entry.',
+  },
+  {
+    id: 'inaug-2',
+    title: "Founder's Inaugural Address",
+    category: 'inauguration',
+    categoryLabel: 'Inauguration Ceremony',
+    image: '/images/gallery/inauguration/inauguration-2.png',
+    alt: 'Founder and owner addressing assembled guests, dignitaries, and patrons during the inaugural ceremony',
+    caption: 'Inaugural address by the owner outlining the founding philosophy of vehicle care and customer trust in Kolhapur.',
   },
   {
     id: 'inaug-3',
