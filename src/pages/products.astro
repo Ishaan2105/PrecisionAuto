@@ -16,13 +16,13 @@ const rogerProducts = productsData.filter((p) => p.brand.includes('ROGER'));
   <Breadcrumbs items={[{ title: 'Automotive Products' }]} />
 
   <!-- Page Header -->
-  <section class="py-12 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
+  <section class="py-10 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
     <div class="container-custom">
       <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
+        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
           AUTOMOTIVE PRODUCTS &amp; DISTRIBUTION
         </h1>
-        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+        <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
           Precision Auto Service represents verified automotive chemical and chassis enhancement solutions in Kolhapur, including IFTEX fuel-system treatments and ROGERAB suspension modulators.
         </p>
       </div>
@@ -30,20 +30,20 @@ const rogerProducts = productsData.filter((p) => p.brand.includes('ROGER'));
   </section>
 
   <!-- IFTEX Products Section -->
-  <section id="iftex" class="py-16 sm:py-20 bg-transparent border-b border-slate-200 scroll-mt-24">
+  <section id="iftex" class="py-12 sm:py-20 bg-transparent border-b border-slate-200 scroll-mt-24">
     <div class="container-custom">
       <!-- Section Header with IFTEX Brand Bar -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between pb-8 mb-10 border-b border-slate-200 gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 sm:pb-8 mb-8 sm:mb-10 border-b border-slate-200 gap-4 sm:gap-6">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
+          <h2 class="text-xl sm:text-3xl font-heading font-black text-slate-900">
             IFTEX AUTOMOTIVE PRODUCTS
           </h2>
-          <p class="mt-2 text-sm text-slate-600 max-w-2xl">
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl">
             In 2002, sister concern Precision Services expanded into distribution of high-performance fuel and oil additives from IFTEX Oil &amp; Chemicals Limited across Kolhapur.
           </p>
         </div>
 
-        <div class="w-48 h-14 bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center">
+        <div class="w-40 sm:w-48 h-12 sm:h-14 bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center shrink-0">
           <img
             src="/images/brands/iftex-logo.png"
             alt="IFTEX Oil and Chemicals logo"
@@ -56,14 +56,14 @@ const rogerProducts = productsData.filter((p) => p.brand.includes('ROGER'));
       </div>
 
       <!-- IFTEX Product Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
         {iftexProducts.map((product) => (
           <ProductCard product={product} />
         ))}
       </div>
 
       <!-- Verified Information Box -->
-      <div class="mt-10 p-6 rounded-lg bg-[#F3F4F6] border-2 border-black text-xs text-slate-600 shadow-xs space-y-2">
+      <div class="mt-8 sm:mt-10 p-4 sm:p-6 rounded-lg bg-[#F3F4F6] border-2 border-black text-xs text-slate-600 shadow-xs space-y-2">
         <h4 class="font-heading font-bold text-slate-900 text-sm">
           About IFTEX Fuel-System Formulations:
         </h4>
@@ -78,20 +78,20 @@ const rogerProducts = productsData.filter((p) => p.brand.includes('ROGER'));
   </section>
 
   <!-- ROGERAB Products Section -->
-  <section id="rogerab" class="py-16 sm:py-20 bg-white/80 border-b border-slate-200 backdrop-blur-xs scroll-mt-24">
+  <section id="rogerab" class="py-12 sm:py-20 bg-white/80 border-b border-slate-200 backdrop-blur-xs scroll-mt-24">
     <div class="container-custom">
       <!-- Section Header with ROGERAB Brand Bar -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between pb-8 mb-10 border-b border-slate-200 gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 sm:pb-8 mb-8 sm:mb-10 border-b border-slate-200 gap-4 sm:gap-6">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
+          <h2 class="text-xl sm:text-3xl font-heading font-black text-slate-900">
             ROGER MOTORS – ROGERAB
           </h2>
-          <p class="mt-2 text-sm text-slate-600 max-w-2xl">
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl">
             Associated with Roger Motors since 2016 for the distribution of ROGERAB suspension-height modulators and ROGER aerodynamic banana-shaped wiper blades in Kolhapur.
           </p>
         </div>
 
-        <div class="w-48 h-14 bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center">
+        <div class="w-40 sm:w-48 h-12 sm:h-14 bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center shrink-0">
           <img
             src="/images/brands/rogerab-logo.png"
             alt="ROGERAB Roger Motors logo"
@@ -104,14 +104,14 @@ const rogerProducts = productsData.filter((p) => p.brand.includes('ROGER'));
       </div>
 
       <!-- ROGERAB Product Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
         {rogerProducts.map((product) => (
           <ProductCard product={product} />
         ))}
       </div>
 
       <!-- Verified Information Box -->
-      <div class="mt-10 p-6 rounded-lg bg-[#F3F4F6] border-2 border-black text-xs text-slate-600 shadow-xs space-y-3">
+      <div class="mt-8 sm:mt-10 p-4 sm:p-6 rounded-lg bg-[#F3F4F6] border-2 border-black text-xs text-slate-600 shadow-xs space-y-3">
         <h4 class="font-heading font-bold text-slate-900 text-sm">
           About ROGER Motors Automotive Solutions:
         </h4>

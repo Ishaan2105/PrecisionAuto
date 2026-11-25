@@ -11,29 +11,35 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
 ---
 
 <div class="gallery-component">
-  <!-- Interactive Category Filter Buttons -->
+  <!-- Interactive Category Filter Buttons (Horizontal swipe on mobile, wrapped & centered on desktop) -->
   {!limit && (
-    <div class="flex items-center justify-center flex-wrap gap-2 mb-10" role="tablist" aria-label="Gallery Categories">
-      {galleryCategories.map((cat) => (
-        <button
-          type="button"
-          class={`gallery-filter-btn px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wider transition-all min-h-[44px] ${
-            cat.id === initialFilter
-              ? 'bg-heritage-gold text-charcoal-950 border-2 border-black shadow-xs'
-              : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 border-2 border-black shadow-xs'
-          }`}
-          data-filter={cat.id}
-          role="tab"
-          aria-selected={cat.id === initialFilter ? 'true' : 'false'}
-        >
-          {cat.label}
-        </button>
-      ))}
+    <div class="mb-8 sm:mb-10 -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div 
+        class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap sm:justify-center pb-2 sm:pb-0 scrollbar-none scroll-smooth" 
+        role="tablist" 
+        aria-label="Gallery Categories"
+      >
+        {galleryCategories.map((cat) => (
+          <button
+            type="button"
+            class={`gallery-filter-btn shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wider transition-all min-h-[40px] sm:min-h-[44px] ${
+              cat.id === initialFilter
+                ? 'bg-heritage-gold text-charcoal-950 border-2 border-black shadow-xs'
+                : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 border-2 border-black shadow-xs'
+            }`}
+            data-filter={cat.id}
+            role="tab"
+            aria-selected={cat.id === initialFilter ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
     </div>
   )}
 
-  <!-- Gallery Grid (1-col on small mobile, 2-col on tablet/mobile-landscape, 3-col on desktop) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="gallery-grid">
+  <!-- Gallery Grid (1-col on mobile portrait, 2-col on tablet/mobile-landscape, 3-col on desktop) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8" id="gallery-grid">
     {items.map((item) => (
       <figure
         class="gallery-item card-dark overflow-hidden flex flex-col group transition-all duration-300"
@@ -50,11 +56,11 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
           />
         </div>
 
-        <figcaption class="p-5 flex flex-col flex-grow">
+        <figcaption class="p-4 sm:p-5 flex flex-col flex-grow">
           <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 group-hover:text-heritage-dark transition-colors">
             {item.title}
           </h3>
-          <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+          <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
             {item.caption}
           </p>
         </figcaption>

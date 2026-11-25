@@ -126,5 +126,14 @@
     box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.06);
     transform: translateY(-2px);
   }
+
+  /* Utility for hideable horizontal scrollbars on mobile */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
