@@ -46,7 +46,7 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
             width="600"
             height="375"
             loading="lazy"
-            class={`w-full h-full ${item.id === 'rogerab-modulator' ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
+            class={`w-full h-full ${item.category === 'products' ? 'object-contain p-2' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
           />
           <div class="absolute top-3 left-3">
             <span class="badge-heritage text-[10px] bg-white/95 backdrop-blur-sm shadow-xs">
