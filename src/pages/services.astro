@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import { servicesData } from '../data/services';
 import { businessData } from '../data/business';
 import { siteConfig } from '../config/site';
@@ -66,14 +67,18 @@ const pageDescription = "Comprehensive car servicing, underchassis cleaning, com
               <!-- Service Media Image (lg:col-span-6) -->
               <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                 <div class="relative w-full aspect-[16/10] bg-[#F3F4F6] rounded-xl overflow-hidden border-2 border-black shadow-md">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    width="700"
-                    height="438"
-                    loading="lazy"
-                    class="w-full h-full object-cover"
-                  />
+                  {service.image ? (
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      width="700"
+                      height="438"
+                      loading="lazy"
+                      class="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <PhotoPlaceholder />
+                  )}
                 </div>
               </div>
 

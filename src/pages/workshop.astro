@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import { workshopEquipment } from '../data/workshop';
 import { siteConfig } from '../config/site';
 
@@ -42,14 +43,18 @@ const pageDescription = "Explore the workshop infrastructure and equipment at Pr
           <article class="card-dark flex flex-col h-full overflow-hidden group">
             <!-- Equipment Media Container -->
             <div class="relative w-full aspect-[16/10] bg-slate-200/60 overflow-hidden border-b-2 border-black">
-              <img
-                src={item.image}
-                alt={item.name}
-                width="600"
-                height="375"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  width="600"
+                  height="375"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              ) : (
+                <PhotoPlaceholder />
+              )}
               <div class="absolute bottom-3 right-3">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-950/90 border border-emerald-600/50 text-[10px] font-bold text-emerald-400">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>

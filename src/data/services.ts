@@ -5,7 +5,7 @@ export interface ServiceItem {
   fullDescription: string[];
   keyHighlights: string[];
   icon: string;
-  image: string;
+  image?: string;
   isUSP?: boolean;
 }
 
@@ -25,7 +25,6 @@ export const servicesData: ServiceItem[] = [
       'Catering to vintage cars, modern petrol/diesel, hybrids & EVs'
     ],
     icon: 'Wrench',
-    image: '/images/services/car-servicing.svg',
   },
   {
     id: 'car-inspection',
@@ -42,7 +41,6 @@ export const servicesData: ServiceItem[] = [
       'Clear, transparent vehicle condition review'
     ],
     icon: 'ClipboardCheck',
-    image: '/images/services/car-inspection.svg',
     isUSP: true,
   },
   {
@@ -60,7 +58,6 @@ export const servicesData: ServiceItem[] = [
       'Critical corrosion prevention for long-term health'
     ],
     icon: 'Shield',
-    image: '/images/services/car-detailing.svg',
   },
   {
     id: 'wheel-alignment',
@@ -77,7 +74,6 @@ export const servicesData: ServiceItem[] = [
       'Optimizes rolling resistance and fuel efficiency'
     ],
     icon: 'Compass',
-    image: '/images/services/wheel-alignment.svg',
   },
   {
     id: 'wheel-balancing',
@@ -94,7 +90,6 @@ export const servicesData: ServiceItem[] = [
       'Promotes even tyre wear and highway smoothness'
     ],
     icon: 'Disc',
-    image: '/images/services/wheel-balancing.svg',
   },
   {
     id: 'tyre-sales',
@@ -111,7 +106,6 @@ export const servicesData: ServiceItem[] = [
       'Professional mounting, inflation, and balancing'
     ],
     icon: 'CircleDot',
-    image: '/images/services/tyre-sales.svg',
   },
   {
     id: 'car-detailing',
@@ -128,6 +122,5 @@ export const servicesData: ServiceItem[] = [
       'Enhanced vehicle presentation and long-term value'
     ],
     icon: 'Sparkles',
-    image: '/images/services/interior-cleaning.svg',
   },
 ];

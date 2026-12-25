@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import BrandCard from '../components/BrandCard.astro';
 import ProductCard from '../components/ProductCard.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import ContactDetails from '../components/ContactDetails.astro';
 import { servicesData } from '../data/services';
 import { brandsData } from '../data/brands';
@@ -272,14 +273,18 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
         {workshopEquipment.slice(0, 3).map((item) => (
           <div class="card-dark p-4 sm:p-5 flex flex-col group">
             <div class="w-full aspect-[16/10] bg-slate-200/60 rounded-md overflow-hidden border-2 border-black mb-3.5 sm:mb-4">
-              <img
-                src={item.image}
-                alt={item.name}
-                width="600"
-                height="375"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  width="600"
+                  height="375"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              ) : (
+                <PhotoPlaceholder />
+              )}
             </div>
             <span class="text-[10px] font-heading font-bold text-heritage-dark uppercase tracking-wider mb-1">
               {item.category}
@@ -325,14 +330,18 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
         {galleryData.slice(0, 4).map((item) => (
           <div class="card-dark overflow-hidden group">
             <div class="w-full aspect-[16/10] bg-slate-100 overflow-hidden relative flex items-center justify-center">
-              <img
-                src={item.image}
-                alt={item.alt}
-                width="600"
-                height="375"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="600"
+                  height="375"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              ) : (
+                <PhotoPlaceholder />
+              )}
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
                 <span class="text-[10px] font-heading font-bold text-heritage-gold uppercase">
                   {item.categoryLabel}

@@ -1,6 +1,7 @@
 ---
 import { businessData } from '../data/business';
 import { siteConfig } from '../config/site';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
 ---
 
 <section class="relative bg-white/70 backdrop-blur-[2px] border-b border-slate-200 overflow-hidden py-10 sm:py-16 lg:py-24" aria-labelledby="hero-title">
@@ -78,14 +79,7 @@ import { siteConfig } from '../config/site';
       <!-- Hero Visual Representation (Desktop: col-span-5) -->
       <div class="lg:col-span-5">
         <div class="relative rounded-xl overflow-hidden border-2 border-black shadow-lg bg-[#F3F4F6] aspect-[4/3] sm:aspect-[16/11]">
-          <img
-            src="/images/hero/hero-automotive.svg"
-            alt="Precision Auto Service modern workshop bay and automotive care facilities"
-            width="1000"
-            height="700"
-            fetchpriority="high"
-            class="w-full h-full object-cover"
-          />
+          <PhotoPlaceholder />
         </div>
       </div>
 

@@ -11,7 +11,7 @@ export interface GalleryItem {
     | 'products'
     | 'servicing';
   categoryLabel: string;
-  image: string;
+  image?: string;
   alt: string;
   caption: string;
 }
@@ -297,7 +297,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Two-Post Lift Station',
     category: 'workshop',
     categoryLabel: 'Workshop & Facilities',
-    image: '/images/workshop/two-post-lift.svg',
     alt: 'Hydraulic two-post lift station at Precision Auto Service workshop',
     caption: 'Hydraulic vehicle lift enabling detailed underbody inspection and mechanical servicing.',
   },
@@ -306,7 +305,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Automotive Nitrogen Station',
     category: 'workshop',
     categoryLabel: 'Workshop & Facilities',
-    image: '/images/workshop/nitrogen-machine.svg',
     alt: 'Nitrogen generation station for passenger car tyres',
     caption: 'Dedicated dry nitrogen inflation for optimal tyre pressure retention.',
   },
@@ -335,7 +333,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Computerized Wheel Alignment Bay',
     category: 'tyres',
     categoryLabel: 'Tyres & Wheel Care',
-    image: '/images/workshop/wheel-alignment-machine.svg',
     alt: 'Wheel alignment diagnostic system at Precision Auto Service',
     caption: 'Optical wheel alignment setup for accurate camber, caster, and toe angle calibration.',
   },
@@ -344,7 +341,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Dynamic Wheel Balancer',
     category: 'tyres',
     categoryLabel: 'Tyres & Wheel Care',
-    image: '/images/workshop/wheel-balancing-machine.svg',
     alt: 'High-speed wheel balancing machine in operation',
     caption: 'Rotational balancing system for vibration-free highway performance.',
   },
@@ -355,7 +351,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Automobile Routine Servicing Bay',
     category: 'servicing',
     categoryLabel: 'Servicing & Detailing',
-    image: '/images/services/car-servicing.svg',
     alt: 'Vehicle in service bay for routine maintenance checks',
     caption: 'Comprehensive maintenance checks and preventive servicing.',
   },
@@ -364,7 +359,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Precision Car Detailing',
     category: 'servicing',
     categoryLabel: 'Servicing & Detailing',
-    image: '/images/services/car-detailing.svg',
     alt: 'Vehicle undergoing exterior paint refinement and detailing',
     caption: 'Meticulous vehicle detailing preserving aesthetic appeal.',
   },
@@ -373,7 +367,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Interior Cabin Deep Cleaning',
     category: 'servicing',
     categoryLabel: 'Servicing & Detailing',
-    image: '/images/services/interior-cleaning.svg',
     alt: 'Interior cabin vacuuming and upholstery cleaning',
     caption: 'Thorough interior cleaning creating a hygienic cabin atmosphere.',
   },
@@ -382,7 +375,6 @@ export const galleryData: GalleryItem[] = [
     title: 'Systematic Vehicle Inspection',
     category: 'servicing',
     categoryLabel: 'Servicing & Detailing',
-    image: '/images/services/car-inspection.svg',
     alt: 'Technician carrying out vehicle inspection and condition assessment',
     caption: 'Diagnostic inspection pinpointing preventive maintenance needs.',
   },

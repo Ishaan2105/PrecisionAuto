@@ -1,5 +1,6 @@
 ---
 import type { ServiceItem } from '../data/services';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
 
 interface Props {
   service: ServiceItem;
@@ -12,14 +13,18 @@ const { service, showLink = true } = Astro.props;
 <article class="card-dark flex flex-col h-full overflow-hidden group">
   <!-- Consistent Aspect Ratio Image Container -->
   <div class="relative w-full aspect-[16/10] bg-slate-200/60 overflow-hidden border-b-2 border-black">
-    <img
-      src={service.image}
-      alt={service.title}
-      width="600"
-      height="375"
-      loading="lazy"
-      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-    />
+    {service.image ? (
+      <img
+        src={service.image}
+        alt={service.title}
+        width="600"
+        height="375"
+        loading="lazy"
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      />
+    ) : (
+      <PhotoPlaceholder />
+    )}
   </div>
 
   <!-- Content Area -->

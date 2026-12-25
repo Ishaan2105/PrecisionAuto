@@ -1,5 +1,6 @@
 ---
 import { galleryData, galleryCategories } from '../data/gallery';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
 
 interface Props {
   initialFilter?: string;
@@ -46,14 +47,18 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
         data-category={item.category}
       >
         <div class="relative w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center">
-          <img
-            src={item.image}
-            alt={item.alt}
-            width="600"
-            height="375"
-            loading="lazy"
-            class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
-          />
+          {item.image ? (
+            <img
+              src={item.image}
+              alt={item.alt}
+              width="600"
+              height="375"
+              loading="lazy"
+              class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
+            />
+          ) : (
+            <PhotoPlaceholder />
+          )}
         </div>
 
         <figcaption class="p-4 sm:p-5 flex flex-col flex-grow">
