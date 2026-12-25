@@ -5,6 +5,7 @@ export interface BrandItem {
   relationship: string;
   relationshipBadge: string;
   sinceYear?: string;
+  website: string;
   logo: string;
   heroImage: string;
   summary: string;
@@ -22,6 +23,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Authorised Goodyear Tyre Dealer',
     relationshipBadge: 'CURRENT DEALERSHIP (2026)',
     sinceYear: '2026',
+    website: 'https://www.goodyear.co.in',
     logo: '/images/brands/goodyear-logo.png',
     heroImage: '/images/tyres/goodyear-tyres.png',
     summary: 'Global pioneer in tyre engineering, offering proven safety, wet traction, and durability across automotive segments.',
@@ -46,6 +48,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Continental Tyres Dealership',
     relationshipBadge: 'CURRENT DEALERSHIP (2026)',
     sinceYear: '2026',
+    website: 'https://www.continental-tires.com/in/en/',
     logo: '/images/brands/continental-logo.png',
     heroImage: '/images/tyres/continental-tyres.png',
     summary: 'German engineering excellence delivering precision handling, short braking distances, and premium driving comfort.',
@@ -70,6 +73,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Authorised Distributor for IFTEX Products (Since 2002)',
     relationshipBadge: 'DISTRIBUTOR SINCE 2002',
     sinceYear: '2002',
+    website: 'https://www.iftex.com',
     logo: '/images/brands/iftex-logo.png',
     heroImage: '/images/iftex/iftex-range2.jpeg',
     summary: 'Specialised automotive fuel-system treatments formulated for petrol, diesel, and 2/3-wheeler engines to maintain combustion health.',
@@ -94,6 +98,7 @@ export const brandsData: BrandItem[] = [
     relationship: 'Distributor & Fitment Partner (Since 2016)',
     relationshipBadge: 'PARTNER SINCE 2016',
     sinceYear: '2016',
+    website: 'https://www.rogermotors.com',
     logo: '/images/brands/rogerab-logo.png',
     heroImage: '/images/rogerab/rogerab-modulator.jpg',
     summary: 'Specialised automotive solutions from Roger Motors, including ROGERAB suspension modulators and aerodynamic banana-shaped all-weather wiper blades.',

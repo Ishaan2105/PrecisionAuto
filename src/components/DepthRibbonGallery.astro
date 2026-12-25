@@ -1,0 +1,883 @@
+---
+import { galleryData, galleryCategories } from '../data/gallery';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
+
+const itemsJson = JSON.stringify(galleryData);
+---
+
+<div class="depth-ribbon-gallery w-full" data-ribbon-root>
+  <!-- Top Filter & View Controls (kept aligned with site container width) -->
+  <div class="container-custom mb-5 sm:mb-6">
+    <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Category Tabs (horizontal scroll on portrait mobile, wrapped on desktop) -->
+      <div class="-mx-4 px-4 sm:mx-0 sm:px-0 min-w-0 flex-1">
+        <div
+          class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap pb-1.5 sm:pb-0 scrollbar-none scroll-smooth"
+          role="tablist"
+          aria-label="Gallery Categories"
+        >
+          {galleryCategories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`ribbon-filter-btn shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-md text-[11px] font-heading font-bold tracking-wider transition-colors min-h-[38px] sm:min-h-[42px] border-2 border-black shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${
+                idx === 0
+                  ? 'bg-heritage-gold text-charcoal-950'
+                  : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100'
+              }`}
+              data-filter={cat.id}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- View Mode Switcher -->
+      <div class="flex items-center justify-center sm:justify-end shrink-0">
+        <div class="inline-flex border-2 border-black rounded-md overflow-hidden bg-white shadow-xs" role="group" aria-label="Gallery view mode">
+          <button
+            type="button"
+            data-view-btn="ribbon"
+            aria-pressed="true"
+            class="ribbon-view-btn px-3.5 py-2 text-[11px] font-heading font-bold uppercase tracking-wider min-h-[38px] bg-charcoal-900 text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heritage-gold"
+          >
+            Depth Ribbon
+          </button>
+          <button
+            type="button"
+            data-view-btn="grid"
+            aria-pressed="false"
+            class="ribbon-view-btn px-3.5 py-2 text-[11px] font-heading font-bold uppercase tracking-wider min-h-[38px] bg-white text-slate-700 hover:bg-slate-100 border-l-2 border-black transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heritage-gold"
+          >
+            Grid View
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Framed 3D Depth Ribbon Showcase (no excess blank runway) -->
+  <section
+    data-view-panel="ribbon"
+    data-ribbon-runway
+    aria-roledescription="carousel"
+    aria-label="Precision Auto Service 3D Depth Ribbon Gallery"
+    class="ribbon-runway relative w-full"
+  >
+    <!-- Framed Grey Showroom Stage matching .card-dark (#F3F4F6) -->
+    <div class="w-[min(calc(100%-1.5rem),1440px)] mx-auto" data-ribbon-shell-wrap>
+      <div
+        class="ribbon-sticky-shell w-full bg-[#F3F4F6] border-2 border-black rounded-xl shadow-xl flex flex-col justify-between overflow-hidden"
+        data-ribbon-shell
+      >
+      <!-- Subtle ambient depth glow -->
+      <div class="ribbon-stage-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Ribbon Viewport (cards + connecting hairline spline) -->
+      <div
+        class="ribbon-viewport relative flex-1 w-full overflow-hidden cursor-grab active:cursor-grabbing"
+        data-ribbon-stage
+      >
+        <!-- Precision SVG spline thread tracing the 3D ribbon path -->
+        <svg
+          class="ribbon-guide-svg absolute inset-0 w-full h-full pointer-events-none"
+          data-ribbon-svg
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polyline
+            data-ribbon-thread
+            fill="none"
+            stroke="rgba(158, 125, 54, 0.45)"
+            stroke-width="1.3"
+          />
+        </svg>
+
+        <!-- Winding Cards Layer -->
+        <div class="ribbon-cards-layer relative w-full h-full" data-ribbon-track>
+          {galleryData.map((item, idx) => (
+            <button
+              type="button"
+              class="ribbon-card absolute rounded-xl overflow-hidden bg-white border-2 border-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+              data-ribbon-card
+              data-id={item.id}
+              data-category={item.category}
+              data-index={idx}
+              aria-label={`View ${item.title}`}
+            >
+              <div class="w-full h-full flex items-center justify-center overflow-hidden pointer-events-none bg-white">
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width="640"
+                    height="512"
+                    loading={idx < 10 ? 'eager' : 'lazy'}
+                    draggable="false"
+                    class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain bg-white p-2' : 'object-cover'}`}
+                  />
+                ) : (
+                  <PhotoPlaceholder />
+                )}
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Bottom Slim Caption & Controls Strip (No arrow buttons; scroll or drag to browse) -->
+      <div class="relative z-20 border-t-2 border-black bg-white">
+        <div class="container-custom py-3 sm:py-4 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Active Focal Photo Meta -->
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <span
+                  class="badge-heritage text-[10px]"
+                  data-active-category
+                >
+                  {galleryData[0]?.categoryLabel}
+                </span>
+                <span class="text-[11px] font-heading font-bold text-slate-500 tabular-nums" data-active-counter>
+                  01 / {String(galleryData.length).padStart(2, '0')}
+                </span>
+                <span class="hidden md:inline text-[11px] text-slate-500">
+                  Scroll or drag to wind through the ribbon
+                </span>
+              </div>
+              <h2 class="text-sm sm:text-lg font-heading font-black text-slate-900 truncate" data-active-title>
+                {galleryData[0]?.title}
+              </h2>
+              <p class="text-[11px] sm:text-xs text-slate-600 truncate max-w-3xl" data-active-caption>
+                {galleryData[0]?.caption}
+              </p>
+            </div>
+
+            <!-- Minimal Controls: Pause/Play Drift + Enlarge -->
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-ribbon-autoplay
+                class="min-h-[38px] px-3.5 rounded-md border-2 border-black bg-[#F3F4F6] hover:bg-slate-200 text-slate-900 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+              >
+                Pause Drift
+              </button>
+              <button
+                type="button"
+                data-ribbon-expand
+                class="min-h-[38px] px-3.5 rounded-md border-2 border-black bg-heritage-gold hover:bg-heritage-light text-charcoal-950 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+              >
+                Open Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Scrubber Rail -->
+          <input
+            type="range"
+            min="0"
+            max={Math.max(0, galleryData.length - 1)}
+            step="0.01"
+            value="0"
+            data-ribbon-scrubber
+            aria-label="Scrub through photo ribbon"
+            class="ribbon-scrubber w-full"
+          />
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-ribbon-status></p>
+  </section>
+
+  <!-- Grid View Panel (Shares Same Category Filters) -->
+  <div data-view-panel="grid" class="hidden container-custom pt-2">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8" data-grid-container>
+      {galleryData.map((item) => (
+        <figure
+          class="ribbon-grid-item card-dark overflow-hidden flex flex-col group transition-all duration-300"
+          data-category={item.category}
+          data-id={item.id}
+        >
+          <button
+            type="button"
+            data-grid-open={item.id}
+            class="relative w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-heritage-gold"
+            aria-label={`Enlarge ${item.title}`}
+          >
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.alt}
+                width="600"
+                height="375"
+                loading="lazy"
+                class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
+              />
+            ) : (
+              <PhotoPlaceholder />
+            )}
+          </button>
+
+          <figcaption class="p-4 sm:p-5 flex flex-col flex-grow">
+            <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 group-hover:text-heritage-dark transition-colors">
+              {item.title}
+            </h3>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              {item.caption}
+            </p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <!-- Native Accessible Lightbox Dialog -->
+  <dialog
+    data-ribbon-dialog
+    aria-labelledby="lightbox-title"
+    class="ribbon-dialog p-0 rounded-xl border-2 border-black bg-[#F3F4F6] text-slate-900 shadow-2xl w-[min(95vw,1080px)] max-h-[92dvh] overflow-hidden backdrop:bg-slate-950/75 backdrop:backdrop-blur-xs"
+  >
+    <div class="flex flex-col max-h-[92dvh]">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 border-b-2 border-black bg-white">
+        <div class="min-w-0">
+          <span
+            class="badge-heritage text-[10px]"
+            data-lightbox-category
+          ></span>
+          <h3 id="lightbox-title" class="text-sm sm:text-lg font-heading font-black text-slate-900 truncate mt-1" data-lightbox-title></h3>
+        </div>
+        <button
+          type="button"
+          data-lightbox-close
+          aria-label="Close full-size photograph"
+          class="min-h-[40px] min-w-[40px] rounded-md border-2 border-black bg-[#F3F4F6] hover:bg-slate-200 text-slate-900 inline-flex items-center justify-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="relative flex-1 min-h-[260px] sm:min-h-[420px] bg-[#F3F4F6] flex items-center justify-center overflow-hidden p-3 sm:p-6">
+        <img
+          data-lightbox-img
+          src=""
+          alt=""
+          class="max-w-full max-h-[66dvh] w-auto h-auto object-contain rounded-md border-2 border-black bg-white hidden"
+        />
+        <div data-lightbox-placeholder class="w-full max-w-lg aspect-[16/10] border-2 border-black rounded-md overflow-hidden hidden">
+          <PhotoPlaceholder />
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 sm:px-6 border-t-2 border-black bg-white">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-lightbox-caption></p>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="hidden sm:inline text-[11px] text-slate-500">Use &larr; / &rarr; keys</span>
+          <span class="text-xs font-heading font-bold text-heritage-dark tabular-nums" data-lightbox-counter></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-ribbon-items set:html={itemsJson} />
+</div>
+
+<style>
+  /* Generous framed stage height so the top-flowing ribbon & +30% hero card breathe cleanly with zero dead space below */
+  .ribbon-runway {
+    --ribbon-sticky-top: 80px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .ribbon-sticky-shell {
+    height: clamp(660px, 88dvh, 960px);
+  }
+
+  @media (max-width: 639px) {
+    .ribbon-sticky-shell {
+      height: clamp(540px, 80dvh, 720px);
+    }
+  }
+
+  .ribbon-stage-glow {
+    background:
+      radial-gradient(ellipse 50% 56% at 50% 50%, rgba(197, 160, 89, 0.14), transparent 72%),
+      radial-gradient(ellipse 55% 40% at 50% 10%, rgba(255, 255, 255, 0.55), transparent 70%);
+  }
+
+  .ribbon-viewport {
+    touch-action: pan-y;
+  }
+
+  .ribbon-card {
+    top: 50%;
+    left: 50%;
+    transform-origin: center center;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 12px 28px -12px rgba(15, 16, 18, 0.3);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .ribbon-card.is-active {
+    border: 2px solid #000000;
+    box-shadow: 0 0 0 3px #C5A059, 0 24px 48px -14px rgba(15, 16, 18, 0.42);
+  }
+
+  .ribbon-card.is-hidden {
+    display: none;
+  }
+
+  /* Scrubber bar styled to match light card-grey theme */
+  .ribbon-scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #CBD5E1;
+    border: 1px solid #17191C;
+    border-radius: 2px;
+    outline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .ribbon-scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: #C5A059;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  .ribbon-scrubber::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: #C5A059;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  .ribbon-dialog::backdrop {
+    background: rgba(15, 16, 18, 0.75);
+  }
+</style>
+
+<script>
+  interface RibbonItem {
+    id: string;
+    title: string;
+    category: string;
+    categoryLabel: string;
+    image?: string;
+    alt: string;
+    caption: string;
+  }
+
+  interface Vec3 {
+    x: number;
+    y: number;
+    z: number;
+  }
+
+  // Top-flowing 3D ribbon control points (normalized to stage width/height, z >= 0 receding into depth)
+  // Path: pours down from the TOP edge -> sweeps across upper-left -> GIANT CENTERED hero photo -> sweeps down-right -> recedes off bottom-left
+  const DESKTOP_POINTS: Vec3[] = [
+    { x: 0.44, y: -0.56, z: 2.35 },  // 0: enters from top-right edge
+    { x: 0.24, y: -0.40, z: 1.75 },  // 1: cascading down from top
+    { x: -0.08, y: -0.29, z: 1.18 }, // 2: sweeping across upper-center
+    { x: -0.34, y: -0.17, z: 0.68 }, // 3: curving wide left, growing larger
+    { x: -0.28, y: -0.03, z: 0.34 }, // 4: approaching center card's left shoulder
+    { x: 0.00, y: 0.01, z: 0.00 },   // 5: GIANT CENTERED focal hero photo (+30% larger)
+    { x: 0.30, y: 0.08, z: 0.40 },   // 6: exiting behind right shoulder
+    { x: 0.39, y: 0.22, z: 0.98 },   // 7: sweeping down-right receding
+    { x: 0.14, y: 0.34, z: 1.65 },   // 8: curving low across bottom-center
+    { x: -0.20, y: 0.40, z: 2.25 },  // 9: receding low-left
+    { x: -0.56, y: 0.46, z: 2.85 },  // 10: exits cleanly off bottom-left edge
+  ];
+
+  const MOBILE_POINTS: Vec3[] = [
+    { x: 0.36, y: -0.56, z: 2.15 },  // 0: enters from top edge
+    { x: 0.08, y: -0.38, z: 1.45 },  // 1: cascades down upper-center
+    { x: -0.28, y: -0.24, z: 0.85 }, // 2: wide upper-left sweep
+    { x: -0.24, y: -0.09, z: 0.42 }, // 3: approaching hero
+    { x: 0.00, y: 0.01, z: 0.00 },   // 4: GIANT CENTERED focal hero photo
+    { x: 0.28, y: 0.14, z: 0.50 },   // 5: right shoulder exit
+    { x: 0.24, y: 0.29, z: 1.15 },   // 6: sweeping down-right
+    { x: -0.08, y: 0.40, z: 1.85 },  // 7: low center curve
+    { x: -0.44, y: 0.49, z: 2.45 },  // 8: exits bottom-left
+  ];
+
+  // Uniform Catmull-Rom spline interpolation for silky-smooth continuous 3D path
+  function sampleSpline(points: Vec3[], tRaw: number): Vec3 {
+    const n = points.length - 1;
+    const t = Math.max(0, Math.min(1, tRaw)) * n;
+    const seg = Math.min(n - 1, Math.floor(t));
+    const u = t - seg;
+
+    const p0 = points[Math.max(0, seg - 1)];
+    const p1 = points[seg];
+    const p2 = points[Math.min(n, seg + 1)];
+    const p3 = points[Math.min(n, seg + 2)];
+
+    const u2 = u * u;
+    const u3 = u2 * u;
+
+    const cr = (a: number, b: number, c: number, d: number) =>
+      0.5 * (
+        2 * b +
+        (-a + c) * u +
+        (2 * a - 5 * b + 4 * c - d) * u2 +
+        (-a + 3 * b - 3 * c + d) * u3
+      );
+
+    return {
+      x: cr(p0.x, p1.x, p2.x, p3.x),
+      y: cr(p0.y, p1.y, p2.y, p3.y),
+      z: Math.max(0, cr(p0.z, p1.z, p2.z, p3.z)),
+    };
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-ribbon-root]');
+
+  if (root) {
+    const rawJson = root.querySelector<HTMLScriptElement>('[data-ribbon-items]')?.textContent || '[]';
+    const allItems: RibbonItem[] = JSON.parse(rawJson);
+
+    const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.ribbon-filter-btn'));
+    const viewBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.ribbon-view-btn'));
+    const runway = root.querySelector<HTMLElement>('[data-ribbon-runway]');
+    const gridPanel = root.querySelector<HTMLElement>('[data-view-panel="grid"]');
+    const gridItems = Array.from(root.querySelectorAll<HTMLElement>('.ribbon-grid-item'));
+
+    const stage = root.querySelector<HTMLElement>('[data-ribbon-stage]');
+    const headerEl = document.querySelector<HTMLElement>('header.site-header');
+
+    const syncStickyOffset = () => {
+      if (!runway) return;
+      const headerH = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 80;
+      runway.style.setProperty('--ribbon-sticky-top', `${headerH}px`);
+    };
+    syncStickyOffset();
+    window.addEventListener('resize', syncStickyOffset);
+    const guideSvg = root.querySelector<SVGSVGElement>('[data-ribbon-svg]');
+    const guideThread = root.querySelector<SVGPolylineElement>('[data-ribbon-thread]');
+    const allCards = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ribbon-card]'));
+
+    const autoplayBtn = root.querySelector<HTMLButtonElement>('[data-ribbon-autoplay]');
+    const expandBtn = root.querySelector<HTMLButtonElement>('[data-ribbon-expand]');
+    const scrubber = root.querySelector<HTMLInputElement>('[data-ribbon-scrubber]');
+    const statusEl = root.querySelector<HTMLElement>('[data-ribbon-status]');
+
+    const activeCategoryEl = root.querySelector<HTMLElement>('[data-active-category]');
+    const activeCounterEl = root.querySelector<HTMLElement>('[data-active-counter]');
+    const activeTitleEl = root.querySelector<HTMLElement>('[data-active-title]');
+    const activeCaptionEl = root.querySelector<HTMLElement>('[data-active-caption]');
+
+    // Lightbox dialog elements
+    const dialog = root.querySelector<HTMLDialogElement>('[data-ribbon-dialog]');
+    const lbClose = root.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+    const lbCategory = root.querySelector<HTMLElement>('[data-lightbox-category]');
+    const lbTitle = root.querySelector<HTMLElement>('[data-lightbox-title]');
+    const lbCaption = root.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const lbCounter = root.querySelector<HTMLElement>('[data-lightbox-counter]');
+    const lbImg = root.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const lbPlaceholder = root.querySelector<HTMLElement>('[data-lightbox-placeholder]');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentView: 'ribbon' | 'grid' = 'ribbon';
+    let visibleCards: HTMLButtonElement[] = [...allCards];
+    let visibleItems: RibbonItem[] = [...allItems];
+
+    // Centered hero anchor parameter at exact spline midpoint (point 5 of 10 desktop / 4 of 8 mobile)
+    const FOCUS_T_DESKTOP = 0.5;
+    const FOCUS_T_MOBILE = 0.5;
+
+    // Continuous drift offset + scroll/drag offset (measured in card indices)
+    let driftPhase = 0;
+    let manualOffset = 0;
+    let autoPlay = !prefersReducedMotion; // ALWAYS ON by default (honors reduced motion)
+    let lastScrollOffset = 0;
+    let lastReportedIdx = -1;
+    let activeIdx = 0;
+    let lightboxIndex = 0;
+
+    let isDragging = false;
+    let dragMoved = false;
+    let pointerCaptured = false;
+    let dragStartX = 0;
+    let dragStartManual = 0;
+
+    let lastTime = 0;
+    let cachedW = 0;
+    let cachedH = 0;
+
+    const mod = (n: number, m: number) => ((n % m) + m) % m;
+
+    const updateAutoplayButton = () => {
+      if (!autoplayBtn) return;
+      autoplayBtn.textContent = autoPlay ? 'Pause Drift' : 'Auto-Drift';
+    };
+
+    const drawGuideThread = (w: number, h: number, points: Vec3[]) => {
+      if (!guideSvg || !guideThread) return;
+      guideSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const pts: string[] = [];
+      const steps = 110;
+      for (let i = 0; i <= steps; i++) {
+        const p = sampleSpline(points, i / steps);
+        const px = w * 0.5 + p.x * w;
+        const py = h * 0.5 + p.y * h;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      guideThread.setAttribute('points', pts.join(' '));
+    };
+
+    const updateActiveMeta = (idx: number) => {
+      const len = visibleItems.length;
+      if (!len) return;
+      const safeIdx = mod(idx, len);
+      if (safeIdx === lastReportedIdx) return;
+      lastReportedIdx = safeIdx;
+      activeIdx = safeIdx;
+
+      const item = visibleItems[safeIdx];
+      if (!item) return;
+
+      if (activeCategoryEl) activeCategoryEl.textContent = item.categoryLabel;
+      if (activeCounterEl) {
+        activeCounterEl.textContent = `${String(safeIdx + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')}`;
+      }
+      if (activeTitleEl) activeTitleEl.textContent = item.title;
+      if (activeCaptionEl) activeCaptionEl.textContent = item.caption;
+
+      if (scrubber) {
+        scrubber.max = String(Math.max(0, len - 1));
+        scrubber.disabled = len <= 1;
+        if (document.activeElement !== scrubber) {
+          scrubber.value = String(safeIdx);
+        }
+      }
+    };
+
+    const renderFrame = (now: number) => {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (currentView === 'ribbon' && stage && visibleCards.length > 0) {
+        const w = stage.clientWidth || window.innerWidth;
+        const h = stage.clientHeight || 560;
+        const isMobile = w < 640;
+        const points = isMobile ? MOBILE_POINTS : DESKTOP_POINTS;
+        const focusT = isMobile ? FOCUS_T_MOBILE : FOCUS_T_DESKTOP;
+
+        if (w !== cachedW || h !== cachedH) {
+          cachedW = w;
+          cachedH = h;
+          drawGuideThread(w, h, points);
+        }
+
+        // Advance continuous ambient drift smoothly whenever active and not dragging/in lightbox
+        if (autoPlay && !isDragging && !dialog?.open && visibleCards.length > 1) {
+          driftPhase += dt * 0.28;
+        }
+
+        // React gently to page scroll without needing a tall empty runway
+        const scrollOffset = (window.scrollY / 380) * Math.min(4, Math.max(1, visibleCards.length * 0.15));
+        lastScrollOffset += (scrollOffset - lastScrollOffset) * (prefersReducedMotion ? 1 : Math.min(1, dt * 8));
+
+        const totalOffset = driftPhase + manualOffset + lastScrollOffset;
+        const len = visibleCards.length;
+
+        // +30% larger focal photo size, constrained by both width and height so all edges stay cleanly inside the frame
+        const baseW = isMobile
+          ? Math.min(325, w * 0.80, h * 0.72)
+          : Math.min(546, Math.max(286, w * 0.38), h * 0.80);
+        const baseH = baseW * 0.80;
+        const focal = isMobile ? 0.76 : 0.74;
+
+        let bestIdx = 0;
+        let bestDist = Infinity;
+
+        // Keep sparse filtered categories centered across the visible mid-arc (0.14 .. 0.86)
+        const effectiveSpan = len < 10 ? 0.72 : 1.0;
+
+        for (let i = 0; i < len; i++) {
+          const card = visibleCards[i];
+          const normalized = mod(i - totalOffset, len) / len;
+          const t = len < 10
+            ? Math.min(0.98, 0.14 + normalized * effectiveSpan)
+            : normalized;
+
+          const p = sampleSpline(points, t);
+          const persp = focal / (focal + p.z);
+          const cardW = baseW * persp;
+          const cardH = baseH * persp;
+
+          const px = p.x * w;
+          const py = p.y * h;
+
+          // Edge fade-in/out (smooth wrap for both full and sparse categories) + far depth dimming
+          const edgeIn = Math.min(1, normalized / 0.045);
+          const edgeOut = Math.min(1, (1 - normalized) / 0.045);
+          const depthAlpha = Math.max(0.28, 1 - p.z * 0.23);
+          const opacity = edgeIn * edgeOut * depthAlpha;
+
+          // Track which card is closest to the spotlight hero anchor
+          const distToFocus = Math.abs(t - focusT);
+          if (distToFocus < bestDist) {
+            bestDist = distToFocus;
+            bestIdx = i;
+          }
+
+          const zIndex = Math.round(1000 - p.z * 260);
+          card.style.width = `${cardW.toFixed(1)}px`;
+          card.style.height = `${cardH.toFixed(1)}px`;
+          card.style.transform = `translate3d(${(px - cardW * 0.5).toFixed(1)}px, ${(py - cardH * 0.5).toFixed(1)}px, 0)`;
+          card.style.zIndex = String(zIndex);
+          card.style.opacity = opacity.toFixed(3);
+          card.style.pointerEvents = opacity > 0.18 ? 'auto' : 'none';
+          card.classList.remove('is-active');
+        }
+
+        const activeCard = visibleCards[bestIdx];
+        if (activeCard) {
+          activeCard.classList.add('is-active');
+          activeCard.style.zIndex = '1100';
+        }
+        updateActiveMeta(bestIdx);
+      }
+
+      requestAnimationFrame(renderFrame);
+    };
+
+    const applyFilter = (filter: string) => {
+      filterBtns.forEach((btn) => {
+        const selected = btn.dataset.filter === filter;
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        btn.classList.toggle('bg-heritage-gold', selected);
+        btn.classList.toggle('text-charcoal-950', selected);
+        btn.classList.toggle('bg-white', !selected);
+        btn.classList.toggle('text-slate-700', !selected);
+      });
+
+      visibleCards = [];
+      visibleItems = [];
+
+      allCards.forEach((card, i) => {
+        const matches = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !matches);
+        if (matches) {
+          visibleCards.push(card);
+          visibleItems.push(allItems[i]);
+        }
+      });
+
+      gridItems.forEach((el) => {
+        const matches = filter === 'all' || el.dataset.category === filter;
+        el.style.display = matches ? 'flex' : 'none';
+      });
+
+      driftPhase = 0;
+      manualOffset = 0;
+      lastScrollOffset = 0;
+      lastReportedIdx = -1;
+      activeIdx = 0;
+      updateActiveMeta(0);
+    };
+
+    const setView = (view: 'ribbon' | 'grid') => {
+      currentView = view;
+      viewBtns.forEach((btn) => {
+        const active = btn.dataset.viewBtn === view;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-charcoal-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+
+      runway?.classList.toggle('hidden', view !== 'ribbon');
+      gridPanel?.classList.toggle('hidden', view !== 'grid');
+
+      if (view === 'ribbon') {
+        cachedW = 0;
+        cachedH = 0;
+      }
+    };
+
+    const renderLightbox = () => {
+      const len = visibleItems.length;
+      if (!len) return;
+      const idx = mod(lightboxIndex, len);
+      const item = visibleItems[idx];
+
+      if (lbCategory) lbCategory.textContent = item.categoryLabel;
+      if (lbTitle) lbTitle.textContent = item.title;
+      if (lbCaption) lbCaption.textContent = item.caption;
+      if (lbCounter) lbCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')}`;
+
+      if (item.image) {
+        if (lbImg) {
+          lbImg.src = item.image;
+          lbImg.alt = item.alt;
+          lbImg.classList.remove('hidden');
+        }
+        lbPlaceholder?.classList.add('hidden');
+      } else {
+        lbImg?.classList.add('hidden');
+        lbPlaceholder?.classList.remove('hidden');
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Opened photograph ${idx + 1} of ${len}: ${item.title}`;
+      }
+    };
+
+    const openLightbox = (idx: number) => {
+      if (!dialog || !visibleItems.length) return;
+      lightboxIndex = mod(idx, visibleItems.length);
+      renderLightbox();
+      if (!dialog.open) dialog.showModal();
+    };
+
+    // --- Event Listeners ---
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
+    });
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setView(btn.dataset.viewBtn === 'grid' ? 'grid' : 'ribbon'));
+    });
+
+    autoplayBtn?.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      updateAutoplayButton();
+    });
+
+    expandBtn?.addEventListener('click', () => openLightbox(activeIdx));
+
+    scrubber?.addEventListener('input', () => {
+      const len = visibleCards.length;
+      if (len <= 1) return;
+      const desired = Number(scrubber.value);
+      // Offset manualOffset so desired card glides straight into the hero spotlight anchor
+      const focusOffset = (window.innerWidth < 640 ? FOCUS_T_MOBILE : FOCUS_T_DESKTOP) * len;
+      manualOffset = desired - focusOffset - driftPhase - lastScrollOffset;
+    });
+
+    // Click any card to open its full-size lightbox
+    allCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (dragMoved) return;
+        const idx = visibleCards.indexOf(card);
+        if (idx === -1) return;
+        openLightbox(idx);
+      });
+    });
+
+    // Grid item click -> open lightbox
+    root.querySelectorAll<HTMLButtonElement>('[data-grid-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.gridOpen;
+        const idx = visibleItems.findIndex((item) => item.id === id);
+        if (idx >= 0) openLightbox(idx);
+      });
+    });
+
+    // Pointer drag / swipe horizontally to scrub freely along the 3D ribbon
+    if (stage) {
+      stage.addEventListener('pointerdown', (e) => {
+        if (visibleCards.length <= 1 || e.button !== 0) return;
+        isDragging = true;
+        dragMoved = false;
+        pointerCaptured = false;
+        dragStartX = e.clientX;
+        dragStartManual = manualOffset;
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (!dragMoved && Math.abs(dx) > 6) {
+          dragMoved = true;
+          if (!pointerCaptured) {
+            stage.setPointerCapture(e.pointerId);
+            pointerCaptured = true;
+          }
+        }
+        if (!dragMoved) return;
+        const pxPerCard = stage.clientWidth < 640 ? 90 : 120;
+        manualOffset = dragStartManual - dx / pxPerCard;
+      });
+
+      const endDrag = (e: PointerEvent) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (pointerCaptured && stage.hasPointerCapture(e.pointerId)) {
+          stage.releasePointerCapture(e.pointerId);
+        }
+        pointerCaptured = false;
+        if (dragMoved) {
+          window.setTimeout(() => {
+            dragMoved = false;
+          }, 40);
+        }
+      };
+
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      // Wheel glide on stage: horizontal wheel captures smoothly; vertical wheel subtly advances ribbon without trapping page scroll
+      stage.addEventListener('wheel', (e) => {
+        if (visibleCards.length <= 1) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.15 && Math.abs(e.deltaX) > 3) {
+          e.preventDefault();
+          manualOffset += e.deltaX / 150;
+        } else if (Math.abs(e.deltaY) > 2) {
+          manualOffset += e.deltaY / 260;
+        }
+      }, { passive: false });
+    }
+
+    lbClose?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    const stepLightbox = (delta: number) => {
+      const len = visibleItems.length;
+      if (!dialog?.open || len <= 1) return;
+      lightboxIndex = mod(lightboxIndex + delta, len);
+      renderLightbox();
+    };
+
+    dialog?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+      }
+    });
+
+    // Initialize
+    updateAutoplayButton();
+    applyFilter('all');
+    requestAnimationFrame(renderFrame);
+  }
+</script>

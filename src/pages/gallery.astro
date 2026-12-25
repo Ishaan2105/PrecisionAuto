@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import GalleryGrid from '../components/GalleryGrid.astro';
+import DepthRibbonGallery from '../components/DepthRibbonGallery.astro';
 
 const pageTitle = "Precision Auto Service Photo Gallery";
 const pageDescription = "View the photographic gallery of Precision Auto Service in Kolhapur: Inauguration ceremony, 40th anniversary celebrations, brand dealerships, heritage infrastructure, workshop equipment, tyres, and automotive products.";
@@ -24,13 +24,13 @@ const pageDescription = "View the photographic gallery of Precision Auto Service
     </div>
   </section>
 
-  <!-- Filterable Gallery Section -->
-  <section class="py-8 sm:py-14 bg-transparent">
-    <div class="container-custom">
-      <GalleryGrid />
+  <!-- 3D Depth Ribbon & Filterable Gallery Section (full-width ribbon stage) -->
+  <section class="pt-6 pb-8 sm:pt-8 sm:pb-10 bg-transparent">
+    <DepthRibbonGallery />
 
+    <div class="container-custom">
       <!-- Transparent Asset Notice per Project Guidelines -->
-      <div class="mt-12 sm:mt-16 p-4 sm:p-6 rounded-lg bg-[#F3F4F6] border-2 border-black shadow-xs text-xs text-slate-600 max-w-3xl mx-auto text-center space-y-2">
+      <div class="mt-5 sm:mt-6 p-4 sm:p-6 rounded-lg bg-[#F3F4F6] border-2 border-black shadow-xs text-xs text-slate-600 max-w-3xl mx-auto text-center space-y-2">
         <h4 class="font-heading font-bold text-slate-900 text-sm">
           Asset Management Note
         </h4>

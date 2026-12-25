@@ -23,7 +23,7 @@ const items = limit ? galleryData.slice(0, limit) : galleryData;
         {galleryCategories.map((cat) => (
           <button
             type="button"
-            class={`gallery-filter-btn shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-heading font-bold tracking-wider transition-all min-h-[40px] sm:min-h-[44px] ${
+            class={`gallery-filter-btn shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-md text-xs font-heading font-bold tracking-wider transition-all min-h-[40px] sm:min-h-[44px] ${
               cat.id === initialFilter
                 ? 'bg-heritage-gold text-charcoal-950 border-2 border-black shadow-xs'
                 : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100 border-2 border-black shadow-xs'

@@ -1,0 +1,650 @@
+<!-- Automotive Scroll Choreography: Redline Progress Bar, Rolling Wheel Dial & Distinct Per-Section Garage Animations -->
+
+<!-- 1. Top Redline Scroll Progress Bar -->
+<div class="scroll-redline-bar" data-scroll-progress aria-hidden="true"></div>
+
+<!-- 2. Subtle Rolling Alloy Wheel & Trip-Odometer Scroll-to-Top Indicator (Desktop) -->
+<button
+  type="button"
+  class="scroll-wheel-widget hidden md:flex"
+  data-scroll-wheel-btn
+  aria-label="Scroll back to top"
+  title="Back to top"
+>
+  <span class="scroll-wheel-rotor" data-scroll-wheel-rotor aria-hidden="true">
+    <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none">
+      <!-- Outer tyre rubber ring -->
+      <circle cx="32" cy="32" r="29" stroke="#17191C" stroke-width="4" />
+      <!-- Tread notch marks -->
+      <circle cx="32" cy="32" r="29" stroke="#F8F9FA" stroke-width="4" stroke-dasharray="3 6.1" />
+      <!-- Alloy rim inner ring -->
+      <circle cx="32" cy="32" r="22" stroke="#17191C" stroke-width="1.6" />
+      <!-- 5 precision alloy spokes -->
+      <line x1="32" y1="32" x2="32" y2="11" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="52" y2="25.5" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="44.3" y2="49" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="19.7" y2="49" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="32" y1="32" x2="12" y2="25.5" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
+      <!-- Heritage gold center lug cap -->
+      <circle cx="32" cy="32" r="5" fill="#C5A059" stroke="#17191C" stroke-width="1.5" />
+    </svg>
+  </span>
+  <span class="scroll-wheel-readout" aria-hidden="true">
+    <span class="scroll-wheel-label">TOP</span>
+    <span class="scroll-wheel-pct tabular-nums" data-scroll-pct>00%</span>
+  </span>
+</button>
+
+<style is:global>
+  /* --- 1. Top Redline Scroll Progress Bar --- */
+  .scroll-redline-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    pointer-events: none;
+    background: linear-gradient(90deg, #C5A059 0%, #D4AF37 68%, #EF4444 100%);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes pas-redline-progress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      .scroll-redline-bar {
+        animation: pas-redline-progress auto linear;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  /* --- 2. Rolling Wheel + Trip-Meter Back-to-Top Widget --- */
+  .scroll-wheel-widget {
+    position: fixed;
+    right: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 40;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.65rem 0.35rem 0.4rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 2px solid #000000;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px -6px rgba(15, 16, 18, 0.25);
+    opacity: 0;
+    translate: 0 12px;
+    pointer-events: none;
+    transition: opacity 220ms ease, translate 220ms ease, background-color 180ms ease;
+    cursor: pointer;
+  }
+
+  .scroll-wheel-widget.is-visible {
+    opacity: 0.92;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  .scroll-wheel-widget:hover {
+    opacity: 1;
+    background: #FFFFFF;
+  }
+
+  .scroll-wheel-widget:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 3px;
+  }
+
+  .scroll-wheel-rotor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes pas-wheel-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(1080deg); }
+      }
+
+      .scroll-wheel-rotor {
+        animation: pas-wheel-spin auto linear;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  .scroll-wheel-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.05;
+  }
+
+  .scroll-wheel-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.5rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #9E7D36;
+  }
+
+  .scroll-wheel-pct {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: #17191C;
+  }
+
+  /* --- 3. Distinct Per-Section Automotive Scroll-Reveal Animations --- */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-pas-reveal] {
+      opacity: 0;
+      will-change: transform, opacity;
+      transition-property: opacity, transform, clip-path;
+      transition-duration: var(--pas-dur, 640ms);
+      transition-timing-function: var(--pas-ease, cubic-bezier(0.22, 1, 0.36, 1));
+      transition-delay: var(--pas-delay, 0ms);
+    }
+
+    /* 1. Hydraulic Two-Post Bay Lift: rises straight up & locks cleanly */
+    [data-pas-reveal='bay-lift'] {
+      --pas-dur: 680ms;
+      --pas-ease: cubic-bezier(0.18, 0.9, 0.25, 1);
+      transform: translate3d(0, 44px, 0) scaleY(0.96);
+      transform-origin: center bottom;
+    }
+
+    /* 2. Drive-In Brake Check: glides in from left with forward speed lean, levels flat on stop */
+    [data-pas-reveal='pit-drive-in'] {
+      --pas-dur: 620ms;
+      --pas-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-46px, 8px, 0) skewX(-5deg);
+    }
+
+    /* 3. Tyre Roll Entry: rolls in from the right with rotational wheel settle */
+    [data-pas-reveal='tyre-roll'] {
+      --pas-dur: 700ms;
+      --pas-ease: cubic-bezier(0.2, 0.95, 0.3, 1);
+      transform: translate3d(42px, 10px, 0) rotate(5.5deg) scale(0.95);
+      transform-origin: center center;
+    }
+
+    [data-pas-reveal='tyre-roll-alt'] {
+      --pas-dur: 700ms;
+      --pas-ease: cubic-bezier(0.2, 0.95, 0.3, 1);
+      transform: translate3d(-42px, 10px, 0) rotate(-5.5deg) scale(0.95);
+      transform-origin: center center;
+    }
+
+    /* 4. Car Hood / Bonnet Flip: 3D hinged perspective tilt-open from the top edge */
+    [data-pas-reveal='hood-flip'] {
+      --pas-dur: 740ms;
+      --pas-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      transform: perspective(920px) rotateX(-16deg) translate3d(0, -18px, 0);
+      transform-origin: center top;
+    }
+
+    /* 5. Garage Overhead Rolling Shutter: reveals top-to-bottom like a workshop shutter lifting */
+    [data-pas-reveal='overhead-shutter'] {
+      --pas-dur: 700ms;
+      --pas-ease: cubic-bezier(0.19, 1, 0.22, 1);
+      transform: translate3d(0, -16px, 0);
+      clip-path: inset(0 0 85% 0);
+    }
+
+    /* 6. Tachometer Iris Focus-In: calibrated zoom & slight counter-rotation dial snap */
+    [data-pas-reveal='iris-zoom'] {
+      --pas-dur: 580ms;
+      --pas-ease: cubic-bezier(0.17, 0.89, 0.32, 1.12);
+      transform: scale(0.86) rotate(-2.5deg);
+      transform-origin: center center;
+    }
+
+    /* 7. Twin Bay Doors / Axle Split: left & right siblings converge cleanly toward center */
+    [data-pas-reveal='wing-left'] {
+      --pas-dur: 640ms;
+      --pas-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-46px, 0, 0);
+    }
+
+    [data-pas-reveal='wing-right'] {
+      --pas-dur: 640ms;
+      --pas-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(46px, 0, 0);
+    }
+
+    /* 8. Diagonal Chassis Alignment Sweep: angled bottom-right glide with clean horizontal wipe */
+    [data-pas-reveal='diag-chassis'] {
+      --pas-dur: 660ms;
+      --pas-ease: cubic-bezier(0.19, 1, 0.22, 1);
+      transform: translate3d(30px, 24px, 0);
+      clip-path: inset(0 22% 0 0);
+    }
+
+    /* 9. Headline-only distinct horizontal curtain wipe */
+    [data-pas-reveal='wipe-left'] {
+      --pas-dur: 640ms;
+      --pas-ease: cubic-bezier(0.19, 1, 0.22, 1);
+      transform: translate3d(-22px, 0, 0);
+      clip-path: inset(0 100% 0 0);
+    }
+
+    /* 10. Headline-only overhead drop */
+    [data-pas-reveal='bay-drop'] {
+      --pas-dur: 560ms;
+      --pas-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, -28px, 0);
+    }
+
+    /* Settled visible state for all variants */
+    [data-pas-reveal].is-revealed {
+      opacity: 1;
+      transform: perspective(920px) rotateX(0deg) translate3d(0, 0, 0) scale(1) scaleY(1) rotate(0deg) skewX(0deg);
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Once settled on screen, release transform/delay so card hover lifts stay razor-snappy */
+    [data-pas-reveal].is-revealed.is-hover-ready {
+      will-change: auto;
+      transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+    }
+
+    [data-pas-reveal].is-revealed.is-hover-ready.card-dark:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Instant off-screen reset so elements are primed cleanly to replay on next scroll-in */
+    [data-pas-reveal]:not(.is-revealed) {
+      transition-duration: 0ms;
+      transition-delay: 0ms;
+    }
+
+    /* Unique subtle torque accent rule under revealed headings */
+    [data-pas-heading]::after {
+      content: '';
+      display: block;
+      width: 3.25rem;
+      height: 3px;
+      margin-top: 0.6rem;
+      background: linear-gradient(90deg, #C5A059 0%, #EF4444 100%);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+    }
+
+    [data-pas-heading].text-center::after,
+    .text-center > [data-pas-heading]::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    [data-pas-heading].is-revealed::after {
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
+
+  // --- Scroll progress / rolling wheel / trip readout ---
+  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  const wheelBtn = document.querySelector<HTMLButtonElement>('[data-scroll-wheel-btn]');
+  const wheelRotor = document.querySelector<HTMLElement>('[data-scroll-wheel-rotor]');
+  const pctEl = document.querySelector<HTMLElement>('[data-scroll-pct]');
+
+  if (wheelBtn) {
+    wheelBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    scrollTicking = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const y = window.scrollY;
+    const ratio = Math.max(0, Math.min(1, y / maxScroll));
+
+    if (wheelBtn) {
+      wheelBtn.classList.toggle('is-visible', y > 220);
+    }
+
+    if (pctEl) {
+      pctEl.textContent = `${String(Math.round(ratio * 100)).padStart(2, '0')}%`;
+    }
+
+    if (!prefersReduced && !supportsScrollTimeline) {
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (wheelRotor) {
+        wheelRotor.style.transform = `rotate(${(ratio * 1080).toFixed(1)}deg)`;
+      }
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  updateScrollUI();
+
+  // --- Distinct Per-Section Automotive Reveals & Odometer Tick-Up ---
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const main = document.getElementById('main-content');
+    if (main) {
+      const targets: HTMLElement[] = [];
+      const foldY = window.innerHeight * 0.94;
+
+      // Distinct theme cycle so no two consecutive sections share the same animation
+      interface SectionTheme {
+        name: string;
+        heading: string;
+        card: (idx: number) => string;
+        media: string;
+        block: string;
+        stagger: number;
+        withUnderline?: boolean;
+      }
+
+      const themes: Record<string, SectionTheme> = {
+        'bay-lift': {
+          name: 'bay-lift',
+          heading: 'bay-lift',
+          card: () => 'bay-lift',
+          media: 'overhead-shutter',
+          block: 'bay-lift',
+          stagger: 80,
+          withUnderline: true,
+        },
+        'pit-drive-in': {
+          name: 'pit-drive-in',
+          heading: 'wipe-left',
+          card: () => 'pit-drive-in',
+          media: 'pit-drive-in',
+          block: 'pit-drive-in',
+          stagger: 75,
+        },
+        'tyre-roll': {
+          name: 'tyre-roll',
+          heading: 'tyre-roll',
+          card: (idx) => (idx % 2 === 0 ? 'tyre-roll' : 'tyre-roll-alt'),
+          media: 'tyre-roll',
+          block: 'tyre-roll',
+          stagger: 85,
+        },
+        'iris-zoom': {
+          name: 'iris-zoom',
+          heading: 'iris-zoom',
+          card: () => 'iris-zoom',
+          media: 'iris-zoom',
+          block: 'iris-zoom',
+          stagger: 55,
+          withUnderline: true,
+        },
+        'hood-flip': {
+          name: 'hood-flip',
+          heading: 'hood-flip',
+          card: () => 'hood-flip',
+          media: 'hood-flip',
+          block: 'hood-flip',
+          stagger: 100,
+        },
+        'overhead-shutter': {
+          name: 'overhead-shutter',
+          heading: 'bay-drop',
+          card: () => 'overhead-shutter',
+          media: 'overhead-shutter',
+          block: 'overhead-shutter',
+          stagger: 75,
+        },
+        'wing-split': {
+          name: 'wing-split',
+          heading: 'wipe-left',
+          card: (idx) => (idx % 2 === 0 ? 'wing-left' : 'wing-right'),
+          media: 'wing-left',
+          block: 'wing-left',
+          stagger: 80,
+          withUnderline: true,
+        },
+        'diag-chassis': {
+          name: 'diag-chassis',
+          heading: 'diag-chassis',
+          card: () => 'diag-chassis',
+          media: 'diag-chassis',
+          block: 'diag-chassis',
+          stagger: 70,
+        },
+      };
+
+      const themeOrder = [
+        themes['bay-lift'],
+        themes['pit-drive-in'],
+        themes['tyre-roll'],
+        themes['iris-zoom'],
+        themes['hood-flip'],
+        themes['overhead-shutter'],
+        themes['wing-split'],
+        themes['diag-chassis'],
+      ];
+
+      // Map well-known section IDs/aria-labelledby directly to the most fitting mechanic
+      const semanticMap: Record<string, keyof typeof themes> = {
+        'heritage-heading': 'bay-lift',
+        'principles-heading': 'pit-drive-in',
+        'services-overview-heading': 'tyre-roll',
+        'vintage-to-ev-heading': 'iris-zoom',
+        'brands-overview-heading': 'hood-flip',
+        'products-overview-heading': 'overhead-shutter',
+        'workshop-preview-heading': 'wing-split',
+        'gallery-preview-heading': 'diag-chassis',
+        'contact-section-heading': 'bay-lift',
+        'overview-heading': 'bay-lift',
+        'leadership-heading': 'hood-flip',
+        'milestones-heading': 'wing-split',
+        'philosophy-heading': 'pit-drive-in',
+        'generations-heading': 'iris-zoom',
+        'differentiators-heading': 'tyre-roll',
+        'vision-heading': 'diag-chassis',
+        'tyre-heritage-heading': 'tyre-roll',
+        'iftex': 'overhead-shutter',
+        'rogerab': 'hood-flip',
+      };
+
+      const register = (el: HTMLElement, variant: string, delayMs: number, durationMs?: number) => {
+        if (el.closest('header, footer, dialog, [data-ribbon-root], .rpm-clock')) return;
+        if (el.hasAttribute('data-pas-reveal') || el.parentElement?.closest('[data-pas-reveal]')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < foldY) return;
+        el.setAttribute('data-pas-reveal', variant);
+        if (delayMs > 0) el.style.setProperty('--pas-delay', `${delayMs}ms`);
+        if (durationMs) el.style.setProperty('--pas-dur', `${durationMs}ms`);
+        targets.push(el);
+      };
+
+      const sections = Array.from(main.querySelectorAll<HTMLElement>(':scope > section'));
+      let lastThemeName = '';
+
+      sections.forEach((section, secIdx) => {
+        if (section.closest('header, footer, dialog, [data-ribbon-root]')) return;
+        // Pick semantic match if available; otherwise cycle strictly avoiding repeating previous section
+        const key =
+          (section.id && semanticMap[section.id]) ||
+          (section.getAttribute('aria-labelledby') && semanticMap[section.getAttribute('aria-labelledby') || '']);
+
+        let theme = key ? themes[key] : themeOrder[secIdx % themeOrder.length];
+        if (theme.name === lastThemeName) {
+          theme = themeOrder[(themeOrder.indexOf(theme) + 1) % themeOrder.length];
+        }
+        lastThemeName = theme.name;
+
+        // 1. Section heading (distinct motion per section!)
+        const heading = section.querySelector<HTMLElement>('h2');
+        if (heading && !heading.closest('.card-dark, article, [data-ribbon-root]')) {
+          if (theme.withUnderline) heading.setAttribute('data-pas-heading', '');
+          register(heading, theme.heading, 0);
+        }
+
+        // 2. Cards inside grids within this section
+        const grids = section.querySelectorAll<HTMLElement>('.grid');
+        grids.forEach((grid) => {
+          const directCards = Array.from(grid.children).filter((child): child is HTMLElement => {
+            if (!(child instanceof HTMLElement)) return false;
+            return (
+              child.classList.contains('card-dark') ||
+              child.tagName === 'ARTICLE' ||
+              child.matches('figure') ||
+              child.querySelector(':scope > .card-dark, :scope > article') !== null
+            );
+          });
+
+          directCards.forEach((card, idx) => {
+            register(card, theme.card(idx), Math.min(idx, 5) * theme.stagger);
+          });
+        });
+
+        // 3. Vertical timeline milestone rows (About Us)
+        const timelineRows = section.querySelectorAll<HTMLElement>('.max-w-4xl > .card-dark');
+        timelineRows.forEach((row, idx) => {
+          register(row, idx % 2 === 0 ? 'wing-left' : 'wing-right', Math.min(idx, 3) * 45);
+        });
+
+        // 4. Category tag chips (Vintage to EV, Services era tags)
+        const chips = Array.from(section.querySelectorAll<HTMLElement>('.flex.flex-wrap > span.border-l-heritage-gold'));
+        chips.forEach((chip, idx) => {
+          register(chip, 'iris-zoom', Math.min(idx, 8) * 50, 460);
+        });
+
+        // 5. Alternating full-width service/tyre article rows (services.astro & tyres-and-brands.astro)
+        const articles = Array.from(section.querySelectorAll<HTMLElement>(':scope > article'));
+        articles.forEach((art, idx) => {
+          const artTheme = themeOrder[(secIdx + idx) % themeOrder.length];
+          const media = art.querySelector<HTMLElement>('.aspect-\\[16\\/10\\], .aspect-\\[4\\/3\\]');
+          const textCol = art.querySelector<HTMLElement>('.lg\\:col-span-6.space-y-5, .lg\\:col-span-6.space-y-6');
+          if (media) register(media, artTheme.media, 20);
+          if (textCol) {
+            const textVariant = idx % 2 === 0 ? 'wing-right' : 'wing-left';
+            register(textCol, textVariant, 110);
+          }
+        });
+
+        // 6. Standalone banners & feature cards not in a grid
+        const standalone = section.querySelectorAll<HTMLElement>('.card-dark, .rounded-2xl');
+        standalone.forEach((el) => {
+          if (el.closest('.grid')) return;
+          register(el, theme.block, 40);
+        });
+      });
+
+      const hoverTimers = new WeakMap<HTMLElement, number>();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            const prevTimer = hoverTimers.get(el);
+            if (prevTimer) {
+              window.clearTimeout(prevTimer);
+              hoverTimers.delete(el);
+            }
+
+            if (entry.isIntersecting) {
+              el.classList.remove('is-hover-ready');
+              // Ensure browser has committed the off-screen start frame before transitioning in
+              void el.offsetWidth;
+              el.classList.add('is-revealed');
+
+              const delayVal = parseInt(el.style.getPropertyValue('--pas-delay') || '0', 10) || 0;
+              const inlineDur = parseInt(el.style.getPropertyValue('--pas-dur') || '0', 10);
+              const durVal = inlineDur > 0 ? inlineDur : 740;
+              const tId = window.setTimeout(() => {
+                if (el.classList.contains('is-revealed')) {
+                  el.classList.add('is-hover-ready');
+                }
+                hoverTimers.delete(el);
+              }, durVal + delayVal + 40);
+              hoverTimers.set(el, tId);
+            } else {
+              // Reset instantly once completely outside the viewport so scrolling back replays cleanly
+              el.classList.remove('is-revealed', 'is-hover-ready');
+            }
+          });
+        },
+        {
+          threshold: 0,
+          rootMargin: '-12px 0px -28px 0px',
+        }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+
+      // Replayable odometer tick-up for big heritage numerals (1969, 57, 3)
+      const statCandidates = Array.from(main.querySelectorAll<HTMLElement>('span')).filter((el) => {
+        if (el.closest('.rpm-clock, header, footer, [data-ribbon-root]')) return false;
+        const text = el.textContent?.trim() || '';
+        return /^(1969|57|3)$/.test(text) && (el.className.includes('text-4xl') || el.className.includes('text-5xl') || el.className.includes('text-6xl'));
+      });
+
+      statCandidates.forEach((el) => {
+        el.dataset.statTarget = (el.textContent || '').trim();
+      });
+
+      const statRafs = new WeakMap<HTMLElement, number>();
+
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            const prevRaf = statRafs.get(el);
+            if (prevRaf) {
+              cancelAnimationFrame(prevRaf);
+              statRafs.delete(el);
+            }
+
+            const rawText = el.dataset.statTarget || '';
+            const targetNum = parseInt(rawText, 10);
+            if (!Number.isFinite(targetNum)) return;
+            const startNum = targetNum > 1000 ? targetNum - 25 : 0;
+
+            if (!entry.isIntersecting) {
+              el.textContent = rawText;
+              return;
+            }
+
+            const duration = 680;
+            const startTime = performance.now();
+
+            const step = (now: number) => {
+              const p = Math.min(1, (now - startTime) / duration);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = String(Math.round(startNum + (targetNum - startNum) * eased));
+              if (p < 1) {
+                statRafs.set(el, requestAnimationFrame(step));
+              } else {
+                el.textContent = rawText;
+                statRafs.delete(el);
+              }
+            };
+            statRafs.set(el, requestAnimationFrame(step));
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      statCandidates.forEach((el) => statObserver.observe(el));
+    }
+  }
+</script>

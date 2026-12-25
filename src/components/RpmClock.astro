@@ -1,0 +1,269 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+// Geometry for a 270° open-bottom RPM tachometer arc (-135° bottom-left to +135° bottom-right)
+const cx = 32;
+const cy = 32;
+const startAngle = -135;
+const totalSweep = 270;
+
+function polar(radius: number, angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: Number((cx + radius * Math.sin(rad)).toFixed(2)),
+    y: Number((cy - radius * Math.cos(rad)).toFixed(2)),
+  };
+}
+
+function buildTicks(count: number, majorStep: number) {
+  return Array.from({ length: count + 1 }, (_, i) => {
+    const angle = startAngle + (i / count) * totalSweep;
+    const isMajor = i % majorStep === 0;
+    const outer = polar(29.2, angle);
+    const inner = polar(isMajor ? 23.4 : 25.4, angle);
+    return {
+      index: i,
+      x1: inner.x,
+      y1: inner.y,
+      x2: outer.x,
+      y2: outer.y,
+      isMajor,
+    };
+  });
+}
+
+const dials = [
+  { key: 'hour', label: 'HR', ticks: buildTicks(36, 3), max: 12, isSec: false },
+  { key: 'minute', label: 'MIN', ticks: buildTicks(60, 5), max: 60, isSec: false },
+  { key: 'second', label: 'SEC', ticks: buildTicks(60, 5), max: 60, isSec: true },
+] as const;
+
+const sizeClass = compact ? 'w-[46px] h-[46px]' : 'w-[54px] h-[54px]';
+const valueTextClass = compact ? 'text-[0.72rem]' : 'text-[0.8rem]';
+const labelTextClass = compact ? 'text-[0.42rem]' : 'text-[0.46rem]';
+---
+
+<div
+  class="rpm-clock inline-flex items-center gap-1.5 sm:gap-2 select-none"
+  role="group"
+  aria-label="Current local time (12-hour format)"
+>
+  <span class="sr-only" data-rpm-sr></span>
+
+  {dials.map((dial) => (
+    <div
+      class={`relative ${sizeClass} shrink-0 flex items-center justify-center`}
+      data-rpm-dial={dial.key}
+      data-rpm-count={dial.ticks.length - 1}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 64 64" class="w-full h-full overflow-visible">
+        <g data-rpm-ticks>
+          {dial.ticks.map((tick) => (
+            <line
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+              stroke="#CBD5E1"
+              stroke-width={tick.isMajor ? 1.5 : 0.9}
+              stroke-linecap="round"
+              data-tick-index={tick.index}
+              data-major={tick.isMajor ? '1' : '0'}
+              class="rpm-tick"
+            />
+          ))}
+        </g>
+        <!-- Precision needle indicator positioned on the outer tick band -->
+        <g data-rpm-needle class="rpm-needle" style={`transform-box: view-box; transform-origin: ${cx}px ${cy}px; transform: rotate(${startAngle}deg);`}>
+          <line
+            x1={cx}
+            y1={cy - 21.4}
+            x2={cx}
+            y2={cy - 30.2}
+            stroke={dial.isSec ? '#EF4444' : '#17191C'}
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </g>
+      </svg>
+
+      <!-- Centered tabular numeric readout -->
+      <span
+        data-rpm-value
+        class={`absolute inset-0 flex items-center justify-center pb-0.5 font-heading font-black ${valueTextClass} leading-none text-charcoal-900 tabular-nums`}
+      >
+        --
+      </span>
+
+      <!-- Dial label nestled in the bottom arc opening -->
+      <span
+        class={`absolute bottom-[3px] inset-x-0 text-center font-heading font-bold ${labelTextClass} leading-none tracking-[0.12em] uppercase text-slate-500`}
+      >
+        {dial.label}
+      </span>
+    </div>
+  ))}
+
+  <!-- Stacked AM / PM indicator matching instrument cluster aesthetics -->
+  <div class="flex flex-col justify-center gap-0.5 pl-0.5 font-heading font-black text-[0.52rem] leading-none tracking-wider" aria-hidden="true">
+    <span data-rpm-am class="text-slate-300 transition-colors">AM</span>
+    <span data-rpm-pm class="text-slate-300 transition-colors">PM</span>
+  </div>
+</div>
+
+<style>
+  .rpm-tick {
+    transition: stroke 120ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rpm-needle {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+</style>
+
+<script>
+  const START_ANGLE = -135;
+  const TOTAL_SWEEP = 270;
+  const COLOR_INACTIVE = '#CBD5E1';
+  const COLOR_GOLD = '#C5A059';
+  const COLOR_GOLD_MAJOR = '#9E7D36';
+  const COLOR_REDLINE = '#EF4444';
+
+  const clocks = Array.from(document.querySelectorAll<HTMLElement>('.rpm-clock'));
+
+  if (clocks.length > 0 && !(window as unknown as { __rpmClockStarted?: boolean }).__rpmClockStarted) {
+    (window as unknown as { __rpmClockStarted?: boolean }).__rpmClockStarted = true;
+
+    const clockRefs = clocks.map((root) => {
+      const getDial = (key: string) => {
+        const el = root.querySelector<HTMLElement>(`[data-rpm-dial="${key}"]`);
+        if (!el) return null;
+        return {
+          key,
+          count: Number(el.dataset.rpmCount || '60'),
+          valueEl: el.querySelector<HTMLElement>('[data-rpm-value]'),
+          needleEl: el.querySelector<SVGGElement>('[data-rpm-needle]'),
+          ticks: Array.from(el.querySelectorAll<SVGLineElement>('.rpm-tick')),
+          lastRatio: -1,
+        };
+      };
+
+      return {
+        root,
+        srEl: root.querySelector<HTMLElement>('[data-rpm-sr]'),
+        amEl: root.querySelector<HTMLElement>('[data-rpm-am]'),
+        pmEl: root.querySelector<HTMLElement>('[data-rpm-pm]'),
+        dials: {
+          hour: getDial('hour'),
+          minute: getDial('minute'),
+          second: getDial('second'),
+        },
+      };
+    });
+
+    const updateDial = (
+      dial: NonNullable<(typeof clockRefs)[number]['dials']['hour']>,
+      displayValue: string,
+      ratio: number,
+      useRedline: boolean
+    ) => {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const activeTick = Math.round(clamped * dial.count);
+      const angle = START_ANGLE + clamped * TOTAL_SWEEP;
+
+      if (dial.valueEl && dial.valueEl.textContent !== displayValue) {
+        dial.valueEl.textContent = displayValue;
+      }
+
+      if (dial.needleEl) {
+        // Snap cleanly without backwards sweep when rolling over (e.g., 59 -> 0)
+        const wrapped = dial.lastRatio >= 0 && clamped < dial.lastRatio;
+        if (wrapped) {
+          dial.needleEl.style.transition = 'none';
+          dial.needleEl.style.transform = `rotate(${angle}deg)`;
+          // Force reflow so transition re-enables for the next tick
+          void dial.needleEl.getBoundingClientRect();
+          dial.needleEl.style.transition = '';
+        } else {
+          dial.needleEl.style.transform = `rotate(${angle}deg)`;
+        }
+        dial.lastRatio = clamped;
+      }
+
+      for (const tick of dial.ticks) {
+        const idx = Number(tick.dataset.tickIndex || '0');
+        if (idx <= activeTick) {
+          const isMajor = tick.dataset.major === '1';
+          if (useRedline && idx >= Math.round(dial.count * (50 / 60))) {
+            tick.setAttribute('stroke', COLOR_REDLINE);
+          } else {
+            tick.setAttribute('stroke', isMajor ? COLOR_GOLD_MAJOR : COLOR_GOLD);
+          }
+        } else {
+          tick.setAttribute('stroke', COLOR_INACTIVE);
+        }
+      }
+    };
+
+    let timerId: number | undefined;
+
+    const renderClock = () => {
+      const now = new Date();
+      const rawHours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const isPM = rawHours >= 12;
+      const hours12 = rawHours % 12 || 12;
+
+      const hrStr = String(hours12).padStart(2, '0');
+      const minStr = String(minutes).padStart(2, '0');
+      const secStr = String(seconds).padStart(2, '0');
+
+      const hrRatio = hours12 / 12;
+      const minRatio = minutes / 60;
+      const secRatio = seconds / 60;
+
+      for (const ref of clockRefs) {
+        if (ref.dials.hour) updateDial(ref.dials.hour, hrStr, hrRatio, false);
+        if (ref.dials.minute) updateDial(ref.dials.minute, minStr, minRatio, false);
+        if (ref.dials.second) updateDial(ref.dials.second, secStr, secRatio, true);
+
+        if (ref.amEl && ref.pmEl) {
+          ref.amEl.classList.toggle('text-charcoal-900', !isPM);
+          ref.amEl.classList.toggle('text-slate-300', isPM);
+          ref.pmEl.classList.toggle('text-charcoal-900', isPM);
+          ref.pmEl.classList.toggle('text-slate-300', !isPM);
+        }
+
+        if (ref.srEl) {
+          ref.srEl.textContent = `${hours12}:${minStr}:${secStr} ${isPM ? 'PM' : 'AM'}`;
+        }
+      }
+    };
+
+    const scheduleNext = () => {
+      window.clearTimeout(timerId);
+      if (document.hidden) return;
+      renderClock();
+      const delay = 1000 - (Date.now() % 1000) + 12;
+      timerId = window.setTimeout(scheduleNext, delay);
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        window.clearTimeout(timerId);
+      } else {
+        scheduleNext();
+      }
+    });
+
+    scheduleNext();
+  }
+</script>

@@ -160,9 +160,15 @@ const currentYear = new Date().getFullYear();
           </h3>
           <div class="flex flex-wrap gap-1.5">
             {brandsData.map((brand) => (
-              <span class="badge-brand text-[10px]">
+              <a
+                href={brand.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="badge-brand text-[10px] hover:bg-amber-50 hover:border-heritage-gold hover:text-heritage-dark transition-colors"
+                aria-label={`Visit ${brand.name} official website (opens in a new tab)`}
+              >
                 {brand.name}
-              </span>
+              </a>
             ))}
           </div>
         </div>

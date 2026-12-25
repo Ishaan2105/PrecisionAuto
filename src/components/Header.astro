@@ -1,5 +1,6 @@
 ---
 import { navItems, siteConfig } from '../config/site';
+import RpmClock from './RpmClock.astro';
 
 interface Props {
   currentPath?: string;
@@ -21,24 +22,24 @@ const activePath = normalize(currentPath);
   <div class="container-custom">
     <div class="flex items-center justify-between h-16 sm:h-20 lg:h-22 gap-2 sm:gap-4">
       <!-- Business Brand Identity / Clean Official Vector Logo -->
-      <a href="/" class="flex items-center shrink-0 min-w-0 mr-2 sm:mr-4 xl:mr-8 group focus:outline-none" aria-label="Precision Auto Service Home">
+      <a href="/" class="flex items-center shrink-0 min-w-0 mr-2 sm:mr-3 xl:mr-4 group focus:outline-none" aria-label="Precision Auto Service Home">
         <img 
           src="/images/logo/precision-logo.svg" 
           alt="Precision Auto Service - Since 1969" 
           width="445" 
           height="145" 
-          class="h-9 sm:h-11 lg:h-12 xl:h-13 w-auto object-contain"
+          class="h-9 sm:h-11 lg:h-11 xl:h-12 w-auto object-contain"
         />
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="hidden lg:flex items-center justify-end gap-1 xl:gap-2 ml-auto" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center justify-end gap-0.5 xl:gap-1 ml-auto" aria-label="Primary Navigation">
         {navItems.map((item) => {
           const isCurrent = activePath === normalize(item.href);
           return (
             <a
               href={item.href}
-              class={`whitespace-nowrap px-2 py-1.5 xl:px-3 xl:py-2 text-[11px] xl:text-xs 2xl:text-sm font-heading font-bold tracking-wider rounded-md transition-colors relative min-h-[40px] xl:min-h-[44px] flex items-center justify-center ${
+              class={`whitespace-nowrap px-2 py-1.5 xl:px-2.5 xl:py-2 text-[11px] xl:text-xs font-heading font-bold tracking-wider rounded-md transition-colors relative min-h-[40px] xl:min-h-[44px] flex items-center justify-center ${
                 isCurrent
                   ? 'text-heritage-dark font-black bg-amber-50/90'
                   : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
@@ -47,12 +48,17 @@ const activePath = normalize(currentPath);
             >
               {item.title}
               {isCurrent && (
-                <span class="absolute bottom-1 left-2 right-2 xl:left-3 xl:right-3 h-0.5 bg-heritage-gold rounded-full" />
+                <span class="absolute bottom-1 left-2 right-2 xl:left-2.5 xl:right-2.5 h-0.5 bg-heritage-gold rounded-full" />
               )}
             </a>
           );
         })}
       </nav>
+
+      <!-- Desktop RPM Tachometer Clock (12-hr) -->
+      <div class="hidden xl:flex items-center shrink-0 pl-3 ml-2 border-l border-slate-200">
+        <RpmClock />
+      </div>
 
       <!-- Mobile Action Buttons -->
       <div class="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
@@ -85,6 +91,13 @@ const activePath = normalize(currentPath);
           </svg>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Compact RPM Tachometer Clock Strip for Mobile & Tablet (<1280px) -->
+  <div class="xl:hidden border-t border-slate-200/80 bg-slate-50/90 py-1.5">
+    <div class="container-custom flex items-center justify-center">
+      <RpmClock compact={true} />
     </div>
   </div>
 
