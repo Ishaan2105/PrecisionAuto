@@ -14,5 +14,5 @@ node_modules/
 Thumbs.db
 
 # raw source zip archives (extracted & optimized into src/data/articles.ts and public/images/articles/)
-articles/
+/articles/
 
