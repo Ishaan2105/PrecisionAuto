@@ -153,17 +153,17 @@ export const businessData: BusinessConfig = {
     visionQuote: 'The objective has always been to combine decades of traditional automobile servicing experience with the products, equipment and technologies of the modern automotive world.'
   },
   signatureUSP: {
-    title: 'A Complimentary Vehicle Inspection Report with Our Car Wash',
+    title: 'A Vehicle Inspection Report with Our Car Wash',
     introducedYear: 1969,
     introducedBy: 'Mr. Arun Hingway',
-    description: 'One of our earliest and most distinctive initiatives. Introduced in 1969, every car wash is accompanied by a complimentary vehicle inspection report examining mechanical condition, oil levels, and accessible underbody components—a practice that remains an integral part of our identity today.'
+    description: 'One of our earliest and most distinctive initiatives. Introduced in 1969, every car wash is accompanied by a vehicle inspection report examining mechanical condition, oil levels, and accessible underbody components—a practice that remains an integral part of our identity today.'
   },
   fourPrinciples: [
     {
       number: 1,
       title: 'Inspect Before You Overlook',
       summary: 'Preventive checkups with every service',
-      description: 'We believe in checking the vehicle rather than simply washing it. Our complimentary inspection report helps customers understand the condition of their cars and identify areas that may require preventive attention.',
+      description: 'We believe in checking the vehicle rather than simply washing it. Our inspection report helps customers understand the condition of their cars and identify areas that may require preventive attention.',
       icon: 'ClipboardCheck'
     },
     {
@@ -194,7 +194,7 @@ export const businessData: BusinessConfig = {
       exactDate: '31st August / 1st September 1969',
       title: 'The Beginning of Precision Auto Service',
       subtitle: 'Founded by Mr. Arun Hingway',
-      description: 'Operations commenced on 1st September 1969. Introduced a comprehensive concept of automobile servicing in Kolhapur, checking engine oil levels, inspecting underbody moving parts, and issuing a complimentary inspection report with every car wash.',
+      description: 'Operations commenced on 1st September 1969. Introduced a comprehensive concept of automobile servicing in Kolhapur, checking engine oil levels, inspecting underbody moving parts, and issuing an inspection report with every car wash.',
       category: 'founding'
     },
     {
@@ -271,7 +271,7 @@ export const businessData: BusinessConfig = {
   ],
   differentiators: [
     '57 Years of Experience: Established in 1969 with over five decades of continuous automotive servicing.',
-    'Complimentary Inspection Report: Distinctive founder-introduced initiative continued for every car wash.',
+    'Vehicle Inspection Report: Distinctive founder-introduced initiative continued for every car wash.',
     'Technical Approach: Deep emphasis on mechanical health and roadworthiness over cosmetic shortcuts.',
     'Thorough Washing: Dedicated underchassis cleaning dislodging grime, mud, and road contaminants.',
     'Modern Equipment: Computerized optical wheel alignment and dynamic wheel balancing facilities.',
@@ -283,7 +283,7 @@ export const businessData: BusinessConfig = {
   branding: {
     heroTitle: 'PRECISION AUTO SERVICE',
     heroSubtitle: '57 YEARS OF TRUST • A LIFETIME OF AUTOMOTIVE PASSION',
-    heroDescription: 'Serving Kolhapur since 1969. Comprehensive car servicing, underchassis washing, complimentary inspection reports, computerized wheel alignment & balancing, Goodyear & Continental tyres, and IFTEX & ROGERAB distribution.',
+    heroDescription: 'Serving Kolhapur since 1969. Comprehensive car servicing, underchassis washing, inspection reports, computerized wheel alignment & balancing, Goodyear & Continental tyres, and IFTEX & ROGERAB distribution.',
     heritageTitle: 'A TRADITION OF AUTOMOTIVE CARE SINCE 1969',
     heritageText: 'Founded on 31st August 1969 by Mr. Arun Hingway, Precision Auto Service was established on the conviction that a vehicle deserves more than just a wash—it deserves mechanical understanding, meticulous inspection, and honest care.',
   },

@@ -1,0 +1,691 @@
+---
+import { workshopEquipment } from '../data/workshop';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
+
+const shortLabels: Record<string, string> = {
+  'two-post-lift': '2-Post Lift',
+  'wheel-alignment-machine': 'Alignment',
+  'wheel-balancing-machine': 'Balancer',
+  'nitrogen-inflator': 'Nitrogen N₂',
+  'high-pressure-car-washer': 'Jet Washer',
+  'portable-steam-washer': 'Steam Clean',
+  'industrial-vacuum-cleaner': 'Vacuum',
+  'air-compressor': 'Compressor',
+  'water-pump-motor': 'Water Pump',
+};
+
+// Qualitative engineering tags strictly aligned with src/data/workshop.ts descriptions (no fabricated numeric specs)
+const bayTags: Record<string, { system: string; mode: string; zone: string; meterPct: number; meterLabel: string }> = {
+  'two-post-lift': {
+    system: 'Hydraulic Lifting',
+    mode: 'Undercarriage Elevation',
+    zone: 'Zone A • Mechanical',
+    meterPct: 92,
+    meterLabel: 'Inspection Access',
+  },
+  'wheel-alignment-machine': {
+    system: 'Optical Geometry',
+    mode: 'Camber • Caster • Toe',
+    zone: 'Zone A • Diagnostics',
+    meterPct: 96,
+    meterLabel: 'Measurement Precision',
+  },
+  'wheel-balancing-machine': {
+    system: 'Motorized Rotation',
+    mode: 'Counterweight Balance',
+    zone: 'Zone B • Wheel & Tyre',
+    meterPct: 94,
+    meterLabel: 'Vibration Damping',
+  },
+  'nitrogen-inflator': {
+    system: 'Inert Gas Generator',
+    mode: 'Dry Nitrogen Fill',
+    zone: 'Zone B • Wheel & Tyre',
+    meterPct: 90,
+    meterLabel: 'Pressure Stability',
+  },
+  'high-pressure-car-washer': {
+    system: 'Industrial Water Jet',
+    mode: 'Exterior & Underbody',
+    zone: 'Zone C • Wash Bay',
+    meterPct: 91,
+    meterLabel: 'Grime Removal',
+  },
+  'portable-steam-washer': {
+    system: 'Thermal Steam Unit',
+    mode: 'Low-Moisture Sanitize',
+    zone: 'Zone C • Detailing',
+    meterPct: 88,
+    meterLabel: 'Surface Coverage',
+  },
+  'industrial-vacuum-cleaner': {
+    system: 'Wet & Dry Suction',
+    mode: 'Cabin & Boot Care',
+    zone: 'Zone C • Interior',
+    meterPct: 89,
+    meterLabel: 'Extraction Depth',
+  },
+  'air-compressor': {
+    system: 'Central Pneumatic',
+    mode: 'Dry Air Supply Line',
+    zone: 'Zone D • Utility Core',
+    meterPct: 95,
+    meterLabel: 'Line Readiness',
+  },
+  'water-pump-motor': {
+    system: 'Pressurized Feed',
+    mode: 'Washing Bay Supply',
+    zone: 'Zone D • Utility Core',
+    meterPct: 93,
+    meterLabel: 'Flow Consistency',
+  },
+};
+
+const baysData = workshopEquipment.map((item, idx) => ({
+  ...item,
+  bayCode: String(idx + 1).padStart(2, '0'),
+  shortLabel: shortLabels[item.id] || item.name,
+  meta: bayTags[item.id] || {
+    system: item.category,
+    mode: item.purpose,
+    zone: 'Workshop Bay',
+    meterPct: 90,
+    meterLabel: 'Bay Readiness',
+  },
+}));
+
+const initialBay = baysData[0];
+const baysJson = JSON.stringify(baysData);
+---
+
+<section
+  class="workshop-console-section relative overflow-x-clip text-slate-100"
+  aria-labelledby="workshop-preview-heading"
+  data-workshop-console
+>
+  <!-- Top Industrial Brushed Steel & Gold Hazard Curb -->
+  <div class="workshop-hazard-bar" aria-hidden="true"></div>
+
+  <div class="relative pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
+    <!-- Architectural Dark Garage Blueprint Grid -->
+    <div class="workshop-blueprint-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="workshop-ambient-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    <div class="container-custom relative z-10">
+      <!-- Header Row -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+        <div class="max-w-2xl">
+          <h2 id="workshop-preview-heading" class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-white">
+            Our Workshop and Facilities
+          </h2>
+          <p class="mt-2.5 sm:mt-3 text-xs sm:text-base text-slate-300 leading-relaxed">
+            Click any bay on the schematic below to inspect our two-post lift, optical wheel alignment, dynamic balancer, nitrogen generator, detailing units, and core utility stations.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            data-bay-tour-toggle
+            aria-pressed="false"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-md border border-[#C5A059]/70 bg-white/5 hover:bg-white/10 text-[11px] font-heading font-bold uppercase tracking-wider text-[#E2C68A] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+          >
+            <svg class="w-3 h-3 text-[#D4AF37] shrink-0" viewBox="0 0 24 24" fill="currentColor" data-tour-play aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <svg class="w-3 h-3 text-[#D4AF37] shrink-0 hidden" viewBox="0 0 24 24" fill="currentColor" data-tour-pause aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <span data-tour-label>Auto-Tour Bays</span>
+          </button>
+
+          <a
+            href="/workshop"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-heritage-gold hover:bg-heritage-light text-charcoal-950 text-[11px] font-heading font-black uppercase tracking-wider transition-colors"
+          >
+            <span>Full Workshop Tour</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Console Grid: Left Bay Floor Plan + Right Live Bay Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+        <!-- LEFT: Interactive 3x3 Workshop Floor Bay Schematic (lg:col-span-5) -->
+        <div class="lg:col-span-5 rounded-xl border-2 border-white/15 bg-[#12161B]/95 p-4 sm:p-5 shadow-2xl flex flex-col">
+          <div
+            class="grid grid-cols-3 gap-2.5 sm:gap-3 flex-grow"
+            role="tablist"
+            aria-label="Workshop Equipment Bays"
+          >
+            {baysData.map((bay, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-bay-btn={idx}
+                class={`bay-tile relative flex flex-col items-start justify-between p-2.5 sm:p-3 rounded-lg border text-left transition-all cursor-pointer min-h-[86px] sm:min-h-[104px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${
+                  idx === 0 ? 'is-active' : ''
+                }`}
+              >
+                <!-- Corner Reticle Accents on Active Bay -->
+                <span class="bay-tile-corner bay-tile-tl" aria-hidden="true"></span>
+                <span class="bay-tile-corner bay-tile-br" aria-hidden="true"></span>
+
+                <div class="w-full flex items-center justify-between gap-1">
+                  <span class="bay-code font-mono text-[10px] font-bold tracking-wider">
+                    {bay.bayCode}
+                  </span>
+                  <span class="bay-led w-1.5 h-1.5 rounded-full" aria-hidden="true"></span>
+                </div>
+
+                <!-- Bespoke Minimal Mechanical Icon per Equipment Type -->
+                <div class="my-1 text-slate-300 bay-icon" aria-hidden="true">
+                  {bay.id === 'two-post-lift' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="4" y1="3" x2="4" y2="21" />
+                      <line x1="20" y1="3" x2="20" y2="21" />
+                      <line x1="4" y1="13" x2="9" y2="13" />
+                      <line x1="20" y1="13" x2="15" y2="13" />
+                      <rect x="7" y="9" width="10" height="4" rx="1" />
+                    </svg>
+                  )}
+                  {bay.id === 'wheel-alignment-machine' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="12" cy="12" r="7" />
+                      <line x1="12" y1="2" x2="12" y2="6" />
+                      <line x1="12" y1="18" x2="12" y2="22" />
+                      <line x1="2" y1="12" x2="6" y2="12" />
+                      <line x1="18" y1="12" x2="22" y2="12" />
+                    </svg>
+                  )}
+                  {bay.id === 'wheel-balancing-machine' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="12" cy="12" r="8" />
+                      <circle cx="12" cy="12" r="2.5" />
+                      <line x1="12" y1="4" x2="12" y2="9.5" />
+                      <line x1="18.9" y1="16" x2="14.2" y2="13.2" />
+                      <line x1="5.1" y1="16" x2="9.8" y2="13.2" />
+                    </svg>
+                  )}
+                  {bay.id === 'nitrogen-inflator' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <rect x="6" y="4" width="12" height="16" rx="2" />
+                      <circle cx="12" cy="10" r="2.5" />
+                      <line x1="9" y1="16" x2="15" y2="16" />
+                    </svg>
+                  )}
+                  {bay.id === 'high-pressure-car-washer' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M3 14h8l4-4" />
+                      <line x1="17" y1="6" x2="21" y2="4" />
+                      <line x1="17" y1="10" x2="21" y2="10" />
+                      <line x1="17" y1="14" x2="21" y2="16" />
+                    </svg>
+                  )}
+                  {bay.id === 'portable-steam-washer' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M8 17c0-2 2-2 2-4s-2-2-2-4" />
+                      <path d="M12 17c0-2 2-2 2-4s-2-2-2-4" />
+                      <path d="M16 17c0-2 2-2 2-4s-2-2-2-4" />
+                      <line x1="5" y1="20" x2="19" y2="20" />
+                    </svg>
+                  )}
+                  {bay.id === 'industrial-vacuum-cleaner' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M6 19V9a4 4 0 0 1 8 0v10" />
+                      <line x1="4" y1="19" x2="16" y2="19" />
+                      <path d="M14 10h3a3 3 0 0 1 3 3v6" />
+                    </svg>
+                  )}
+                  {bay.id === 'air-compressor' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <rect x="3" y="10" width="18" height="8" rx="4" />
+                      <line x1="9" y1="6" x2="9" y2="10" />
+                      <line x1="15" y1="6" x2="15" y2="10" />
+                      <circle cx="15" cy="14" r="1.5" />
+                    </svg>
+                  )}
+                  {bay.id === 'water-pump-motor' && (
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="12" cy="12" r="6" />
+                      <path d="M12 6c2 2 2 4 0 6s-2 4 0 6" />
+                      <line x1="2" y1="12" x2="6" y2="12" />
+                      <line x1="18" y1="12" x2="22" y2="12" />
+                    </svg>
+                  )}
+                </div>
+
+                <span class="text-[10px] sm:text-[11px] font-heading font-bold text-slate-200 leading-tight line-clamp-1">
+                  {bay.shortLabel}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span>Tip: Use &larr; / &rarr; keys</span>
+            <span class="tabular-nums text-slate-300" data-bay-index-text>BAY 01 / 09</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Diagnostic Bay Inspector Monitor (lg:col-span-7) -->
+        <div
+          class="lg:col-span-7 rounded-xl border-2 border-[#C5A059]/60 bg-[#12161B]/95 shadow-2xl overflow-hidden flex flex-col"
+          role="tabpanel"
+          data-bay-panel
+        >
+          <!-- Monitor Top Controls Bar -->
+          <div class="px-4 sm:px-5 py-1.5 bg-[#0B0E12] border-b border-white/10 flex items-center justify-end">
+            <!-- Sleek Bare Prev / Next Bay Steppers -->
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                data-bay-prev
+                aria-label="Inspect previous workshop bay"
+                class="p-1 text-slate-300 hover:text-[#D4AF37] bg-transparent border-0 leading-none inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+              >
+                <span aria-hidden="true" class="text-base">&larr;</span>
+              </button>
+              <button
+                type="button"
+                data-bay-next
+                aria-label="Inspect next workshop bay"
+                class="p-1 text-slate-300 hover:text-[#D4AF37] bg-transparent border-0 leading-none inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+              >
+                <span aria-hidden="true" class="text-base">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slim Tour Progress Strip -->
+          <div class="h-[2px] w-full bg-white/10 overflow-hidden" aria-hidden="true">
+            <div class="h-full bg-[#C5A059] w-0" data-bay-tour-bar></div>
+          </div>
+
+          <!-- Media Viewport + Specs Body -->
+          <div class="p-4 sm:p-6 flex flex-col gap-5 flex-grow justify-between" data-bay-content>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <!-- Bay Camera / Equipment Preview -->
+              <div class="sm:col-span-5 relative aspect-[16/10] sm:aspect-[4/3] rounded-lg overflow-hidden border-2 border-white/20 bg-[#F3F4F6]">
+                <img
+                  data-bay-img
+                  src={initialBay.image || ''}
+                  alt={initialBay.name}
+                  class={`w-full h-full object-cover ${initialBay.image ? '' : 'hidden'}`}
+                />
+                <div data-bay-placeholder class={`w-full h-full ${initialBay.image ? 'hidden' : ''}`}>
+                  <PhotoPlaceholder />
+                </div>
+                <!-- Subtle viewfinder corners -->
+                <span class="pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#D4AF37]" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-[#D4AF37]" aria-hidden="true"></span>
+              </div>
+
+              <!-- Title & Description -->
+              <div class="sm:col-span-7 space-y-2.5">
+                <span class="inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4AF37]" data-bay-category>
+                  {initialBay.category}
+                </span>
+                <h3 class="text-lg sm:text-2xl font-heading font-black text-white leading-tight" data-bay-name>
+                  {initialBay.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-bay-desc>
+                  {initialBay.description}
+                </p>
+              </div>
+            </div>
+
+            <!-- Structured Qualitative Spec Tiles -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-white/10">
+              <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10">
+                <span class="block text-[9px] font-mono uppercase tracking-[0.18em] text-slate-400">System Type</span>
+                <span class="block text-xs font-heading font-bold text-white mt-1" data-bay-system>
+                  {initialBay.meta.system}
+                </span>
+              </div>
+              <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10">
+                <span class="block text-[9px] font-mono uppercase tracking-[0.18em] text-slate-400">Workflow Focus</span>
+                <span class="block text-xs font-heading font-bold text-[#E2C68A] mt-1" data-bay-mode>
+                  {initialBay.meta.mode}
+                </span>
+              </div>
+              <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10">
+                <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-[0.16em] text-slate-400">
+                  <span data-bay-meter-label>{initialBay.meta.meterLabel}</span>
+                  <span class="text-[#D4AF37]">Active</span>
+                </div>
+                <div class="mt-2 h-2 w-full rounded-sm bg-white/10 overflow-hidden">
+                  <div
+                    class="bay-meter-fill h-full bg-gradient-to-r from-[#9E7D36] via-[#D4AF37] to-[#F59E0B] rounded-sm"
+                    data-bay-meter-bar
+                    style={`width: ${initialBay.meta.meterPct}%;`}
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Function Banner -->
+            <div class="p-3.5 sm:p-4 rounded-lg bg-[#1A2027] border-l-4 border-l-[#C5A059] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-slate-400 block">
+                  Primary Workshop Function
+                </span>
+                <p class="text-xs sm:text-sm font-heading font-bold text-white mt-0.5" data-bay-purpose>
+                  {initialBay.purpose}
+                </p>
+              </div>
+              <a
+                href={`/workshop`}
+                class="text-[10px] font-heading font-bold uppercase tracking-wider text-[#D4AF37] hover:text-[#E2C68A] whitespace-nowrap shrink-0"
+              >
+                See All Machinery &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Industrial Hazard Curb -->
+  <div class="workshop-hazard-bar" aria-hidden="true"></div>
+
+  <script type="application/json" data-workshop-bays set:html={baysJson} />
+</section>
+
+<style>
+  .workshop-console-section {
+    background-color: #161A20;
+  }
+
+  .workshop-blueprint-bg {
+    background-image:
+      linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  }
+
+  .workshop-ambient-glow {
+    background:
+      radial-gradient(ellipse 60% 50% at 22% 40%, rgba(197, 160, 89, 0.12), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 80% 60%, rgba(239, 68, 68, 0.06), transparent 68%);
+  }
+
+  /* Sleek thin industrial brushed hazard trim */
+  .workshop-hazard-bar {
+    height: 8px;
+    width: 100%;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #17191C 0px,
+      #17191C 10px,
+      #C5A059 10px,
+      #C5A059 20px
+    );
+    border-top: 1px solid #0B0D10;
+    border-bottom: 1px solid #0B0D10;
+    opacity: 0.9;
+  }
+
+  /* Interactive Bay Schematic Tiles */
+  .bay-tile {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .bay-tile:hover {
+    background: rgba(197, 160, 89, 0.10);
+    border-color: rgba(212, 175, 55, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .bay-code {
+    color: #94A3B8;
+  }
+
+  .bay-led {
+    background-color: #475569;
+  }
+
+  .bay-tile-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: #D4AF37;
+    border-style: solid;
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+  }
+
+  .bay-tile-tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; }
+  .bay-tile-br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; }
+
+  .bay-tile.is-active {
+    background: linear-gradient(135deg, rgba(197, 160, 89, 0.24) 0%, rgba(197, 160, 89, 0.08) 100%);
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45), 0 8px 20px -8px rgba(212, 175, 55, 0.35);
+  }
+
+  .bay-tile.is-active .bay-code,
+  .bay-tile.is-active .bay-icon {
+    color: #F3DA9C;
+  }
+
+  .bay-tile.is-active .bay-led {
+    background-color: #EF4444;
+    box-shadow: 0 0 6px #EF4444;
+  }
+
+  .bay-tile.is-active .bay-tile-corner {
+    opacity: 1;
+  }
+
+  /* Smooth Panel Swap Animation */
+  .bay-swap-anim {
+    animation: pas-bay-swap 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes pas-bay-swap {
+    from {
+      opacity: 0.2;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .bay-meter-fill {
+    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bay-tile,
+    .bay-meter-fill {
+      transition: none;
+    }
+    .bay-swap-anim {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  interface BayMeta {
+    system: string;
+    mode: string;
+    zone: string;
+    meterPct: number;
+    meterLabel: string;
+  }
+
+  interface BayEntry {
+    id: string;
+    bayCode: string;
+    name: string;
+    category: string;
+    description: string;
+    purpose: string;
+    image?: string;
+    meta: BayMeta;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-workshop-console]');
+
+  if (root) {
+    const raw = root.querySelector<HTMLScriptElement>('[data-workshop-bays]')?.textContent || '[]';
+    const bays: BayEntry[] = JSON.parse(raw);
+
+    const bayBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-bay-btn]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-bay-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-bay-next]');
+    const tourBtn = root.querySelector<HTMLButtonElement>('[data-bay-tour-toggle]');
+    const tourLabel = root.querySelector<HTMLElement>('[data-tour-label]');
+    const tourPlayIcon = root.querySelector<SVGElement>('[data-tour-play]');
+    const tourPauseIcon = root.querySelector<SVGElement>('[data-tour-pause]');
+    const tourBar = root.querySelector<HTMLElement>('[data-bay-tour-bar]');
+
+    const contentEl = root.querySelector<HTMLElement>('[data-bay-content]');
+    const indexTextEl = root.querySelector<HTMLElement>('[data-bay-index-text]');
+    const catEl = root.querySelector<HTMLElement>('[data-bay-category]');
+    const nameEl = root.querySelector<HTMLElement>('[data-bay-name]');
+    const descEl = root.querySelector<HTMLElement>('[data-bay-desc]');
+    const systemEl = root.querySelector<HTMLElement>('[data-bay-system]');
+    const modeEl = root.querySelector<HTMLElement>('[data-bay-mode]');
+    const meterLabelEl = root.querySelector<HTMLElement>('[data-bay-meter-label]');
+    const meterBarEl = root.querySelector<HTMLElement>('[data-bay-meter-bar]');
+    const purposeEl = root.querySelector<HTMLElement>('[data-bay-purpose]');
+    const imgEl = root.querySelector<HTMLImageElement>('[data-bay-img]');
+    const placeholderEl = root.querySelector<HTMLElement>('[data-bay-placeholder]');
+
+    const mod = (n: number, m: number) => ((n % m) + m) % m;
+    let activeIdx = 0;
+    let touring = false;
+    let tourTimer: number | null = null;
+    const TOUR_MS = 4200;
+
+    const selectBay = (idx: number, animate = true) => {
+      if (!bays.length) return;
+      activeIdx = mod(idx, bays.length);
+      const bay = bays[activeIdx];
+
+      bayBtns.forEach((btn, i) => {
+        const active = i === activeIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (indexTextEl) indexTextEl.textContent = `BAY ${bay.bayCode} / ${String(bays.length).padStart(2, '0')}`;
+      if (catEl) catEl.textContent = bay.category;
+      if (nameEl) nameEl.textContent = bay.name;
+      if (descEl) descEl.textContent = bay.description;
+      if (systemEl) systemEl.textContent = bay.meta.system;
+      if (modeEl) modeEl.textContent = bay.meta.mode;
+      if (meterLabelEl) meterLabelEl.textContent = bay.meta.meterLabel;
+      if (meterBarEl) meterBarEl.style.width = `${bay.meta.meterPct}%`;
+      if (purposeEl) purposeEl.textContent = bay.purpose;
+
+      if (bay.image) {
+        if (imgEl) {
+          imgEl.src = bay.image;
+          imgEl.alt = bay.name;
+          imgEl.classList.remove('hidden');
+        }
+        placeholderEl?.classList.add('hidden');
+      } else {
+        imgEl?.classList.add('hidden');
+        placeholderEl?.classList.remove('hidden');
+      }
+
+      if (animate && contentEl) {
+        contentEl.classList.remove('bay-swap-anim');
+        void contentEl.offsetWidth;
+        contentEl.classList.add('bay-swap-anim');
+      }
+
+      if (touring) restartTourProgress();
+    };
+
+    const restartTourProgress = () => {
+      if (!tourBar) return;
+      tourBar.style.transition = 'none';
+      tourBar.style.width = '0%';
+      void tourBar.offsetWidth;
+      tourBar.style.transition = `width ${TOUR_MS}ms linear`;
+      tourBar.style.width = '100%';
+    };
+
+    const stopTour = () => {
+      touring = false;
+      if (tourTimer) {
+        window.clearInterval(tourTimer);
+        tourTimer = null;
+      }
+      if (tourBtn) tourBtn.setAttribute('aria-pressed', 'false');
+      if (tourLabel) tourLabel.textContent = 'Auto-Tour Bays';
+      tourPlayIcon?.classList.remove('hidden');
+      tourPauseIcon?.classList.add('hidden');
+      if (tourBar) {
+        tourBar.style.transition = 'none';
+        tourBar.style.width = '0%';
+      }
+    };
+
+    const startTour = () => {
+      touring = true;
+      if (tourBtn) tourBtn.setAttribute('aria-pressed', 'true');
+      if (tourLabel) tourLabel.textContent = 'Pause Tour';
+      tourPlayIcon?.classList.add('hidden');
+      tourPauseIcon?.classList.remove('hidden');
+      restartTourProgress();
+      tourTimer = window.setInterval(() => {
+        selectBay(activeIdx + 1, true);
+      }, TOUR_MS);
+    };
+
+    bayBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopTour();
+        selectBay(Number(btn.dataset.bayBtn || 0), true);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      stopTour();
+      selectBay(activeIdx - 1, true);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      stopTour();
+      selectBay(activeIdx + 1, true);
+    });
+
+    tourBtn?.addEventListener('click', () => {
+      if (touring) stopTour();
+      else startTour();
+    });
+
+    // Keyboard navigation when focused inside the console
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stopTour();
+        selectBay(activeIdx + 1, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopTour();
+        selectBay(activeIdx - 1, true);
+      }
+    });
+  }
+</script>

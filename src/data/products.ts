@@ -116,7 +116,7 @@ export const productsData: ProductItem[] = [
     overview: [
       'The ROGER Aerodynamic Banana Wiper Blade by Roger Motors represents the next generation in automotive windshield wiping technology. Designed with a curved frameless "banana" beam profile, it eliminates traditional metal hinges and joints.',
       'The curved spring-steel spine applies uniform downward pressure across the entire curvature of the glass, delivering crystal-clear, streak-free visibility even during heavy downpours. The integrated aerodynamic wind deflector prevents blade lift at high speeds, while the graphite-coated super-synthetic rubber ensures smooth, judder-free, quiet sweeps.',
-      'Available through Precision Auto Service in Kolhapur with professional sizing and complimentary installation for all major passenger car and SUV models.'
+      'Available through Precision Auto Service in Kolhapur with professional sizing and installation for all major passenger car and SUV models.'
     ],
     features: [
       'Aerodynamic curved "banana" beam profile',

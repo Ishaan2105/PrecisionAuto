@@ -8,37 +8,466 @@ const pageDescription = "View the photographic gallery of Precision Auto Service
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
-  <Breadcrumbs items={[{ title: 'Photo Gallery' }]} />
+  <div class="gal-shell relative overflow-x-clip" data-gal-shell>
+    <!-- Animated Museum-Linen Exhibition Backdrop (slowly fades in on page load, matching homepage Archive Wall) -->
+    <div class="gal-morph-bg pointer-events-none" aria-hidden="true"></div>
+    <div class="gal-morph-linen pointer-events-none" aria-hidden="true"></div>
+    <div class="gal-morph-spots pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Page Header -->
-  <section class="py-10 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
-    <div class="container-custom">
-      <div class="max-w-3xl">
-        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
-          PHOTO GALLERY
-        </h1>
-        <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
-          A visual record showcasing Precision Auto Service's workshop facilities, specialised diagnostic equipment, authorised tyre inventory, and automotive products in Kolhapur.
-        </p>
-      </div>
+    <!-- Top Taut Gallery Hanging Wire (unfolds during morph) -->
+    <div class="gal-wire-bar relative z-10 flex items-center justify-between pointer-events-none" aria-hidden="true">
+      <span class="gal-wire-pin"></span>
+      <span class="gal-wire-cord"></span>
+      <span class="gal-wire-pin"></span>
     </div>
-  </section>
 
-  <!-- 3D Depth Ribbon & Filterable Gallery Section (full-width ribbon stage) -->
-  <section class="pt-6 pb-8 sm:pt-8 sm:pb-10 bg-transparent">
-    <DepthRibbonGallery />
+    <!-- Compact Exhibition Mode Toggle pinned to the top-right corner (~50% smaller) -->
+    <button
+      type="button"
+      data-gal-theme-toggle
+      aria-pressed="true"
+      class="gal-theme-btn absolute top-3.5 right-3 sm:right-5 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[9px] leading-none font-heading font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7D36]"
+    >
+      <span class="gal-theme-indicator w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+      <span data-gal-theme-label>Exhibition Mode</span>
+    </button>
 
-    <div class="container-custom">
-      <!-- Transparent Asset Notice per Project Guidelines -->
-      <div class="mt-5 sm:mt-6 p-4 sm:p-6 rounded-lg bg-[#F3F4F6] border-2 border-black shadow-xs text-xs text-slate-600 max-w-3xl mx-auto text-center space-y-2">
-        <h4 class="font-heading font-bold text-slate-900 text-sm">
-          Asset Management Note
-        </h4>
-        <p class="leading-relaxed">
-          The visual representations displayed on this website represent genuine equipment, products, and operational facilities of Precision Auto Service. High-resolution photographic assets from physical archives are continuously curated in our official documentation repository.
-        </p>
-      </div>
+    <div class="gallery-breadcrumbs-wrap relative z-10 pr-32 sm:pr-36">
+      <Breadcrumbs items={[{ title: 'Photo Gallery' }]} />
     </div>
-  </section>
+
+    <!-- Page Header (tightened above & below) -->
+    <section class="relative z-10 pt-1.5 pb-3 sm:pt-2 sm:pb-4 bg-transparent">
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <h1 class="gal-title text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">
+            PHOTO GALLERY
+          </h1>
+          <p class="gal-subtitle mt-2 text-sm sm:text-lg text-slate-600 leading-relaxed">
+            A visual record showcasing Precision Auto Service's workshop facilities, specialised diagnostic equipment, authorised tyre inventory, and automotive products in Kolhapur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Depth Ribbon & Filterable Gallery Section (full-width ribbon stage) -->
+    <section class="relative z-10 pt-2 pb-10 sm:pt-3 sm:pb-12 bg-transparent">
+      <div data-gal-reveal="print-rise">
+        <DepthRibbonGallery />
+      </div>
+
+      <div class="container-custom">
+        <!-- Collapsible Museum Placard Asset Notice -->
+        <details
+          data-gal-reveal="placard-settle"
+          class="gal-placard group mt-5 sm:mt-6 rounded-lg bg-[#F3F4F6] border-2 border-black shadow-xs text-xs text-slate-600 max-w-3xl mx-auto relative overflow-hidden"
+        >
+          <span class="gal-corner gal-corner-tl" aria-hidden="true"></span>
+          <span class="gal-corner gal-corner-tr" aria-hidden="true"></span>
+          <span class="gal-corner gal-corner-bl" aria-hidden="true"></span>
+          <span class="gal-corner gal-corner-br" aria-hidden="true"></span>
+
+          <summary class="gal-placard-summary list-none flex items-center justify-center gap-2.5 px-6 py-3.5 sm:px-8 sm:py-4 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#9E7D36]">
+            <span class="gal-placard-title font-heading font-bold text-slate-900 text-sm">
+              Asset Management Note
+            </span>
+            <svg
+              class="gal-placard-chevron w-4 h-4 text-[#7A5E2B] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+
+          <div class="gal-placard-content px-5 pb-5 pt-1 sm:px-8 sm:pb-6 text-center">
+            <p class="gal-placard-body leading-relaxed border-t border-dashed border-[#9E7D36]/40 pt-3">
+              The visual representations displayed on this website represent genuine equipment, products, and operational facilities of Precision Auto Service. High-resolution photographic assets from physical archives are continuously curated in our official documentation repository.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bottom Taut Gallery Wire -->
+    <div class="gal-wire-bar relative z-10 flex items-center justify-between pointer-events-none" aria-hidden="true">
+      <span class="gal-wire-pin"></span>
+      <span class="gal-wire-cord"></span>
+      <span class="gal-wire-pin"></span>
+    </div>
+  </div>
 </MainLayout>
 
+<style>
+  .gallery-breadcrumbs-wrap :global(nav) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  /* ================================
+     SLOW AESTHETIC EXHIBITION WALL MORPH
+     Matches /workshop, /products, /tyres-and-brands, /services & /about-us cadence
+     (530ms delay, 2.8s–3.4s transition), transforming into the museum-linen
+     archival gallery wall UI of GalleryArchiveWall on the homepage
+     ================================ */
+
+  .gal-morph-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(241, 236, 226, 0.90) 0%,
+      rgba(232, 225, 212, 0.88) 50%,
+      rgba(241, 236, 226, 0.90) 100%
+    );
+    opacity: 0;
+    transition: opacity 2800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gal-morph-linen {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(38, 30, 22, 0.024) 0px,
+        rgba(38, 30, 22, 0.024) 1px,
+        transparent 1px,
+        transparent 5px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(38, 30, 22, 0.022) 0px,
+        rgba(38, 30, 22, 0.022) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+    opacity: 0;
+    transition: opacity 3220ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
+  }
+
+  .gal-morph-spots {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 30% 42% at 20% 24%, rgba(255, 250, 236, 0.55), transparent 72%),
+      radial-gradient(ellipse 34% 48% at 50% 48%, rgba(255, 250, 236, 0.50), transparent 72%),
+      radial-gradient(ellipse 30% 42% at 80% 24%, rgba(255, 250, 236, 0.55), transparent 72%);
+    opacity: 0;
+    transition: opacity 3360ms cubic-bezier(0.22, 1, 0.36, 1) 360ms;
+  }
+
+  .gal-shell.is-exhibition .gal-morph-bg,
+  .gal-shell.is-exhibition .gal-morph-linen,
+  .gal-shell.is-exhibition .gal-morph-spots {
+    opacity: 1;
+  }
+
+  /* Top & Bottom Taut Dark-Brass Gallery Hanging Wires */
+  .gal-wire-bar {
+    padding: 4px 10px;
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition:
+      opacity 1800ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+      transform 2400ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  }
+
+  .gal-shell.is-exhibition .gal-wire-bar {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .gal-wire-pin {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #E2C68A 0%, #8E6D32 58%, #2E2419 100%);
+    border: 1.5px solid #1E1914;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+
+  .gal-wire-cord {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #2E2419 0%, #6B5738 25%, #2E2419 50%, #6B5738 75%, #2E2419 100%);
+    box-shadow: 0 2px 4px rgba(30, 25, 20, 0.16);
+  }
+
+  /* Compact Mode Toggle Button */
+  .gal-theme-btn {
+    border-color: #1E1914;
+    background-color: #FFFFFF;
+    color: #1E1914;
+    box-shadow: 0 2px 0 #1E1914;
+    transition: background-color 1960ms ease, color 1960ms ease, border-color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .gal-theme-indicator {
+    background-color: #9E7D36;
+    transition: background-color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .gal-shell.is-exhibition .gal-theme-btn {
+    border-color: #1E1914;
+    background-color: #1E1914;
+    color: #F3DA9C;
+    box-shadow: 0 2px 0 #C5A059;
+  }
+
+  .gal-shell.is-exhibition .gal-theme-indicator {
+    background-color: #C5A059;
+    box-shadow: 0 0 6px #C5A059;
+  }
+
+  /* Editorial Exhibition Typography Morph */
+  .gal-title {
+    font-family: 'Montserrat', sans-serif;
+    transition: color 2380ms ease;
+  }
+
+  .gal-shell.is-exhibition .gal-title {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    color: #1E1914;
+    letter-spacing: -0.01em;
+  }
+
+  .gal-subtitle {
+    transition: color 2380ms ease;
+  }
+
+  .gal-shell.is-exhibition .gal-subtitle {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    color: #4A3E31;
+  }
+
+  /* Morph DepthRibbonGallery Stage into Cotton-Rag Museum Mat */
+  .gal-shell :global(.ribbon-sticky-shell) {
+    transition:
+      background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 2380ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 2380ms ease;
+  }
+
+  .gal-shell.is-exhibition :global(.ribbon-sticky-shell) {
+    background-color: #FDFBF7;
+    border-color: #1E1914;
+    box-shadow:
+      0 20px 40px -14px rgba(30, 22, 14, 0.28),
+      0 4px 10px -2px rgba(30, 22, 14, 0.14);
+  }
+
+  .gal-shell.is-exhibition :global(.ribbon-stage-glow) {
+    background:
+      radial-gradient(ellipse 46% 52% at 50% 48%, rgba(197, 160, 89, 0.16), transparent 72%),
+      radial-gradient(ellipse 60% 40% at 50% 8%, rgba(255, 251, 240, 0.72), transparent 70%);
+  }
+
+  /* Album dropdown & controls warm museum ink tint in Exhibition Mode */
+  .gal-shell.is-exhibition :global(.album-trigger) {
+    background-color: #FDFBF7;
+    border-color: #1E1914;
+  }
+
+  .gal-shell.is-exhibition :global(.album-menu) {
+    background-color: #FDFBF7;
+    border-color: #1E1914;
+  }
+
+  /* Bottom Asset Management Note -> Museum Exhibition Placard */
+  .gal-placard {
+    transition:
+      background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 2380ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 2380ms ease;
+  }
+
+  .gal-shell.is-exhibition .gal-placard {
+    background-color: #FDFBF7;
+    border-color: #1E1914;
+    box-shadow: 6px 6px 0 rgba(30, 25, 20, 0.14);
+  }
+
+  .gal-shell.is-exhibition .gal-placard-title {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #1E1914;
+  }
+
+  .gal-placard-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .gal-placard-chevron {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gal-placard[open] .gal-placard-chevron {
+    transform: rotate(180deg);
+  }
+
+  .gal-placard[open] .gal-placard-content {
+    animation: gal-placard-open 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes gal-placard-open {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .gal-shell.is-exhibition .gal-placard-body {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    color: #4A3E31;
+  }
+
+  /* Subtle Brass Corner Registration Brackets */
+  .gal-corner {
+    position: absolute;
+    margin: 0;
+    width: 10px;
+    height: 10px;
+    border-color: #9E7D36;
+    opacity: 0;
+    transition: opacity 2380ms ease;
+    pointer-events: none;
+  }
+
+  .gal-shell.is-exhibition .gal-corner {
+    opacity: 0.78;
+  }
+
+  .gal-corner-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
+  .gal-corner-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+  .gal-corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+  .gal-corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
+
+  /* Replayable per-component scroll reveals (detached via .is-done so morph transitions stay intact) */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-gal-reveal]:not(.is-in):not(.is-done) {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    [data-gal-reveal='print-rise'].is-in:not(.is-done) {
+      animation: gal-print-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    [data-gal-reveal='placard-settle'].is-in:not(.is-done) {
+      animation: gal-placard-settle 660ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    }
+  }
+
+  @keyframes gal-print-rise {
+    from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.985); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes gal-placard-settle {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gal-morph-bg,
+    .gal-morph-linen,
+    .gal-morph-spots,
+    .gal-wire-bar,
+    .gal-theme-btn,
+    .gal-theme-indicator,
+    .gal-title,
+    .gal-subtitle,
+    .gal-placard,
+    .gal-placard-chevron,
+    .gal-corner,
+    .gal-shell :global(.ribbon-sticky-shell),
+    .gal-shell :global(.ribbon-grid-item img) {
+      transition: none;
+    }
+    .gal-shell.is-exhibition :global(.ribbon-grid-item img) {
+      filter: none;
+    }
+  }
+</style>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-gal-shell]');
+  if (shell) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const themeBtn = shell.querySelector<HTMLButtonElement>('[data-gal-theme-toggle]');
+    const themeLabel = shell.querySelector<HTMLElement>('[data-gal-theme-label]');
+
+    const applyExhibitionMode = (enabled: boolean) => {
+      shell.classList.toggle('is-exhibition', enabled);
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      if (themeLabel) themeLabel.textContent = enabled ? 'Exhibition Mode' : 'Daylight Mode';
+    };
+
+    // Match /workshop, /products, /tyres-and-brands, /services & /about-us slow morph cadence
+    if (prefersReduced) {
+      applyExhibitionMode(true);
+    } else {
+      window.setTimeout(() => {
+        applyExhibitionMode(true);
+      }, 530);
+    }
+
+    themeBtn?.addEventListener('click', () => {
+      const next = !shell.classList.contains('is-exhibition');
+      applyExhibitionMode(next);
+    });
+
+    // Replayable scroll appearance animations
+    const revealEls = Array.from(shell.querySelectorAll<HTMLElement>('[data-gal-reveal]'));
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-in', 'is-done'));
+    } else {
+      const vhInit = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach((el) => {
+        el.addEventListener('animationend', (e) => {
+          if (e.target === el && el.classList.contains('is-in')) {
+            el.classList.add('is-done');
+          }
+        });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            if (entry.isIntersecting) {
+              if (!el.classList.contains('is-in')) {
+                el.classList.remove('is-done');
+                el.classList.add('is-in');
+              }
+            } else {
+              const rect = el.getBoundingClientRect();
+              if (rect.top >= vh || rect.bottom <= 0) {
+                el.classList.remove('is-in', 'is-done');
+              }
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vhInit * 0.92 && rect.bottom > 0) {
+          el.classList.add('is-in');
+        }
+        revealObserver.observe(el);
+      });
+    }
+  }
+</script>

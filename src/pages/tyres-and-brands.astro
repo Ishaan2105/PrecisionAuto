@@ -2,241 +2,958 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ShowroomShell from '../components/ShowroomShell.astro';
 import { brandsData, historicalTyreBrands } from '../data/brands';
-import { siteConfig } from '../config/site';
 
 const pageTitle = "Goodyear & Continental Tyres | Precision Auto Service";
 const pageDescription = "Authorised Goodyear Tyre Dealer and Continental Tyres Dealership Partner in Kolhapur. Explore our current tyre brands and our historical tyre heritage since 1999.";
 
 const tyreBrands = brandsData.filter((b) => b.category === 'Automotive Tyres');
+
+const tyreAccentMap: Record<string, { primary: string; secondary: string; glow: string; dark: string; bayTag: string }> = {
+  goodyear: {
+    primary: '#003B71',
+    secondary: '#F5C518',
+    glow: 'rgba(245, 197, 24, 0.24)',
+    dark: '#002447',
+    bayTag: 'TYRE BAY 01',
+  },
+  continental: {
+    primary: '#1A1D21',
+    secondary: '#FFA500',
+    glow: 'rgba(255, 165, 0, 0.24)',
+    dark: '#0E1013',
+    bayTag: 'TYRE BAY 02',
+  },
+};
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
-  <Breadcrumbs items={[{ title: 'Tyres & Brands' }]} />
+  <ShowroomShell accent="tyres">
+    <!-- Compact Showroom Mode Toggle pinned to the top-right corner (~50% smaller) -->
+    <button
+      type="button"
+      data-sr-theme-toggle
+      aria-pressed="true"
+      class="sr-theme-btn absolute top-2.5 right-3 sm:right-5 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[9px] leading-none font-heading font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+    >
+      <span class="sr-theme-indicator w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+      <span data-sr-theme-label>Showroom Mode</span>
+    </button>
 
-  <!-- Page Header -->
-  <section class="py-10 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
-    <div class="container-custom">
-      <div class="max-w-4xl">
-        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
-          GOODYEAR &amp; CONTINENTAL TYRES
-        </h1>
-        <p class="mt-2.5 sm:mt-3 text-base sm:text-xl font-heading font-bold text-heritage-gold">
-          Current Dealerships Commenced in 2026 • Organised Tyre Sales Since 1999
-        </p>
-        <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
-          Precision Auto Service and sister concern Precision Services represent globally recognised tyre innovators Goodyear and Continental. Genuine tyres, manufacturer warranty backing, computerized balancing, and technical sizing guidance in Kolhapur.
-        </p>
-      </div>
+    <div class="pr-28 sm:pr-32 tb-breadcrumbs-wrap">
+      <Breadcrumbs items={[{ title: 'Tyres & Brands' }]} />
     </div>
-  </section>
 
-  <!-- Current Tyre Brand Showcases (Goodyear & Continental) -->
-  <section class="py-12 sm:py-20 bg-transparent divide-y divide-slate-200">
-    {tyreBrands.map((brand, index) => {
-      const isEven = index % 2 === 1;
-      return (
-        <article id={brand.id} class="py-12 sm:py-20 first:pt-0 last:pb-0 scroll-mt-24">
-          <div class="container-custom">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-              
-              <!-- Brand Logo & Product Media (lg:col-span-6) -->
-              <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                <div class="card-dark overflow-hidden shadow-md">
-                  <!-- Official Logo Header Box -->
-                  <div class="p-6 bg-white/80 border-b-2 border-black flex items-center justify-center">
-                    <div class="w-full max-w-[250px] h-[68px] bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center mx-auto">
-                      <img
-                        src={brand.logo}
-                        alt={`${brand.name} official logo`}
-                        width="250"
-                        height="68"
-                        loading="lazy"
-                        class={`w-full h-full ${brand.id === 'continental' ? 'object-cover' : 'object-contain p-1.5'}`}
-                      />
-                    </div>
-                  </div>
-                  <!-- Tyre Visual Representation -->
-                  <div class="w-full aspect-[16/10] bg-slate-200/60 overflow-hidden">
-                    <img
-                      src={brand.heroImage}
-                      alt={`${brand.name} tyres at Precision Auto Service`}
-                      width="700"
-                      height="438"
-                      loading="lazy"
-                      class="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Brand Narrative & Dealership Scope (lg:col-span-6) -->
-              <div class={`lg:col-span-6 space-y-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                <div>
-                  <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900 tracking-tight">
-                    {brand.name} TYRES
-                  </h2>
-                </div>
-
-                <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {brand.description.map((p) => (
-                    <p>{p}</p>
-                  ))}
-                </div>
-
-                <!-- Engineering Attributes -->
-                <div class="pt-4 border-t border-slate-200">
-                  <h3 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-3">
-                    Dealership Highlights:
-                  </h3>
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600">
-                    {brand.features.map((feature) => (
-                      <li class="flex items-start gap-2">
-                        <svg class="w-4 h-4 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {brand.disclaimer && (
-                  <p class="text-[11px] text-slate-500 italic pt-2">
-                    {brand.disclaimer}
-                  </p>
-                )}
-              </div>
-
-            </div>
-          </div>
-        </article>
-      );
-    })}
-  </section>
-
-  <!-- Our Tyre Journey & Historical Brand Associations Section -->
-  <section class="py-16 sm:py-20 bg-white/60 border-t border-b border-slate-200 backdrop-blur-xs" aria-labelledby="tyre-heritage-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Our Tyre Business Evolution"
-        subtitle="Our expansion into the tyre industry began in 1999 with the formation of sister concern Precision Services by Abhijeet Arun Hingway."
-      />
-
-      <div class="max-w-4xl mx-auto space-y-6 mt-12">
-        <div class="p-6 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-xs text-sm text-slate-600 leading-relaxed space-y-3">
-          <h3 class="text-base font-heading font-bold text-slate-900">
-            The Founding of Sister Concern Precision Services (31st August 1999)
-          </h3>
-          <p>
-            On 31st August 1999, exactly 30 years after the establishment of Precision Auto Service, Abhijeet Arun Hingway formed a sister concern named <strong>Precision Services</strong> as a proprietorship firm under his ownership.
+    <!-- Page Header (tightened above & below) -->
+    <section class="pt-1.5 pb-3 sm:pt-2 sm:pb-4 bg-transparent">
+      <div class="container-custom">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
+            GOODYEAR &amp; CONTINENTAL TYRES
+          </h1>
+          <p class="mt-1.5 sm:mt-2 text-base sm:text-xl font-heading font-bold text-heritage-gold">
+            Current Dealerships Commenced in 2026 &bull; Organised Tyre Sales Since 1999
           </p>
-          <p>
-            While the original entity focused on comprehensive mechanical servicing, Precision Services was established primarily as a trading concern. This enabled the business to expand into authorised tyre sales, dealership networks, and specialised product distribution.
+          <p class="mt-2 text-sm sm:text-lg text-slate-600 leading-relaxed">
+            Precision Auto Service and sister concern Precision Services represent globally recognised tyre innovators Goodyear and Continental. Genuine tyres, manufacturer warranty backing, computerized balancing, and technical sizing guidance in Kolhapur.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {historicalTyreBrands.map((hist) => (
-            <div class="card-dark p-6 space-y-3">
-              <span class="badge-heritage text-[11px]">{hist.dealershipYear}</span>
-              <h4 class="text-lg font-heading font-black text-slate-900">
-                {hist.name}
-              </h4>
-              <p class="text-xs text-heritage-light font-semibold">
-                {hist.role}
-              </p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                {hist.summary}
-              </p>
+    <!-- Current Tyre Brand Showcases (Goodyear & Continental) -->
+    <section class="pt-3 pb-10 sm:pt-4 sm:pb-14 bg-transparent">
+      {tyreBrands.map((brand, index) => {
+        const isEven = index % 2 === 1;
+        const accent = tyreAccentMap[brand.id] || {
+          primary: '#17191C',
+          secondary: '#C5A059',
+          glow: 'rgba(197, 160, 89, 0.22)',
+          dark: '#0F1012',
+          bayTag: 'TYRE BAY',
+        };
+        return (
+          <article
+            id={brand.id}
+            data-tyre-section={brand.id}
+            class="py-10 sm:py-16 first:pt-0 last:pb-0 scroll-mt-24"
+            style={`--tb-primary: ${accent.primary}; --tb-dark: ${accent.dark}; --tb-secondary: ${accent.secondary}; --tb-glow: ${accent.glow}; --stagger: ${index * 180}ms;`}
+          >
+            <div class="container-custom">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+
+                <!-- Interactive 3D Tilt & Flip Brand Plaque (lg:col-span-6) -->
+                <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div class="tb-3d-wrap" data-showroom-card data-brand-id={brand.id}>
+                    <div class="tb-tilt-layer">
+                      <div class="tb-flip-inner">
+
+                        <!-- FRONT FACE: Full-Bleed Showroom Brand Plaque -->
+                        <div
+                          class="tb-face tb-face-front rounded-xl border-2 border-black bg-[#F3F4F6] shadow-lg overflow-hidden flex flex-col"
+                          data-showroom-front
+                        >
+                          <div class="tb-header-band relative px-4 py-5 sm:px-6 sm:py-6 border-b-2 border-black overflow-hidden">
+                            <div class="tb-band-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+                            <div class="tb-band-stripe pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+                            <div class="relative z-10 w-full max-w-[260px] h-[64px] sm:h-[72px] bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center mx-auto tb-logo-plate">
+                              <img
+                                src={brand.logo}
+                                alt={`${brand.name} official logo`}
+                                width="260"
+                                height="72"
+                                loading="lazy"
+                                class={`w-full h-full ${brand.id === 'continental' ? 'object-cover' : 'object-contain p-1.5'}`}
+                              />
+                            </div>
+
+                            <p class="relative z-10 mt-3 text-center text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-[0.14em] tb-relationship-label">
+                              {brand.relationship}
+                            </p>
+                          </div>
+
+                          <!-- Tyre Showcase Image with Zoom & Spotlight -->
+                          <div class="relative w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center">
+                            <img
+                              src={brand.heroImage}
+                              alt={`${brand.name} tyres at Precision Auto Service`}
+                              width="700"
+                              height="438"
+                              loading="lazy"
+                              class="tb-hero-img w-full h-full object-cover"
+                            />
+                            <div class="tb-spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+                          </div>
+
+                          <!-- Plaque Action Bar -->
+                          <div class="px-4 py-3.5 sm:px-6 bg-[#F3F4F6] flex flex-wrap items-center justify-between gap-2.5">
+                            <button
+                              type="button"
+                              data-showroom-flip="open"
+                              class="tb-flip-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-md border-2 border-black text-[11px] font-heading font-black uppercase tracking-wider transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+                            >
+                              <span>Dealership Card</span>
+                              <svg class="w-3.5 h-3.5 tb-flip-icon transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                                <path d="M16 16h5v5" />
+                              </svg>
+                            </button>
+
+                            <a
+                              href={brand.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="tb-site-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border-2 border-black bg-white text-[11px] font-heading font-bold uppercase tracking-wider text-slate-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+                            >
+                              <span>Official Site</span>
+                              <span aria-hidden="true" class="tb-arrow transition-transform duration-200">&#8599;</span>
+                            </a>
+                          </div>
+                        </div>
+
+                        <!-- BACK FACE: Dark Motorsport Dealership Dossier -->
+                        <div
+                          class="tb-face tb-face-back rounded-xl border-2 border-black bg-[#17191C] text-slate-100 shadow-2xl overflow-hidden flex flex-col"
+                          data-showroom-back
+                          aria-hidden="true"
+                        >
+                          <div class="h-2 w-full tb-back-bar shrink-0" aria-hidden="true"></div>
+
+                          <div class="relative p-5 sm:p-7 flex flex-col flex-grow overflow-hidden">
+                            <span class="pointer-events-none select-none absolute -right-3 -bottom-6 text-8xl sm:text-9xl font-heading font-black text-white/[0.05] tabular-nums" aria-hidden="true">
+                              {brand.sinceYear || '2026'}
+                            </span>
+
+                            <div class="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/15 mb-4">
+                              <div>
+                                <span class="text-[10px] font-heading font-extrabold uppercase tracking-[0.2em] tb-back-accent block">
+                                  {accent.bayTag} &bull; {brand.relationshipBadge}
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-white mt-0.5">
+                                  {brand.name}
+                                </h3>
+                              </div>
+                              <button
+                                type="button"
+                                data-showroom-flip="close"
+                                aria-label={`Flip ${brand.name} card back to photo`}
+                                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/30 bg-white/10 hover:bg-white/20 text-[10px] font-heading font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
+                              >
+                                <span aria-hidden="true">&larr;</span>
+                                <span>Back</span>
+                              </button>
+                            </div>
+
+                            <p class="relative z-10 text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                              {brand.summary}
+                            </p>
+
+                            <ul class="relative z-10 space-y-2 text-xs sm:text-[13px] text-slate-200 mb-6">
+                              {brand.features.map((feature) => (
+                                <li class="flex items-start gap-2.5">
+                                  <svg class="w-4 h-4 shrink-0 mt-0.5 tb-back-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12" />
+                                  </svg>
+                                  <span>{feature}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            <div class="relative z-10 mt-auto pt-4 border-t border-white/15 flex flex-col gap-3">
+                              <div class="flex flex-wrap items-center justify-between gap-2">
+                                <a
+                                  href={brand.website}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="tb-back-site-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-md border-2 border-black text-[11px] font-heading font-black uppercase tracking-wider transition-transform hover:-translate-y-0.5"
+                                >
+                                  <span>Visit Official Website</span>
+                                  <span aria-hidden="true">&#8599;</span>
+                                </a>
+                                <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-slate-400">
+                                  Kolhapur Dealership
+                                </span>
+                              </div>
+                              {brand.disclaimer && (
+                                <p class="text-[10px] text-slate-400 italic leading-snug">
+                                  {brand.disclaimer}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Brand Narrative & Dealership Scope (lg:col-span-6) -->
+                <div class={`lg:col-span-6 space-y-5 sm:space-y-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <div class="tb-narrative-head pl-4">
+                    <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900 tracking-tight">
+                      {brand.name} TYRES
+                    </h2>
+                  </div>
+
+                  <div class="space-y-3.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    {brand.description.map((p) => (
+                      <p>{p}</p>
+                    ))}
+                  </div>
+
+                  <!-- Interactive Engineering Highlights -->
+                  <div class="pt-2">
+                    <h3 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-3">
+                      Dealership Highlights:
+                    </h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+                      {brand.features.map((feature) => (
+                        <li class="tb-feature-row flex items-start gap-2.5 px-2.5 py-2 rounded-md bg-white/60 transition-colors">
+                          <svg class="tb-feature-check w-4 h-4 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {brand.disclaimer && (
+                    <p class="text-[11px] text-slate-500 italic pt-1">
+                      {brand.disclaimer}
+                    </p>
+                  )}
+                </div>
+
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    <!-- Our Tyre Journey & Historical Brand Associations Section -->
+    <section class="py-14 sm:py-20 bg-transparent" aria-labelledby="tyre-heritage-heading">
+      <div class="container-custom">
+        <SectionHeading
+          title="Our Tyre Business Evolution"
+          subtitle="Our expansion into the tyre industry began in 1999 with the formation of sister concern Precision Services by Abhijeet Arun Hingway."
+        />
+
+        <div class="max-w-4xl mx-auto space-y-6 mt-12">
+          <div class="tb-evolution-panel p-6 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-xs text-sm text-slate-700 leading-relaxed space-y-3">
+            <h3 class="text-base font-heading font-bold text-slate-900">
+              The Founding of Sister Concern Precision Services (31st August 1999)
+            </h3>
+            <p>
+              On 31st August 1999, exactly 30 years after the establishment of Precision Auto Service, Abhijeet Arun Hingway formed a sister concern named <strong>Precision Services</strong> as a proprietorship firm under his ownership.
+            </p>
+            <p>
+              While the original entity focused on comprehensive mechanical servicing, Precision Services was established primarily as a trading concern. This enabled the business to expand into authorised tyre sales, dealership networks, and specialised product distribution.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {historicalTyreBrands.map((hist, idx) => {
+              const delaySec = -(1.2 + idx * 2.1);
+              const rubberId = `tb-rubber-${idx}`;
+              const sheenId = `tb-sheen-${idx}`;
+              const rimId = `tb-rim-${idx}`;
+              const rotorId = `tb-rotor-${idx}`;
+              const spokeId = `tb-spoke-${idx}`;
+              const capId = `tb-cap-${idx}`;
+              const calId = `tb-cal-${idx}`;
+              const angles5 = [0, 72, 144, 216, 288];
+              const angles24 = Array.from({ length: 24 }, (_, i) => i * 15);
+              return (
+                <div class="tb-hist-card group relative rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden shadow-md flex flex-col" style={`--stagger: ${idx * 126}ms;`}>
+                  <!-- Realistic Rolling Passenger Radial Tyre + Stationary Caliper Watermark -->
+                  <div class="tb-tyre-track pointer-events-none select-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+                    <div class="tb-tyre-runner" style={`animation-delay: ${delaySec}s;`}>
+                      <div class="tb-tyre-shadow"></div>
+
+                      <!-- Layer 1 (Spinning): Smooth Vulcanized Radial Rubber, Tread Sipes & Cross-Drilled Brake Rotor -->
+                      <svg
+                        viewBox="0 0 120 120"
+                        class="tb-tyre-svg tb-tyre-back w-full h-full block absolute inset-0"
+                        style={`animation-delay: ${delaySec}s;`}
+                      >
+                        <defs>
+                          <radialGradient id={rubberId} cx="50%" cy="50%" r="50%">
+                            <stop offset="63%" stop-color="#0B0D10" />
+                            <stop offset="70%" stop-color="#22262D" />
+                            <stop offset="81%" stop-color="#171A20" />
+                            <stop offset="90%" stop-color="#2B303A" />
+                            <stop offset="96%" stop-color="#14161B" />
+                            <stop offset="100%" stop-color="#07080A" />
+                          </radialGradient>
+                          <linearGradient id={sheenId} x1="15%" y1="5%" x2="85%" y2="95%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+                            <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0" />
+                            <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.06" />
+                            <stop offset="100%" stop-color="#000000" stop-opacity="0.28" />
+                          </linearGradient>
+                          <radialGradient id={rotorId} cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#475569" />
+                            <stop offset="48%" stop-color="#CBD5E1" />
+                            <stop offset="70%" stop-color="#94A3B8" />
+                            <stop offset="88%" stop-color="#E2E8F0" />
+                            <stop offset="100%" stop-color="#64748B" />
+                          </radialGradient>
+                        </defs>
+
+                        <!-- Smooth Realistic Radial Tyre Outer Profile (NO gear teeth) -->
+                        <circle cx="60" cy="60" r="56" fill={`url(#${rubberId})`} stroke="#07080A" stroke-width="1" />
+
+                        <!-- Recessed Circumferential Tread Edge Sipes & Shoulder Grooves -->
+                        <g stroke="#08090C" stroke-linecap="round">
+                          {angles24.map((deg) => (
+                            <g transform={`rotate(${deg} 60 60)`}>
+                              <line x1="60" y1="4.8" x2="62.2" y2="8.8" stroke-width="1.35" opacity="0.72" />
+                              <line x1="57.4" y1="5.2" x2="58.2" y2="7.2" stroke-width="0.9" opacity="0.45" />
+                            </g>
+                          ))}
+                        </g>
+
+                        <!-- Subtle Directional Curved Sidewall Lighting Sheen -->
+                        <circle cx="60" cy="60" r="55.5" fill={`url(#${sheenId})`} />
+
+                        <!-- Sidewall Molding Rings & Subtle Embossed Tread-Spec Arcs -->
+                        <circle cx="60" cy="60" r="51.2" fill="none" stroke="#3B4250" stroke-width="0.75" opacity="0.7" />
+                        <circle cx="60" cy="60" r="46.5" fill="none" stroke="#0C0E12" stroke-width="1" opacity="0.75" />
+                        <circle cx="60" cy="60" r="45.2" fill="none" stroke="#3A414E" stroke-width="0.6" opacity="0.55" />
+                        <circle cx="60" cy="60" r="47.8" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="14 26 8 28" opacity="0.38" />
+                        <circle cx="60" cy="60" r="42.5" fill="none" stroke="#374151" stroke-width="0.8" stroke-dasharray="10 34 6 22" opacity="0.32" />
+
+                        <!-- Dark Inner Wheel Well & Rim-Protector Bead Lip -->
+                        <circle cx="60" cy="60" r="39.2" fill="#0B0D11" stroke="#334155" stroke-width="1.1" />
+                        <circle cx="60" cy="60" r="35" fill="#13161C" />
+
+                        <!-- Ventilated Cross-Drilled Steel Brake Rotor (rotates with wheel) -->
+                        <circle cx="60" cy="60" r="28" fill={`url(#${rotorId})`} stroke="#475569" stroke-width="0.8" />
+                        <circle cx="60" cy="60" r="24.5" fill="none" stroke="#64748B" stroke-width="0.45" opacity="0.55" />
+                        <circle cx="60" cy="60" r="20.5" fill="none" stroke="#64748B" stroke-width="0.45" opacity="0.55" />
+                        <g stroke="#334155" stroke-width="0.9" stroke-linecap="round" opacity="0.65">
+                          {angles5.map((deg) => (
+                            <g transform={`rotate(${deg} 60 60)`}>
+                              <line x1="60" y1="34" x2="64.5" y2="41.5" />
+                              <line x1="55.5" y1="34" x2="51" y2="41.5" />
+                              <circle cx="49" cy="39" r="0.85" fill="#1E293B" stroke="none" />
+                              <circle cx="51" cy="43" r="0.85" fill="#1E293B" stroke="none" />
+                            </g>
+                          ))}
+                        </g>
+                        <!-- Inner Rotor Hat -->
+                        <circle cx="60" cy="60" r="14.5" fill="#334155" stroke="#1E293B" stroke-width="1" />
+                      </svg>
+
+                      <!-- Layer 2 (Stationary): Fixed 4-Piston Brake Caliper Mounted at 2 O'Clock -->
+                      <svg viewBox="0 0 120 120" class="tb-caliper-svg w-full h-full block absolute inset-0">
+                        <defs>
+                          <linearGradient id={calId} x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#475569" />
+                            <stop offset="48%" stop-color="#1E293B" />
+                            <stop offset="100%" stop-color="#0F172A" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M78,36 C86,42 90.5,51 90.5,60 C90.5,64 89.8,68 88.4,71.5 L77.5,67 C78.5,64.8 79,62.5 79,60 C79,53.5 76,47.5 71.2,43.5 Z"
+                          fill={`url(#${calId})`}
+                          stroke="#07080A"
+                          stroke-width="0.9"
+                        />
+                        <circle cx="84.5" cy="52" r="1.4" fill="#94A3B8" />
+                        <circle cx="84.5" cy="63" r="1.4" fill="#94A3B8" />
+                      </svg>
+
+                      <!-- Layer 3 (Spinning): Machined-Face 5 Split-Y Alloy Spokes, Rim Lip, Valve Stem & Lug Nuts -->
+                      <svg
+                        viewBox="0 0 120 120"
+                        class="tb-tyre-svg tb-tyre-front w-full h-full block absolute inset-0"
+                        style={`animation-delay: ${delaySec}s;`}
+                      >
+                        <defs>
+                          <linearGradient id={rimId} x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F8FAFC" />
+                            <stop offset="28%" stop-color="#CBD5E1" />
+                            <stop offset="56%" stop-color="#64748B" />
+                            <stop offset="82%" stop-color="#E2E8F0" />
+                            <stop offset="100%" stop-color="#94A3B8" />
+                          </linearGradient>
+                          <linearGradient id={spokeId} x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#64748B" />
+                            <stop offset="32%" stop-color="#F1F5F9" />
+                            <stop offset="68%" stop-color="#CBD5E1" />
+                            <stop offset="100%" stop-color="#475569" />
+                          </linearGradient>
+                          <radialGradient id={capId} cx="38%" cy="32%" r="68%">
+                            <stop offset="0%" stop-color="#F3DA9C" />
+                            <stop offset="55%" stop-color="#C5A059" />
+                            <stop offset="100%" stop-color="#785A21" />
+                          </radialGradient>
+                        </defs>
+
+                        <!-- Machined Aluminum Outer Rim Lip (hollow ring via evenodd) -->
+                        <path
+                          fill-rule="evenodd"
+                          d="M60,21.5 A38.5,38.5 0 1 1 59.99,21.5 Z M60,25.5 A34.5,34.5 0 1 1 59.99,25.5 Z"
+                          fill={`url(#${rimId})`}
+                          stroke="#1E293B"
+                          stroke-width="0.7"
+                        />
+
+                        <!-- Subtle Rim Valve Stem -->
+                        <rect x="58.7" y="24.5" width="2.6" height="4.8" rx="0.8" fill="#475569" stroke="#0F172A" stroke-width="0.4" transform="rotate(36 60 60)" />
+                        <rect x="59" y="23.6" width="2" height="1.3" rx="0.4" fill="#94A3B8" transform="rotate(36 60 60)" />
+
+                        <!-- 5 Sculpted Twin Split-Y Machined Alloy Spokes -->
+                        {angles5.map((deg) => (
+                          <g transform={`rotate(${deg} 60 60)`}>
+                            <path
+                              d="M55.2,52.5 L49.6,25.2 L54.2,24.6 L58.4,49.5 Z"
+                              fill={`url(#${spokeId})`}
+                              stroke="#1E293B"
+                              stroke-width="0.65"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M64.8,52.5 L70.4,25.2 L65.8,24.6 L61.6,49.5 Z"
+                              fill={`url(#${spokeId})`}
+                              stroke="#1E293B"
+                              stroke-width="0.65"
+                              stroke-linejoin="round"
+                            />
+                            <!-- Crisp Machined Ridge Highlight -->
+                            <line x1="56.8" y1="50" x2="52" y2="25.5" stroke="#FFFFFF" stroke-width="0.75" opacity="0.75" />
+                            <line x1="63.2" y1="50" x2="68" y2="25.5" stroke="#FFFFFF" stroke-width="0.75" opacity="0.75" />
+                          </g>
+                        ))}
+
+                        <!-- Recessed Lug Hub Bowl -->
+                        <circle cx="60" cy="60" r="12.8" fill="#1E232B" stroke="#CBD5E1" stroke-width="1" />
+                        <circle cx="60" cy="60" r="11.2" fill="none" stroke="#475569" stroke-width="0.6" />
+
+                        <!-- 5 Recessed Chrome Lug Bolts -->
+                        {angles5.map((deg) => (
+                          <g transform={`rotate(${deg} 60 60)`}>
+                            <circle cx="60" cy="51.2" r="2.15" fill="#0B0D11" />
+                            <circle cx="60" cy="51.2" r="1.45" fill="#E2E8F0" stroke="#475569" stroke-width="0.4" />
+                          </g>
+                        ))}
+
+                        <!-- Heritage-Gold Brushed Center Hub Cap -->
+                        <circle cx="60" cy="60" r="5.6" fill={`url(#${capId})`} stroke="#0F172A" stroke-width="0.85" />
+                        <circle cx="60" cy="60" r="3.6" fill="none" stroke="#1E1914" stroke-width="0.55" opacity="0.45" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 p-5 sm:p-6 space-y-2.5 flex-grow">
+                    <h4 class="text-lg font-heading font-black text-slate-900">
+                      {hist.name}
+                    </h4>
+                    <p class="text-xs text-heritage-dark font-bold">
+                      {hist.role}
+                    </p>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                      {hist.summary}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div class="p-4 rounded-lg bg-[#F3F4F6] border-2 border-black shadow-xs text-center text-xs text-slate-700">
+            <p>
+              Today, our tyre business continues to thrive with <strong>Goodyear</strong> and <strong>Continental</strong>, combining decades of tyre knowledge with computerized wheel alignment and dynamic balancing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Tyre Guidance Section -->
+    <section class="py-14 sm:py-20 bg-transparent">
+      <div class="container-custom">
+        <SectionHeading
+          title="Tyre Selection &amp; Safety Guidelines"
+          subtitle="Tyres are your vehicle's sole point of road contact. Regular inspection, balanced inflation, and timely rotation ensure safe motoring."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-12">
+          {[
+            {
+              tag: 'GUIDE 01',
+              title: 'Tread Depth & Wet Braking',
+              text: 'Sufficient tread depth is essential for water dispersion on monsoon roads. Worn tyres significantly increase hydroplaning risk and extend wet-braking distances.',
+              icon: 'alert',
+            },
+            {
+              tag: 'GUIDE 02',
+              title: 'Pressure & Nitrogen Inflation',
+              text: 'Maintaining manufacturer-specified tyre pressure prevents abnormal shoulder or center tread wear, maximizes fuel efficiency, and protects tyre sidewalls.',
+              icon: 'clock',
+            },
+            {
+              tag: 'GUIDE 03',
+              title: 'Wheel Alignment & Balancing',
+              text: 'New tyres should always be accompanied by computerized wheel balancing and alignment calibration to ensure even wear patterns and protect suspension bushings.',
+              icon: 'rotate',
+            },
+          ].map((item, idx) => (
+            <div class="tb-guide-card rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden shadow-md flex flex-col" style={`--stagger: ${idx * 126}ms;`}>
+              <div class="tb-guide-strip h-1.5 w-full" aria-hidden="true"></div>
+              <div class="p-6 sm:p-8 flex-grow">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-11 h-11 rounded-lg bg-[#17191C] text-[#D4AF37] border-2 border-black flex items-center justify-center">
+                    {item.icon === 'alert' && (
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                      </svg>
+                    )}
+                    {item.icon === 'clock' && (
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                    )}
+                    {item.icon === 'rotate' && (
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                      </svg>
+                    )}
+                  </div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                    {item.tag}
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
+                  {item.title}
+                </h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
             </div>
           ))}
         </div>
-
-        <div class="p-4 rounded-lg bg-[#F3F4F6] border-2 border-black shadow-xs text-center text-xs text-slate-600">
-          <p>
-            Today, our tyre business continues to thrive with <strong>Goodyear</strong> and <strong>Continental</strong>, combining decades of tyre knowledge with computerized wheel alignment and dynamic balancing.
-          </p>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Technical Tyre Guidance Section (Educational Informational Content) -->
-  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200">
-    <div class="container-custom">
-      <SectionHeading
-        title="Tyre Selection &amp; Safety Guidelines"
-        subtitle="Tyres are your vehicle's sole point of road contact. Regular inspection, balanced inflation, and timely rotation ensure safe motoring."
-      />
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-        <div class="card-dark p-6 sm:p-8">
-          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-          </div>
-          <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
-            Tread Depth &amp; Wet Braking
-          </h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Sufficient tread depth is essential for water dispersion on monsoon roads. Worn tyres significantly increase hydroplaning risk and extend wet-braking distances.
-          </p>
-        </div>
-
-        <div class="card-dark p-6 sm:p-8">
-          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
-            Pressure &amp; Nitrogen Inflation
-          </h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Maintaining manufacturer-specified tyre pressure prevents abnormal shoulder or center tread wear, maximizes fuel efficiency, and protects tyre sidewalls.
-          </p>
-        </div>
-
-        <div class="card-dark p-6 sm:p-8">
-          <div class="w-12 h-12 rounded-lg bg-heritage-gold/10 text-heritage-gold flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-            </svg>
-          </div>
-          <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
-            Wheel Alignment &amp; Balancing
-          </h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            New tyres should always be accompanied by computerized wheel balancing and alignment calibration to ensure even wear patterns and protect suspension bushings.
-          </p>
-        </div>
-      </div>
-
-      <!-- Direct Informational Contact -->
-      <div class="mt-10 sm:mt-12 p-5 sm:p-8 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-xs text-center max-w-2xl mx-auto space-y-3 sm:space-y-4">
-        <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900">
-          Inquire About Tyre Availability in Kolhapur
-        </h3>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Precision Auto Service provides direct consultation on Goodyear and Continental tyre sizes suitable for your vehicle make and driving requirements.
-        </p>
-        <div class="pt-2">
-          <a
-            href={`tel:${siteConfig.phoneRaw}`}
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md text-xs font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[44px]"
-          >
-            <svg class="w-4 h-4 text-charcoal-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>CALL WORKSHOP: {siteConfig.phone}</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </ShowroomShell>
 </MainLayout>
+
+<style>
+  .tb-breadcrumbs-wrap :global(nav) {
+    padding-top: 0.65rem;
+    padding-bottom: 0.35rem;
+  }
+
+  /* 3D Brand Plaque (mirrors BrandCard.astro with slow morph from daylight UI -> showroom UI) */
+  .tb-3d-wrap {
+    perspective: 1300px;
+    --mx: 50%;
+    --my: 50%;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+  }
+
+  .tb-tilt-layer {
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .tb-flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tb-3d-wrap.is-flipped .tb-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .tb-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .tb-face-back {
+    transform: rotateY(180deg);
+    pointer-events: none;
+  }
+
+  .tb-3d-wrap.is-flipped .tb-face-front {
+    pointer-events: none;
+  }
+
+  .tb-3d-wrap.is-flipped .tb-face-back {
+    pointer-events: auto;
+  }
+
+  .tb-header-band {
+    background-color: #E2E8F0;
+  }
+
+  .tb-band-bg {
+    background: linear-gradient(135deg, var(--tb-primary) 0%, var(--tb-dark) 100%);
+    opacity: 0;
+    transition: opacity 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  }
+
+  .tb-band-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    opacity: 0;
+    transition: opacity 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-band-bg,
+  :global(.sr-page-shell.is-showroom) .tb-band-stripe {
+    opacity: 1;
+  }
+
+  .tb-band-tag {
+    color: #334155;
+    transition: color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-band-tag {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .tb-led {
+    background-color: #9E7D36;
+    transition: background-color 2380ms ease var(--stagger, 0ms), box-shadow 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-led {
+    background-color: var(--tb-secondary);
+    box-shadow: 0 0 8px var(--tb-secondary);
+  }
+
+  .tb-year-stamp {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+    color: #334155;
+    transition: background-color 2380ms ease var(--stagger, 0ms), border-color 2380ms ease var(--stagger, 0ms), color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-year-stamp {
+    background-color: rgba(0, 0, 0, 0.35);
+    border-color: var(--tb-secondary);
+    color: var(--tb-secondary);
+  }
+
+  .tb-relationship-label {
+    color: #475569;
+    transition: color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-relationship-label {
+    color: var(--tb-secondary);
+  }
+
+  .tb-logo-plate {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+
+  .tb-3d-wrap:hover .tb-logo-plate {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .tb-hero-img {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tb-3d-wrap:hover .tb-hero-img {
+    transform: scale(1.06);
+  }
+
+  .tb-spotlight {
+    background: radial-gradient(
+      380px circle at var(--mx) var(--my),
+      var(--tb-glow),
+      transparent 68%
+    );
+  }
+
+  .tb-3d-wrap:hover .tb-spotlight {
+    opacity: 1;
+  }
+
+  .tb-flip-btn {
+    background-color: #17191C;
+    color: #FFFFFF;
+    transition: background-color 2380ms ease var(--stagger, 0ms), color 200ms ease;
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-flip-btn {
+    background-color: var(--tb-primary);
+  }
+
+  .tb-flip-btn:hover {
+    background-color: var(--tb-dark);
+  }
+
+  .tb-flip-btn:hover .tb-flip-icon {
+    transform: rotate(180deg);
+  }
+
+  .tb-site-btn:hover {
+    background-color: #17191C;
+    color: #FFFFFF;
+  }
+
+  .tb-site-btn:hover .tb-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .tb-back-bar {
+    background: linear-gradient(90deg, var(--tb-primary) 0%, var(--tb-secondary) 100%);
+  }
+
+  .tb-back-accent {
+    color: var(--tb-secondary);
+  }
+
+  .tb-back-site-btn {
+    background-color: var(--tb-secondary);
+    color: #0F1012;
+  }
+
+  /* Narrative Accent Rules & Feature Rows */
+  .tb-narrative-head {
+    border-left: 5px solid #CBD5E1;
+    transition: border-color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-narrative-head {
+    border-left-color: var(--tb-primary);
+  }
+
+  .tb-feature-check {
+    color: #C5A059;
+    transition: color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-feature-check {
+    color: var(--tb-primary);
+  }
+
+  .tb-feature-row {
+    border-left: 3px solid transparent;
+  }
+
+  .tb-feature-row:hover {
+    background-color: #FFFFFF;
+    border-left-color: var(--tb-secondary);
+  }
+
+  /* Historical Tyre Heritage Cards Morph */
+  .tb-evolution-panel {
+    transition: background-color 2380ms ease, border-left-width 1200ms ease, border-left-color 2380ms ease;
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-evolution-panel {
+    background-color: #FFFFFF;
+    border-left-width: 6px;
+    border-left-color: #C5A059;
+  }
+
+  .tb-hist-bar {
+    background-color: #E2E8F0;
+    color: #334155;
+    transition: background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms), color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-hist-bar {
+    background-color: #17191C;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .tb-hist-dot {
+    background-color: #9E7D36;
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-hist-dot {
+    background-color: #C5A059;
+    box-shadow: 0 0 6px #C5A059;
+  }
+
+  .tb-hist-year {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+    color: #334155;
+    transition: background-color 2380ms ease var(--stagger, 0ms), border-color 2380ms ease var(--stagger, 0ms), color 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-hist-year {
+    background-color: rgba(197, 160, 89, 0.16);
+    border-color: #C5A059;
+    color: #F3DA9C;
+  }
+
+  /* Safety Guidelines Cards Morph */
+  .tb-guide-strip {
+    background: linear-gradient(90deg, #17191C 0%, #C5A059 100%);
+    opacity: 0;
+    transition: opacity 2380ms ease var(--stagger, 0ms);
+  }
+
+  :global(.sr-page-shell.is-showroom) .tb-guide-strip {
+    opacity: 1;
+  }
+
+  /* Realistic Rolling Radial Tyre Watermark inside Historical Heritage Cards */
+  .tb-tyre-track {
+    container-type: inline-size;
+    opacity: 0.21;
+    transition: opacity 280ms ease;
+  }
+
+  .tb-hist-card:hover .tb-tyre-track {
+    opacity: 0.3;
+  }
+
+  .tb-tyre-runner {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 118px;
+    height: 118px;
+    will-change: transform;
+    animation: tb-tyre-glide 7.4s linear infinite;
+  }
+
+  .tb-tyre-svg {
+    transform-origin: center center;
+    will-change: transform;
+    animation: tb-tyre-roll 7.4s linear infinite;
+  }
+
+  .tb-tyre-back { z-index: 0; }
+  .tb-caliper-svg { z-index: 1; }
+  .tb-tyre-front { z-index: 2; }
+
+  .tb-tyre-shadow {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 1px;
+    height: 8px;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.58) 0%, rgba(15, 23, 42, 0) 74%);
+  }
+
+  @keyframes tb-tyre-glide {
+    0%   { transform: translate3d(-126px, 0, 0); }
+    100% { transform: translate3d(calc(100cqw + 18px), 0, 0); }
+  }
+
+  @keyframes tb-tyre-roll {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(480deg); }
+  }
+
+  .tb-hist-card,
+  .tb-guide-card {
+    transition: transform 240ms ease, box-shadow 240ms ease;
+  }
+
+  .tb-hist-card:hover,
+  .tb-guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.25);
+  }
+
+  [data-tyre-section].is-hidden {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tb-tyre-runner {
+      animation: none;
+      transform: translate3d(calc(100cqw - 124px), 0, 0);
+    }
+    .tb-tyre-svg {
+      animation: none;
+    }
+    .tb-tyre-track,
+    .tb-tilt-layer,
+    .tb-flip-inner,
+    .tb-band-bg,
+    .tb-band-stripe,
+    .tb-band-tag,
+    .tb-led,
+    .tb-year-stamp,
+    .tb-relationship-label,
+    .tb-hero-img,
+    .tb-logo-plate,
+    .tb-narrative-head,
+    .tb-feature-check,
+    .tb-flip-btn,
+    .tb-evolution-panel,
+    .tb-hist-bar,
+    .tb-hist-year,
+    .tb-guide-strip {
+      transition: none;
+    }
+  }
+</style>

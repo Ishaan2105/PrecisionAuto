@@ -9,127 +9,255 @@ interface Props {
 const { fullWidth = false } = Astro.props;
 ---
 
-<div class={`card-dark p-4 sm:p-8 ${fullWidth ? 'w-full' : 'max-w-[50.4rem] mx-auto'}`}>
-  <!-- Heading & Heritage -->
-  <div class="border-b border-slate-200 pb-4 mb-4 sm:pb-6 sm:mb-6">
-    <h3 class="text-xl sm:text-3xl font-heading font-black tracking-tight text-slate-900">
-      {businessData.name}
-    </h3>
-    <p class="text-xs sm:text-sm text-slate-600 mt-1">
-      {businessData.tagline}
-    </p>
-  </div>
+<div
+  class={`cd-folio relative rounded-xl border-2 border-black bg-[#FFFFFF] shadow-[7px_7px_0_#17191C] overflow-hidden ${fullWidth ? 'w-full' : 'max-w-[54rem] mx-auto'}`}
+  data-contact-folio
+>
+  <!-- Top Charcoal & Brass Desk-Pass Letterhead Band -->
+  <div class="cd-header relative bg-[#17191C] text-white px-5 py-5 sm:px-8 sm:py-6 border-b-2 border-black overflow-hidden">
+    <!-- Subtle diagonal brass pinstripe texture -->
+    <div class="cd-header-sheen pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-  <!-- Contact Information Grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-6">
-    <!-- Telephone -->
-    <div class="flex items-start gap-3 p-3.5 sm:p-4 rounded-lg bg-white border-2 border-black shadow-xs">
-      <div class="p-2 sm:p-2.5 rounded-md bg-amber-100 text-heritage-dark shrink-0">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-      </div>
-      <div>
-        <span class="text-[10px] sm:text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
-          TELEPHONE
-        </span>
-        <a 
-          href={`tel:${siteConfig.phoneRaw}`} 
-          class="text-sm sm:text-lg font-bold text-slate-900 hover:text-heritage-dark transition-colors inline-block mt-0.5"
-        >
-          {siteConfig.phone}
-        </a>
-        <span class="text-[10px] sm:text-[11px] text-slate-500 block mt-0.5">Direct workshop line</span>
-      </div>
-    </div>
-
-    <!-- Email Address -->
-    <div class="flex items-start gap-3 p-3.5 sm:p-4 rounded-lg bg-white border-2 border-black shadow-xs">
-      <div class="p-2 sm:p-2.5 rounded-md bg-amber-100 text-heritage-dark shrink-0">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect width="20" height="16" x="2" y="4" rx="2"/>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-        </svg>
-      </div>
-      <div class="min-w-0">
-        <span class="text-[10px] sm:text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
-          EMAIL ADDRESS
-        </span>
-        <a 
-          href={`mailto:${siteConfig.email}`} 
-          class="text-xs sm:text-base font-bold text-slate-900 hover:text-heritage-dark transition-colors inline-block mt-0.5 break-all"
-        >
-          {siteConfig.email}
-        </a>
-        <span class="text-[10px] sm:text-[11px] text-slate-500 block mt-0.5">Official communication</span>
-      </div>
-    </div>
-
-    <!-- Instagram Profile -->
-    <div class="flex items-start gap-3 p-3.5 sm:p-4 rounded-lg bg-white border-2 border-black shadow-xs">
-      <div class="p-2 sm:p-2.5 rounded-md bg-amber-100 text-heritage-dark shrink-0">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-        </svg>
-      </div>
-      <div>
-        <span class="text-[10px] sm:text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
-          INSTAGRAM
-        </span>
-        <a 
-          href={siteConfig.instagram} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="text-sm sm:text-base font-bold text-slate-900 hover:text-heritage-dark transition-colors inline-block mt-0.5"
-        >
-          {siteConfig.instagramHandle}
-        </a>
-        <span class="text-[10px] sm:text-[11px] text-slate-500 block mt-0.5">Official social channel</span>
-      </div>
-    </div>
-
-    <!-- Location Context -->
-    <div class="flex items-start gap-3 p-3.5 sm:p-4 rounded-lg bg-white border-2 border-black shadow-xs">
-      <div class="p-2 sm:p-2.5 rounded-md bg-amber-100 text-heritage-dark shrink-0">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-      </div>
-      <div>
-        <span class="text-[10px] sm:text-xs font-heading font-bold text-slate-500 block tracking-wider uppercase">
-          LOCATION
-        </span>
-        <span class="text-sm sm:text-base font-bold text-slate-900 block mt-0.5">
-          {businessData.location.city}, Maharashtra
-        </span>
-        <span class="text-[10px] sm:text-[11px] text-slate-500 block mt-0.5">India</span>
-      </div>
+    <div class="relative z-10 text-center">
+      <h3 class="text-xl sm:text-3xl font-heading font-black tracking-tight text-white">
+        {businessData.name}
+      </h3>
     </div>
   </div>
 
-  <!-- Location & Relocation Information Box -->
-  <div class="mt-6 p-4 rounded-lg bg-amber-50/80 border-2 border-black shadow-xs">
+  <!-- 2x2 Tactile Channel Dispatch Tiles -->
+  <div class="p-4 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 bg-[#FAFBFD]">
+    <!-- 1. TELEPHONE -->
+    <div class="cd-tile group relative p-4 sm:p-5 rounded-lg bg-white border-2 border-black flex flex-col justify-between gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-md bg-emerald-50 border-2 border-black flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 call-phone-ring" viewBox="0 0 24 24" fill="#16A34A" stroke="#0F1012" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="cd-mono text-[10px] font-bold tracking-[0.16em] uppercase text-black block">
+              Telephone
+            </span>
+            <a
+              href={`tel:${siteConfig.phoneRaw}`}
+              class="text-sm sm:text-base font-bold text-blue-700 hover:text-blue-900 hover:underline transition-colors inline-block mt-0.5"
+            >
+              {siteConfig.phone}
+            </a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-copy-value={siteConfig.phone}
+          aria-label="Copy telephone number"
+          class="cd-copy-btn shrink-0 px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-[#17191C] hover:text-white hover:border-[#17191C] cd-mono text-[10px] font-bold uppercase tracking-wider text-slate-700 transition-colors cursor-pointer"
+        >
+          Copy
+        </button>
+      </div>
+      <p class="cd-mono text-[11px] text-slate-500">Direct workshop line for inquiries &amp; directions</p>
+    </div>
+
+    <!-- 2. EMAIL ADDRESS -->
+    <div class="cd-tile group relative p-4 sm:p-5 rounded-lg bg-white border-2 border-black flex flex-col justify-between gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-md bg-amber-50 border-2 border-black text-[#8E6D32] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="cd-mono text-[10px] font-bold tracking-[0.16em] uppercase text-black block">
+              Email Address
+            </span>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              class="text-xs sm:text-[15px] font-bold text-blue-700 hover:text-blue-900 hover:underline transition-colors inline-block mt-0.5 break-all"
+            >
+              {siteConfig.email}
+            </a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-copy-value={siteConfig.email}
+          aria-label="Copy email address"
+          class="cd-copy-btn shrink-0 px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-[#17191C] hover:text-white hover:border-[#17191C] cd-mono text-[10px] font-bold uppercase tracking-wider text-slate-700 transition-colors cursor-pointer"
+        >
+          Copy
+        </button>
+      </div>
+      <p class="cd-mono text-[11px] text-slate-500">Official communication for services &amp; products</p>
+    </div>
+
+    <!-- 3. INSTAGRAM -->
+    <a
+      href={siteConfig.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cd-tile cd-tile-link group relative p-4 sm:p-5 rounded-lg bg-white border-2 border-black flex flex-col justify-between gap-3 no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+    >
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-md bg-rose-50 border-2 border-black text-[#17191C] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="cd-mono text-[10px] font-bold tracking-[0.16em] uppercase text-black block">
+              Instagram
+            </span>
+            <span class="text-sm sm:text-base font-bold text-blue-700 group-hover:text-blue-900 group-hover:underline transition-colors inline-block mt-0.5">
+              {siteConfig.instagramHandle}
+            </span>
+          </div>
+        </div>
+
+        <span class="cd-ext-arrow w-7 h-7 rounded-full border border-slate-300 bg-slate-50 group-hover:bg-[#17191C] group-hover:text-[#D4AF37] group-hover:border-[#17191C] text-slate-600 inline-flex items-center justify-center text-xs transition-colors shrink-0" aria-hidden="true">
+          &#8599;
+        </span>
+      </div>
+      <p class="cd-mono text-[11px] text-slate-500">Workshop highlights &amp; updates on social media</p>
+    </a>
+
+    <!-- 4. LOCATION -->
+    <div class="cd-tile relative p-4 sm:p-5 rounded-lg bg-white border-2 border-black flex flex-col justify-between gap-3">
+      <div class="flex items-start gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-md bg-slate-100 border-2 border-black text-[#17191C] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="cd-mono text-[10px] font-bold tracking-[0.16em] uppercase text-black block">
+            Location
+          </span>
+          <span class="text-sm sm:text-base font-bold text-slate-900 block mt-0.5">
+            {businessData.location.city}, Maharashtra
+          </span>
+        </div>
+      </div>
+      <p class="relative z-10 cd-mono text-[11px] text-slate-500">India &bull; Call ahead for current bay directions</p>
+    </div>
+  </div>
+
+  <!-- Perforated Tear-Off Workshop Premises Notice Slip -->
+  <div class="cd-perforation relative bg-amber-50/75 px-5 py-4 sm:px-8 sm:py-5 border-t-2 border-dashed border-[#9E7D36]/55">
+    <!-- Subtle side ticket punch-notches -->
+    <span class="cd-notch cd-notch-left" aria-hidden="true"></span>
+    <span class="cd-notch cd-notch-right" aria-hidden="true"></span>
+
     <div class="flex items-start gap-3">
-      <svg class="w-5 h-5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="12" y1="8" x2="12" y2="12"/>
-        <line x1="12" y1="16" x2="12.01" y2="16"/>
-      </svg>
-      <div class="text-xs text-slate-700 space-y-1">
-        <p class="font-bold text-slate-900">
-          Workshop Premises Notice:
+      <div class="w-7 h-7 rounded-full bg-[#17191C] text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <div class="text-xs text-slate-800 space-y-1">
+        <p class="font-heading font-black uppercase tracking-wider text-[11px] text-slate-900">
+          Workshop Premises Notice
         </p>
         <p class="leading-relaxed">
           {businessData.location.addressNote}
-        </p>
-        <p class="text-[11px] text-slate-500 pt-1">
-          Historical Reference Address: {businessData.location.historicalAddress} (Under relocation transition)
         </p>
       </div>
     </div>
   </div>
 </div>
 
+<style>
+  .cd-mono {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  }
+
+  .cd-header-sheen {
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(197, 160, 89, 0.08) 0px,
+        rgba(197, 160, 89, 0.08) 1px,
+        transparent 1px,
+        transparent 10px
+      ),
+      radial-gradient(ellipse 40% 100% at 92% 50%, rgba(197, 160, 89, 0.16), transparent 70%);
+  }
+
+  .cd-tile {
+    box-shadow: 3px 3px 0 rgba(23, 25, 28, 0.12);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cd-tile:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 5px 5px 0 #17191C;
+  }
+
+  .cd-copy-btn.is-copied {
+    background-color: #16A34A;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+
+  .cd-notch {
+    position: absolute;
+    top: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background-color: #EEF2F5;
+    border: 2px solid #000000;
+    pointer-events: none;
+  }
+
+  .cd-notch-left {
+    left: -9px;
+  }
+
+  .cd-notch-right {
+    right: -9px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cd-tile {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-contact-folio]').forEach((folio) => {
+    const copyBtns = Array.from(folio.querySelectorAll<HTMLButtonElement>('[data-copy-value]'));
+    copyBtns.forEach((btn) => {
+      let resetTimer: number | null = null;
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copyValue || '';
+        if (!value) return;
+        try {
+          if (!navigator.clipboard?.writeText) return;
+          await navigator.clipboard.writeText(value);
+          btn.textContent = 'Copied \u2713';
+          btn.classList.add('is-copied');
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            btn.textContent = 'Copy';
+            btn.classList.remove('is-copied');
+          }, 1800);
+        } catch {
+          btn.textContent = 'Copy';
+        }
+      });
+    });
+  });
+</script>

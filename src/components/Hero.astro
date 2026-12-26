@@ -4,20 +4,37 @@ import { siteConfig } from '../config/site';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 ---
 
-<section class="relative bg-white/70 backdrop-blur-[2px] border-b border-slate-200 overflow-hidden pt-3 pb-10 sm:pt-5 sm:pb-16 lg:pt-7 lg:pb-24" aria-labelledby="hero-title">
+<section class="relative bg-transparent overflow-x-clip pt-3 pb-6 sm:pt-5 sm:pb-10 lg:pt-7 lg:pb-12" aria-labelledby="hero-title">
   <!-- Subtle Industrial Background Accent -->
   <div class="absolute inset-0 bg-gradient-to-b from-amber-50/20 via-transparent to-slate-50/40 pointer-events-none" />
 
-  <div class="container-custom relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+  <div class="w-full max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.26fr)] gap-8 sm:gap-10 lg:gap-12 items-center">
       
-      <!-- Text & Brand Statement (Desktop: col-span-7) -->
-      <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+      <!-- Text & Brand Statement (Desktop: left column) -->
+      <div class="space-y-5 sm:space-y-6 text-left">
         
         <!-- Main Headlines -->
         <div class="space-y-2">
-          <h1 id="hero-title" class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 leading-[1.1]">
-            PRECISION <br class="hidden sm:inline"/>
+          <h1 id="hero-title" class="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.45rem] font-heading font-black tracking-tight text-slate-900 leading-[1.1]">
+            PRECISI<span class="hero-o-target relative inline-block">O<span class="hero-reticle" aria-hidden="true">
+                <!-- 4 Precision Red Aim Lines flying in smoothly from off-screen (no center dot) -->
+                <span class="hero-ray hero-ray-top"></span>
+                <span class="hero-ray hero-ray-bottom"></span>
+                <span class="hero-ray hero-ray-left"></span>
+                <span class="hero-ray hero-ray-right"></span>
+                <!-- Brief Impact Lock Ring -->
+                <span class="hero-impact-ring"></span>
+                <!-- Subtle Smoke Wisps released on landing -->
+                <span class="hero-smoke hero-smoke-1"></span>
+                <span class="hero-smoke hero-smoke-2"></span>
+                <span class="hero-smoke hero-smoke-3"></span>
+                <span class="hero-smoke hero-smoke-4"></span>
+                <span class="hero-smoke hero-smoke-5"></span>
+                <span class="hero-smoke hero-smoke-6"></span>
+                <span class="hero-smoke hero-smoke-7"></span>
+                <span class="hero-smoke hero-smoke-8"></span>
+              </span></span>N <br class="hidden sm:inline"/>
             <span class="text-slate-600">AUTO SERVICE</span>
           </h1>
           <p class="text-sm xs:text-base sm:text-lg lg:text-xl font-heading font-bold tracking-wide text-heritage-dark">
@@ -28,7 +45,7 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
         <!-- Supporting Corporate Copy -->
         <div class="space-y-2.5 sm:space-y-3">
           <p class="text-sm xs:text-base sm:text-lg text-slate-800 font-medium leading-relaxed max-w-2xl">
-            A Tradition of Automotive Care Since 1969 • 57 Years of Automotive Experience. Three Generations of Trust. One Commitment to Your Car.
+            57 Years of Automotive Experience. Three Generations of Trust. One Commitment to Your Car.
           </p>
           <p class="text-xs xs:text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
             {businessData.brandStatementSubtitle}
@@ -58,7 +75,7 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-xs sm:text-sm font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[48px] shadow-xs focus:outline-none focus:ring-2 focus:ring-heritage-light"
             aria-label={`Call Precision Auto Service at ${siteConfig.phone}`}
           >
-            <svg class="w-4 h-4 text-charcoal-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <svg class="w-4 h-4 call-phone-ring shrink-0" viewBox="0 0 24 24" fill="#16A34A" stroke="currentColor" stroke-width="2.2">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
             <span>CALL {siteConfig.phone}</span>
@@ -76,13 +93,627 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
         </div>
       </div>
 
-      <!-- Hero Visual Representation (Desktop: col-span-5) -->
-      <div class="lg:col-span-5">
-        <div class="relative rounded-xl overflow-hidden border-2 border-black shadow-lg bg-[#F3F4F6] aspect-[4/3] sm:aspect-[16/11]">
+      <!-- Hero Visual Representation (Desktop: +20% wider & taller showcase frame) -->
+      <div>
+        <div class="relative rounded-xl overflow-hidden border-2 border-black shadow-lg bg-[#F3F4F6] aspect-[4/3] w-full" data-hero-shutter-card>
           <PhotoPlaceholder />
+
+          <!-- Realistic Workshop Rolling Shutter (closed during red-lines reticle lock, rolls up immediately after) -->
+          <div class="hero-shutter-stage" aria-hidden="true">
+            <!-- Cast shadow thrown by the heavy shutter onto the photo card beneath -->
+            <div class="hero-shutter-backdrop-shadow"></div>
+
+            <!-- Left & Right Brushed Steel U-Channel Guide Rails -->
+            <div class="hero-shutter-rail hero-shutter-rail-left"></div>
+            <div class="hero-shutter-rail hero-shutter-rail-right"></div>
+
+            <!-- Retracting Interlocking Galvanized Steel Slat Curtain -->
+            <div class="hero-shutter-curtain">
+              <div class="hero-shutter-slats"></div>
+              <div class="hero-shutter-sheen"></div>
+              <div class="hero-shutter-wear"></div>
+
+              <!-- Heavy Extruded Bottom Bar, Pull Handles, Center Key Lock & Rubber Seal -->
+              <div class="hero-shutter-bottombar">
+                <span class="hero-shutter-grip hero-shutter-grip-left"></span>
+                <span class="hero-shutter-lock">
+                  <span class="hero-shutter-keyhole"></span>
+                </span>
+                <span class="hero-shutter-grip hero-shutter-grip-right"></span>
+                <span class="hero-shutter-rubber"></span>
+              </div>
+            </div>
+
+            <!-- Top Overhead Drum Housing / Valance Box (slats coil cleanly inside here) -->
+            <div class="hero-shutter-hood">
+              <span class="hero-hood-rivet hero-hood-rivet-l1"></span>
+              <span class="hero-hood-rivet hero-hood-rivet-l2"></span>
+              <span class="hero-hood-rivet hero-hood-rivet-r1"></span>
+              <span class="hero-hood-rivet hero-hood-rivet-r2"></span>
+              <span class="hero-hood-slot"></span>
+            </div>
+          </div>
         </div>
       </div>
 
     </div>
   </div>
 </section>
+
+<style>
+  /* Optical centering on capital O (compensating tracking-tight -0.025em) */
+  .hero-o-target {
+    letter-spacing: 0;
+    margin-right: -0.025em;
+  }
+
+  .hero-reticle {
+    position: absolute;
+    left: 52%;
+    top: 50.8%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  /* 4 Red Precision Aim Ticks (#EF4444) reaching ~30% inside the O with an open center (no dot) */
+  .hero-ray {
+    position: absolute;
+    background-color: #EF4444;
+    border-radius: 999px;
+    will-change: transform, opacity;
+  }
+
+  .hero-ray-top {
+    width: 0.05em;
+    height: 0.34em;
+    left: -0.025em;
+    bottom: 0.12em;
+    transform-origin: 50% 100%;
+    animation:
+      hero-ray-from-top 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+      hero-ray-fade 0.26s ease-out 0.2s both,
+      hero-ray-glow 1.35s ease-out 0.2s both;
+  }
+
+  .hero-ray-bottom {
+    width: 0.05em;
+    height: 0.34em;
+    left: -0.025em;
+    top: 0.12em;
+    transform-origin: 50% 0%;
+    animation:
+      hero-ray-from-bottom 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+      hero-ray-fade 0.26s ease-out 0.2s both,
+      hero-ray-glow 1.35s ease-out 0.2s both;
+  }
+
+  .hero-ray-left {
+    height: 0.05em;
+    width: 0.36em;
+    top: -0.025em;
+    right: 0.12em;
+    transform-origin: 100% 50%;
+    animation:
+      hero-ray-from-left 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+      hero-ray-fade 0.26s ease-out 0.2s both,
+      hero-ray-glow 1.35s ease-out 0.2s both;
+  }
+
+  .hero-ray-right {
+    height: 0.05em;
+    width: 0.36em;
+    top: -0.025em;
+    left: 0.12em;
+    transform-origin: 0% 50%;
+    animation:
+      hero-ray-from-right 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+      hero-ray-fade 0.26s ease-out 0.2s both,
+      hero-ray-glow 1.35s ease-out 0.2s both;
+  }
+
+  /* Pure 2-keyframe transforms = one uninterrupted smooth big-to-small glide straight into the O */
+  @keyframes hero-ray-from-top {
+    from {
+      transform: translate3d(0, -95vh, 0) scale3d(2.6, 8, 1);
+    }
+    to {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes hero-ray-from-bottom {
+    from {
+      transform: translate3d(0, 95vh, 0) scale3d(2.6, 8, 1);
+    }
+    to {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes hero-ray-from-left {
+    from {
+      transform: translate3d(-95vw, 0, 0) scale3d(8, 2.6, 1);
+    }
+    to {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes hero-ray-from-right {
+    from {
+      transform: translate3d(95vw, 0, 0) scale3d(8, 2.6, 1);
+    }
+    to {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes hero-ray-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes hero-ray-glow {
+    from { box-shadow: 0 0 18px rgba(239, 68, 68, 0.72); }
+    to { box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+  }
+
+  /* Thin Precision Shockwave Ring on Impact */
+  .hero-impact-ring {
+    position: absolute;
+    left: -0.35em;
+    top: -0.35em;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 999px;
+    border: 0.032em solid rgba(239, 68, 68, 0.55);
+    animation: hero-ring-burst 0.55s ease-out 1.48s both;
+  }
+
+  @keyframes hero-ring-burst {
+    0% {
+      transform: scale(0.18);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.95);
+      opacity: 0;
+    }
+  }
+
+  /* Layered Grey-White Impact Smoke Wisps */
+  .hero-smoke {
+    position: absolute;
+    left: -0.22em;
+    top: -0.22em;
+    width: 0.44em;
+    height: 0.44em;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle,
+      rgba(100, 116, 139, 0.58) 0%,
+      rgba(148, 163, 184, 0.38) 46%,
+      rgba(226, 232, 240, 0) 74%
+    );
+    filter: blur(2.5px);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .hero-smoke-1 { --sx: -0.58em; --sy: -0.52em; animation: hero-smoke-puff 1.15s ease-out 1.48s both; }
+  .hero-smoke-2 { --sx:  0.62em; --sy: -0.46em; animation: hero-smoke-puff 1.25s ease-out 1.50s both; }
+  .hero-smoke-3 { --sx: -0.70em; --sy:  0.14em; animation: hero-smoke-puff 1.10s ease-out 1.49s both; }
+  .hero-smoke-4 { --sx:  0.74em; --sy:  0.22em; animation: hero-smoke-puff 1.20s ease-out 1.51s both; }
+  .hero-smoke-5 { --sx: -0.34em; --sy:  0.54em; animation: hero-smoke-puff 1.05s ease-out 1.52s both; }
+  .hero-smoke-6 { --sx:  0.40em; --sy:  0.52em; animation: hero-smoke-puff 1.18s ease-out 1.49s both; }
+  .hero-smoke-7 { --sx: -0.10em; --sy: -0.76em; animation: hero-smoke-puff 1.32s ease-out 1.53s both; }
+  .hero-smoke-8 { --sx:  0.18em; --sy: -0.68em; animation: hero-smoke-puff 1.08s ease-out 1.54s both; }
+
+  @keyframes hero-smoke-puff {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.28);
+      opacity: 0;
+    }
+    16% {
+      opacity: 0.95;
+    }
+    55% {
+      opacity: 0.55;
+    }
+    100% {
+      transform: translate3d(var(--sx), calc(var(--sy) - 0.24em), 0) scale(2.15);
+      opacity: 0;
+    }
+  }
+
+  /* =========================================================
+     REALISTIC WORKSHOP ROLLING SHUTTER
+     Synced to .hero-ray-* finishing at 0.2s + 1.35s = 1.55s
+     Opens smoothly upwards starting at 1.58s (unlock jolt -> weighted roll -> tucked inside hood)
+     ========================================================= */
+  .hero-shutter-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+  }
+
+  /* Interior shadow falling on the photo card behind the rising door */
+  .hero-shutter-backdrop-shadow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 20, 26, 0.52) 0%,
+      rgba(15, 20, 26, 0.22) 22%,
+      rgba(15, 20, 26, 0.04) 55%,
+      transparent 100%
+    );
+    transform-origin: center top;
+    animation: hero-shutter-shadow-lift 1.62s cubic-bezier(0.24, 0.88, 0.28, 1) 1.64s both;
+    will-change: transform, opacity;
+  }
+
+  @keyframes hero-shutter-shadow-lift {
+    0% {
+      opacity: 0.9;
+      transform: translate3d(0, 0, 0);
+    }
+    70% {
+      opacity: 0.42;
+      transform: translate3d(0, -68%, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -100%, 0);
+    }
+  }
+
+  /* Left & right brushed steel vertical guide channels */
+  .hero-shutter-rail {
+    position: absolute;
+    top: 16px;
+    bottom: 0;
+    width: 9px;
+    z-index: 4;
+    background: linear-gradient(
+      90deg,
+      #1E242B 0%,
+      #59636E 32%,
+      #8A949E 52%,
+      #3A424B 82%,
+      #151A20 100%
+    );
+    box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (min-width: 640px) {
+    .hero-shutter-rail {
+      top: 20px;
+      width: 11px;
+    }
+  }
+
+  .hero-shutter-rail-left {
+    left: 0;
+    border-right: 1px solid rgba(12, 16, 20, 0.72);
+    box-shadow: 2px 0 6px rgba(10, 14, 18, 0.26);
+  }
+
+  .hero-shutter-rail-right {
+    right: 0;
+    border-left: 1px solid rgba(12, 16, 20, 0.72);
+    box-shadow: -2px 0 6px rgba(10, 14, 18, 0.26);
+  }
+
+  /* Moving steel curtain nestled cleanly inside the guide rails */
+  .hero-shutter-curtain {
+    --shutter-peek: 27px;
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    will-change: transform;
+    box-shadow: 0 10px 22px -6px rgba(8, 11, 15, 0.58);
+    animation: hero-shutter-open 1.78s linear 1.56s both;
+  }
+
+  @media (min-width: 640px) {
+    .hero-shutter-curtain {
+      --shutter-peek: 33px;
+      left: 10px;
+      right: 10px;
+    }
+  }
+
+  /* Realistic heavy-door physics: tiny latch unseat -> torque ramp-up -> smooth coil-in -> cushioned stop */
+  @keyframes hero-shutter-open {
+    0% {
+      transform: translate3d(0, 0%, 0);
+    }
+    3% {
+      transform: translate3d(0, 1.1%, 0);
+    }
+    6% {
+      transform: translate3d(0, 0%, 0);
+    }
+    13% {
+      transform: translate3d(0, -3.5%, 0);
+    }
+    28% {
+      transform: translate3d(0, -18%, 0);
+    }
+    46% {
+      transform: translate3d(0, -40%, 0);
+    }
+    64% {
+      transform: translate3d(0, -61%, 0);
+    }
+    80% {
+      transform: translate3d(0, -77%, 0);
+    }
+    91% {
+      transform: translate3d(0, calc(-95% + var(--shutter-peek)), 0);
+    }
+    96% {
+      transform: translate3d(0, calc(-100% + var(--shutter-peek) - 4px), 0);
+    }
+    100% {
+      transform: translate3d(0, calc(-100% + var(--shutter-peek)), 0);
+    }
+  }
+
+  /* Interlocking curved galvanized steel laths */
+  .hero-shutter-slats {
+    position: relative;
+    flex: 1 1 auto;
+    background-color: #7E8791;
+    background-image:
+      /* Soft vertical side shadows cast by the side guide rails */
+      linear-gradient(
+        90deg,
+        rgba(14, 18, 23, 0.34) 0%,
+        transparent 6%,
+        rgba(255, 255, 255, 0.14) 22%,
+        transparent 44%,
+        rgba(255, 255, 255, 0.08) 68%,
+        transparent 94%,
+        rgba(14, 18, 23, 0.34) 100%
+      ),
+      /* Brushed horizontal steel micro-grain */
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        rgba(0, 0, 0, 0.03) 1px,
+        rgba(0, 0, 0, 0.03) 2px
+      ),
+      /* 3D convex curved rolling-shutter slats + deep interlocking shadow channels */
+      repeating-linear-gradient(
+        180deg,
+        #22282F 0px,
+        #3F4750 1.5px,
+        #89939E 3px,
+        #C4CCD4 7px,
+        #D7DEE5 10px,
+        #B5BEC7 14px,
+        #8A949E 18.5px,
+        #5D6670 21px,
+        #2E343C 22.5px,
+        #181C21 24px
+      );
+  }
+
+  /* Specular daylight band traveling across curved steel slats as the door lifts */
+  .hero-shutter-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      108deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.22) 38%,
+      rgba(255, 255, 255, 0.06) 46%,
+      transparent 60%
+    );
+    opacity: 0.6;
+    animation: hero-shutter-sheen-move 1.72s ease-out 1.6s both;
+    will-change: transform, opacity;
+  }
+
+  @keyframes hero-shutter-sheen-move {
+    0% {
+      transform: translate3d(-25%, 0, 0);
+      opacity: 0.35;
+    }
+    55% {
+      opacity: 0.72;
+    }
+    100% {
+      transform: translate3d(30%, 0, 0);
+      opacity: 0.12;
+    }
+  }
+
+  /* Subtle authentic workshop patina (very faint vertical guide scuffs) */
+  .hero-shutter-wear {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 21%, rgba(28, 33, 39, 0.07) 21.3%, transparent 21.8%),
+      linear-gradient(90deg, transparent 52%, rgba(255, 255, 255, 0.08) 52.2%, transparent 52.6%),
+      linear-gradient(90deg, transparent 78%, rgba(28, 33, 39, 0.07) 78.3%, transparent 78.8%);
+  }
+
+  /* Heavy extruded bottom steel T-bar with twin grips, center brass lock & rubber weather seal */
+  .hero-shutter-bottombar {
+    position: relative;
+    flex: 0 0 auto;
+    height: 28px;
+    background: linear-gradient(
+      180deg,
+      #1B2026 0%,
+      #4A535E 12%,
+      #7C8691 28%,
+      #59626D 62%,
+      #2F363E 88%,
+      #1A1F24 100%
+    );
+    border-top: 1px solid #12161B;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18% 5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  @media (min-width: 640px) {
+    .hero-shutter-bottombar {
+      height: 31px;
+      padding: 0 20% 5px;
+    }
+  }
+
+  .hero-shutter-grip {
+    width: 34px;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #161A1F 0%, #313842 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 2px 3px rgba(0, 0, 0, 0.72),
+      0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .hero-shutter-lock {
+    width: 24px;
+    height: 15px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #E2C581 0%, #B99244 48%, #7F6128 100%);
+    border: 1px solid #231C11;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 220, 0.55),
+      0 1px 3px rgba(0, 0, 0, 0.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: hero-lock-turn 0.26s ease-out 1.48s both;
+  }
+
+  @keyframes hero-lock-turn {
+    0% { transform: scale(1); }
+    45% { transform: scale(0.95) rotate(-6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .hero-shutter-keyhole {
+    width: 3px;
+    height: 7px;
+    border-radius: 999px;
+    background: #1A140D;
+    box-shadow: 0 0 0 0.5px rgba(255, 232, 175, 0.3);
+  }
+
+  /* Thick matte-black rubber bottom weather seal */
+  .hero-shutter-rubber {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: linear-gradient(180deg, #272B30 0%, #101215 65%, #07080A 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Overhead steel drum valance box housing the coiled shutter */
+  .hero-shutter-hood {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 17px;
+    z-index: 6;
+    background: linear-gradient(
+      180deg,
+      #1D2228 0%,
+      #3E4650 18%,
+      #6E7782 42%,
+      #4A535E 72%,
+      #252B32 94%,
+      #12161B 100%
+    );
+    border-bottom: 1.5px solid #0E1115;
+    box-shadow: 0 4px 10px -2px rgba(8, 11, 15, 0.5);
+  }
+
+  @media (min-width: 640px) {
+    .hero-shutter-hood {
+      height: 21px;
+    }
+  }
+
+  .hero-hood-slot {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    background: #07090B;
+  }
+
+  .hero-hood-rivet {
+    position: absolute;
+    top: 50%;
+    width: 3.5px;
+    height: 3.5px;
+    margin-top: -1.75px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 35%, #E2E7ED 0%, #6D7680 65%, #23282F 100%);
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.65);
+  }
+
+  .hero-hood-rivet-l1 { left: 6px; }
+  .hero-hood-rivet-l2 { left: 16px; }
+  .hero-hood-rivet-r1 { right: 16px; }
+  .hero-hood-rivet-r2 { right: 6px; }
+
+  /* Honor reduced motion: sit crosshair neatly on O and keep shutter already open */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ray {
+      animation: none;
+      transform: none;
+      opacity: 1;
+      box-shadow: none;
+    }
+
+    .hero-impact-ring,
+    .hero-smoke {
+      animation: none;
+      display: none;
+    }
+
+    .hero-shutter-curtain {
+      animation: none;
+      transform: translate3d(0, calc(-100% + var(--shutter-peek)), 0);
+    }
+
+    .hero-shutter-backdrop-shadow,
+    .hero-shutter-sheen,
+    .hero-shutter-lock {
+      animation: none;
+    }
+
+    .hero-shutter-backdrop-shadow {
+      opacity: 0;
+    }
+  }
+</style>

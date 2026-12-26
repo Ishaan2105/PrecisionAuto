@@ -7,72 +7,397 @@ interface Props {
 }
 
 const { brand, featured = false } = Astro.props;
+
+const brandAccentMap: Record<string, { primary: string; secondary: string; glow: string; dark: string; bayTag: string }> = {
+  goodyear: {
+    primary: '#003B71',
+    secondary: '#F5C518',
+    glow: 'rgba(245, 197, 24, 0.22)',
+    dark: '#002447',
+    bayTag: 'TYRE BAY 01',
+  },
+  continental: {
+    primary: '#1A1D21',
+    secondary: '#FFA500',
+    glow: 'rgba(255, 165, 0, 0.22)',
+    dark: '#0E1013',
+    bayTag: 'TYRE BAY 02',
+  },
+  iftex: {
+    primary: '#0F5132',
+    secondary: '#22C55E',
+    glow: 'rgba(34, 197, 94, 0.20)',
+    dark: '#08321F',
+    bayTag: 'ADDITIVES 03',
+  },
+  rogerab: {
+    primary: '#8B1515',
+    secondary: '#EF4444',
+    glow: 'rgba(239, 68, 68, 0.20)',
+    dark: '#590C0C',
+    bayTag: 'SUSPENSION 04',
+  },
+};
+
+const accent = brandAccentMap[brand.id] || {
+  primary: '#17191C',
+  secondary: '#C5A059',
+  glow: 'rgba(197, 160, 89, 0.2)',
+  dark: '#0F1012',
+  bayTag: 'PARTNER BAY',
+};
 ---
 
-<article class={`card-dark flex flex-col h-full overflow-hidden ${featured ? 'ring-2 ring-heritage-gold' : ''}`}>
-  <!-- Brand Header & Official Logo Showcase -->
-  <div class="p-4 sm:p-6 bg-white/80 border-b-2 border-black flex flex-col items-center justify-center min-h-[120px] sm:min-h-[140px] text-center">
-    <div class="w-full max-w-[250px] h-[60px] sm:h-[68px] bg-white rounded-lg border-2 border-black shadow-xs overflow-hidden flex items-center justify-center mx-auto">
-      <img
-        src={brand.logo}
-        alt={`${brand.name} official logo`}
-        width="250"
-        height="68"
-        loading="lazy"
-        class={`w-full h-full ${brand.id === 'continental' ? 'object-cover' : 'object-contain p-1.5'}`}
-      />
+<article
+  class="brand-3d-wrap h-full"
+  data-brand-card
+  data-brand-id={brand.id}
+  style={`--brand-primary: ${accent.primary}; --brand-dark: ${accent.dark}; --brand-secondary: ${accent.secondary}; --brand-glow: ${accent.glow};`}
+>
+  <div class="brand-tilt-layer h-full" data-brand-tilt>
+    <div class="brand-flip-inner h-full" data-brand-flip-inner>
+
+      <!-- FRONT FACE: Prominent Motorsport Authorized Dealer Plaque -->
+      <div
+        class={`brand-face brand-face-front rounded-xl border-2 border-black bg-[#F3F4F6] shadow-lg overflow-hidden flex flex-col ${featured ? 'ring-2 ring-heritage-gold' : ''}`}
+        data-brand-front
+      >
+        <!-- Full-Bleed Brand-Colored Header Band -->
+        <div class="brand-header-band relative px-4 py-5 sm:px-6 sm:py-6 border-b-2 border-black text-white overflow-hidden">
+          <!-- Diagonal subtle sheen stripe -->
+          <div class="brand-band-stripe pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+          <div class="relative z-10 w-full max-w-[260px] h-[62px] sm:h-[70px] bg-white rounded-lg border-2 border-black shadow-md overflow-hidden flex items-center justify-center mx-auto brand-logo-plate">
+            <img
+              src={brand.logo}
+              alt={`${brand.name} official logo`}
+              width="260"
+              height="70"
+              loading="lazy"
+              class={`w-full h-full ${brand.id === 'continental' ? 'object-cover' : 'object-contain p-1.5'}`}
+            />
+          </div>
+
+          <p class="relative z-10 mt-3 text-center text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-[0.14em] brand-relationship-label">
+            {brand.relationship}
+          </p>
+        </div>
+
+        <!-- Product Showcase Frame with Interactive Zoom & Spotlight -->
+        <div class="relative w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center">
+          <img
+            src={brand.heroImage}
+            alt={`${brand.name} automotive products at Precision Auto Service`}
+            width="600"
+            height="375"
+            loading="lazy"
+            class={`brand-hero-img w-full h-full ${brand.id === 'rogerab' ? 'object-contain p-2' : 'object-cover'}`}
+          />
+          <div class="brand-spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="relative p-4 sm:p-6 flex flex-col flex-grow">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-slate-900">
+              {brand.name}
+            </h3>
+            <span class="px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider rounded-sm border border-black/25 bg-white text-slate-800">
+              {brand.category}
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+            {brand.summary}
+          </p>
+
+          <!-- Compact Highlights Preview -->
+          <ul class="space-y-1.5 text-xs text-slate-700 mb-5">
+            {brand.features.slice(0, 3).map((feature) => (
+              <li class="brand-feature-row flex items-start gap-2.5 px-2.5 py-1.5 rounded-md transition-colors">
+                <svg class="brand-feature-check w-3.5 h-3.5 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Prominent Interactive Action Bar: Flip to Full Story + Official Website -->
+          <div class="mt-auto pt-3.5 border-t-2 border-black/15 flex flex-wrap items-center justify-between gap-2.5">
+            <button
+              type="button"
+              data-brand-flip="open"
+              class="brand-flip-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-md border-2 border-black text-[11px] font-heading font-black uppercase tracking-wider transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+            >
+              <span>Full Story</span>
+              <svg class="w-3.5 h-3.5 brand-flip-icon transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </button>
+
+            <a
+              href={brand.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brand-site-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border-2 border-black bg-white text-[11px] font-heading font-bold uppercase tracking-wider text-slate-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+            >
+              <span>Official Site</span>
+              <span aria-hidden="true" class="brand-arrow transition-transform duration-200">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK FACE: Dark Motorsport Partnership Dossier -->
+      <div
+        class="brand-face brand-face-back rounded-xl border-2 border-black bg-[#17191C] text-slate-100 shadow-2xl overflow-hidden flex flex-col"
+        data-brand-back
+        aria-hidden="true"
+      >
+        <!-- Colored Top Strip -->
+        <div class="h-2 w-full brand-back-bar" aria-hidden="true"></div>
+
+        <div class="relative p-5 sm:p-7 flex flex-col flex-grow overflow-hidden">
+          <!-- Subtle giant year watermark -->
+          <span class="pointer-events-none select-none absolute -right-3 -bottom-6 text-8xl sm:text-9xl font-heading font-black text-white/[0.05] tabular-nums" aria-hidden="true">
+            {brand.sinceYear || '2026'}
+          </span>
+
+          <div class="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/15 mb-4">
+            <div>
+              <span class="text-[10px] font-heading font-extrabold uppercase tracking-[0.2em] brand-back-accent block">
+                {accent.bayTag} &bull; {brand.relationshipBadge}
+              </span>
+              <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-white mt-0.5">
+                {brand.name}
+              </h3>
+            </div>
+            <button
+              type="button"
+              data-brand-flip="close"
+              aria-label={`Flip ${brand.name} card back to overview`}
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/30 bg-white/10 hover:bg-white/20 text-[10px] font-heading font-bold uppercase tracking-wider text-white transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>Back</span>
+            </button>
+          </div>
+
+          <!-- Full Partnership Story -->
+          <div class="relative z-10 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-5">
+            {brand.description.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+
+          <!-- Complete Checklist -->
+          <ul class="relative z-10 space-y-1.5 text-xs text-slate-200 mb-5">
+            {brand.features.map((feature) => (
+              <li class="flex items-start gap-2">
+                <svg class="w-3.5 h-3.5 shrink-0 mt-0.5 brand-back-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Back Footer -->
+          <div class="relative z-10 mt-auto pt-4 border-t border-white/15 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={brand.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="brand-back-site-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-md border-2 border-black text-[11px] font-heading font-black uppercase tracking-wider transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+              >
+                <span>Visit Official Website</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-slate-400">
+                {brand.sinceYear ? `Associated Since ${brand.sinceYear}` : 'Authorised Partner'}
+              </span>
+            </div>
+            {brand.disclaimer && (
+              <p class="text-[10px] text-slate-400 italic leading-snug">
+                {brand.disclaimer}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
     </div>
-    <div class="mt-3 sm:mt-4">
-      <span class="badge-heritage text-[10px]">
-        {brand.relationship}
-      </span>
-    </div>
-  </div>
-
-  <!-- Hero Product Representation -->
-  <div class="w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center">
-    <img
-      src={brand.heroImage}
-      alt={`${brand.name} automotive products at Precision Auto Service`}
-      width="600"
-      height="375"
-      loading="lazy"
-      class={`w-full h-full ${brand.id === 'rogerab' ? 'object-contain' : 'object-cover'}`}
-    />
-  </div>
-
-  <!-- Brand Details -->
-  <div class="p-4 sm:p-6 flex flex-col flex-grow">
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-slate-900">
-        {brand.name}
-      </h3>
-      <span class="badge-brand text-[10px]">
-        {brand.category}
-      </span>
-    </div>
-
-    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-      {brand.summary}
-    </p>
-
-    <!-- Key Relationship Highlights -->
-    <ul class="space-y-2 text-xs text-slate-600 mt-auto pt-4 border-t border-slate-200/80">
-      {brand.features.map((feature) => (
-        <li class="flex items-start gap-2">
-          <svg class="w-3.5 h-3.5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span>{feature}</span>
-        </li>
-      ))}
-    </ul>
-
-    {brand.disclaimer && (
-      <p class="mt-4 pt-3 text-[11px] text-charcoal-400 border-t border-charcoal-800 italic">
-        {brand.disclaimer}
-      </p>
-    )}
   </div>
 </article>
 
+<style>
+  /* 3D Perspective Container (ScrollEffects animates <article>, tilt & flip live cleanly inside) */
+  .brand-3d-wrap {
+    perspective: 1300px;
+    --mx: 50%;
+    --my: 50%;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+  }
+
+  .brand-tilt-layer {
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .brand-flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-3d-wrap.is-flipped .brand-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  /* Grid-area stacking keeps card height automatically matched to whichever face is taller at every screen width */
+  .brand-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .brand-face-back {
+    transform: rotateY(180deg);
+    pointer-events: none;
+  }
+
+  .brand-3d-wrap.is-flipped .brand-face-front {
+    pointer-events: none;
+  }
+
+  .brand-3d-wrap.is-flipped .brand-face-back {
+    pointer-events: auto;
+  }
+
+  /* Prominent Brand-Colored Header Band */
+  .brand-header-band {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-dark) 100%);
+  }
+
+  .brand-band-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+
+  .brand-led {
+    background-color: var(--brand-secondary);
+    box-shadow: 0 0 8px var(--brand-secondary);
+  }
+
+  .brand-year-stamp {
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--brand-secondary);
+    color: var(--brand-secondary);
+  }
+
+  .brand-relationship-label {
+    color: var(--brand-secondary);
+  }
+
+  .brand-logo-plate {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+
+  .brand-3d-wrap:hover .brand-logo-plate {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .brand-hero-img {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-3d-wrap:hover .brand-hero-img {
+    transform: scale(1.06);
+  }
+
+  .brand-spotlight {
+    background: radial-gradient(
+      340px circle at var(--mx) var(--my),
+      var(--brand-glow),
+      transparent 68%
+    );
+  }
+
+  .brand-3d-wrap:hover .brand-spotlight {
+    opacity: 1;
+  }
+
+  /* Interactive Feature Rows */
+  .brand-feature-check {
+    color: var(--brand-primary);
+  }
+
+  .brand-feature-row {
+    border-left: 3px solid transparent;
+  }
+
+  .brand-feature-row:hover {
+    background-color: #FFFFFF;
+    border-left-color: var(--brand-secondary);
+  }
+
+  /* Buttons */
+  .brand-flip-btn {
+    background-color: var(--brand-primary);
+    color: #FFFFFF;
+  }
+
+  .brand-flip-btn:hover {
+    background-color: var(--brand-dark);
+  }
+
+  .brand-flip-btn:hover .brand-flip-icon {
+    transform: rotate(180deg);
+  }
+
+  .brand-site-btn:hover {
+    background-color: #17191C;
+    color: #FFFFFF;
+  }
+
+  .brand-site-btn:hover .brand-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* Back Face Accents */
+  .brand-back-bar {
+    background: linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  }
+
+  .brand-back-accent {
+    color: var(--brand-secondary);
+  }
+
+  .brand-back-site-btn {
+    background-color: var(--brand-secondary);
+    color: #0F1012;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-tilt-layer,
+    .brand-flip-inner,
+    .brand-hero-img,
+    .brand-logo-plate {
+      transition: none;
+    }
+  }
+</style>

@@ -1,6 +1,5 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ContactDetails from '../components/ContactDetails.astro';
 import { siteConfig } from '../config/site';
@@ -10,87 +9,415 @@ const pageDescription = "Contact Precision Auto Service in Kolhapur, Maharashtra
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
-  <Breadcrumbs items={[{ title: 'Contact Us' }]} />
+  <div class="cnt-shell relative overflow-x-clip" data-cnt-shell>
+    <!-- Animated Light Correspondence Stationery Backdrop (slowly fades in on page load, matching homepage) -->
+    <div class="cnt-morph-bg pointer-events-none" aria-hidden="true"></div>
+    <div class="cnt-morph-ruled pointer-events-none" aria-hidden="true"></div>
+    <div class="cnt-margin-rule pointer-events-none hidden lg:block" aria-hidden="true"></div>
 
-  <!-- Page Header -->
-  <section class="py-10 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
-    <div class="container-custom">
-      <div class="max-w-3xl">
-        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
-          CONTACT PRECISION AUTO SERVICE
-        </h1>
-        <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
-          Official contact channels for Precision Auto Service in Kolhapur, Maharashtra. Reach out directly via telephone or email for inquiries regarding our services, tyres, or distributed products.
-        </p>
-      </div>
+    <!-- Origami Envelope Crease Lines & Minimal Correspondence Motifs (Zero Circles) -->
+    <svg
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      class="cnt-morph-art pointer-events-none select-none absolute inset-0 w-full h-full"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g stroke="#334155" stroke-width="1" opacity="0.09">
+        <line x1="0" y1="0" x2="720" y2="420" />
+        <line x1="1440" y1="0" x2="720" y2="420" />
+        <line x1="0" y1="900" x2="540" y2="345" />
+        <line x1="1440" y1="900" x2="900" y2="345" />
+      </g>
+
+      <g stroke="#9E7D36" stroke-width="1.4" opacity="0.22">
+        <polyline points="28,72 28,28 72,28" />
+        <polyline points="1412,72 1412,28 1368,28" />
+        <polyline points="28,828 28,872 72,872" />
+        <polyline points="1412,828 1412,872 1368,872" />
+      </g>
+
+      <!-- Left Margin: Minimal Folded Envelope Watermark -->
+      <g transform="translate(116 360) rotate(-7)" stroke="#1E293B" stroke-width="1.5" opacity="0.11">
+        <rect x="-56" y="-36" width="112" height="72" rx="4" fill="#FFFFFF" fill-opacity="0.45" />
+        <polyline points="-54,-34 0,8 54,-34" />
+        <line x1="-54" y1="34" x2="-18" y2="-4" />
+        <line x1="54" y1="34" x2="18" y2="-4" />
+      </g>
+
+      <!-- Right Margin: Minimal Stacked Correspondence / Calling-Card Lines -->
+      <g transform="translate(1322 420) rotate(6)" opacity="0.12">
+        <rect x="-54" y="-34" width="108" height="68" rx="4" fill="#FFFFFF" fill-opacity="0.4" stroke="#9E7D36" stroke-width="1.4" />
+        <rect x="-64" y="-44" width="108" height="68" rx="4" fill="#FFFFFF" fill-opacity="0.55" stroke="#1E293B" stroke-width="1.5" />
+        <line x1="-48" y1="-26" x2="2" y2="-26" stroke="#9E7D36" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="-48" y1="-10" x2="26" y2="-10" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="-48" y1="2" x2="18" y2="2" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="-48" y1="14" x2="6" y2="14" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <div class="cnt-morph-glow pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Top Brass Rule Bar (unfolds during morph) -->
+    <div class="cnt-rule-bar relative z-10" aria-hidden="true"></div>
+
+    <!-- Compact Stationery Mode Toggle pinned to the top-right corner (~50% smaller) -->
+    <button
+      type="button"
+      data-cnt-theme-toggle
+      aria-pressed="true"
+      class="cnt-theme-btn absolute top-3.5 right-3 sm:right-5 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[9px] leading-none font-heading font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7D36]"
+    >
+      <span class="cnt-theme-indicator w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+      <span data-cnt-theme-label>Stationery Mode</span>
+    </button>
+
+    <div class="contact-breadcrumbs-wrap relative z-10 pr-32 sm:pr-36">
+      <Breadcrumbs items={[{ title: 'Contact Us' }]} />
     </div>
-  </section>
 
-  <!-- Main Contact Profile Section -->
-  <section class="py-12 sm:py-20 bg-transparent">
-    <div class="container-custom">
-      <SectionHeading
-        badge="DIRECT ACCESS"
-        title="Official Business Profile"
-        subtitle="This digital profile provides verified contact details for Precision Auto Service. Direct telephone dialer and email communication channels are provided below."
-      />
-
-      <div class="max-w-[57.6rem] mx-auto">
-        <ContactDetails fullWidth={true} />
+    <!-- Page Header (tightened above & below) -->
+    <section class="relative z-10 pt-1.5 pb-3 sm:pt-2 sm:pb-4 bg-transparent">
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <h1 class="cnt-title text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
+            CONTACT PRECISION AUTO SERVICE
+          </h1>
+          <p class="cnt-subtitle mt-2 text-sm sm:text-lg text-slate-600 leading-relaxed">
+            Official contact channels for Precision Auto Service in Kolhapur, Maharashtra. Reach out directly via telephone or email for inquiries regarding our services, tyres, or distributed products.
+          </p>
+        </div>
       </div>
+    </section>
 
-      <!-- Informational FAQ / Operational Clarifications -->
-      <div class="mt-12 sm:mt-16 max-w-3xl mx-auto space-y-5 sm:space-y-6">
-        <h3 class="text-lg sm:text-xl font-heading font-black text-slate-900 text-center mb-4 sm:mb-6">
-          Important Business &amp; Location Guidelines
-        </h3>
+    <!-- Main Contact Profile Section -->
+    <section class="relative z-10 pt-4 pb-12 sm:pt-6 sm:pb-20 bg-transparent">
+      <div class="container-custom">
+        <div class="max-w-[57.6rem] mx-auto" data-cnt-reveal="folio-rise">
+          <ContactDetails fullWidth={true} />
+        </div>
 
-        <div class="space-y-4">
-          <!-- Item 1: Relocation Policy -->
-          <div class="card-dark p-4 sm:p-6">
-            <h4 class="text-sm sm:text-base font-heading font-bold text-heritage-light flex items-center gap-2">
-              <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
-              <span>Current Physical Workshop Address &amp; Relocation</span>
-            </h4>
-            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Precision Auto Service previously operated from <em>1220, 'E' Rajaram Road, Kolhapur</em>. A workshop relocation transition is currently in progress. To ensure you receive accurate and current directions to our operational bays, please call us at <a href={`tel:${siteConfig.phoneRaw}`} class="text-heritage-gold font-bold underline">{siteConfig.phone}</a> prior to visiting.
-            </p>
-          </div>
+        <!-- Informational FAQ / Operational Clarifications -->
+        <div class="mt-12 sm:mt-16 max-w-3xl mx-auto space-y-5 sm:space-y-6">
+          <h3 data-cnt-reveal="folio-rise" class="text-lg sm:text-xl font-heading font-black text-slate-900 text-center mb-4 sm:mb-6">
+            Important Business &amp; Location Guidelines
+          </h3>
 
-          <!-- Item 2: Informational Policy -->
-          <div class="card-dark p-4 sm:p-6">
-            <h4 class="text-sm sm:text-base font-heading font-bold text-heritage-light flex items-center gap-2">
-              <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>Informational Platform Standards</span>
-            </h4>
-            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              This website serves strictly as a digital business profile. We do not process online transactions, collect private customer records, or conduct automated online scheduling. All service queries, tyre fitments, and product distribution consultations are handled directly and personally by our workshop team.
-            </p>
-          </div>
+          <div class="space-y-4">
+            <!-- Item 1: Relocation Policy -->
+            <div data-cnt-reveal="sheet-left" class="cnt-sheet p-4 sm:p-6 rounded-xl bg-[#F3F4F6] border-2 border-black">
+              <h4 class="text-sm sm:text-base font-heading font-bold text-slate-900 flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E6D32] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>Current Physical Workshop Address &amp; Relocation</span>
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Precision Auto Service previously operated from <em>1220, 'E' Rajaram Road, Kolhapur</em>. A workshop relocation transition is currently in progress. To ensure you receive accurate and current directions to our operational bays, please call us at <a href={`tel:${siteConfig.phoneRaw}`} class="text-blue-700 hover:text-blue-900 font-bold underline">{siteConfig.phone}</a> prior to visiting.
+              </p>
+            </div>
 
-          <!-- Item 3: Social & Verified Channels -->
-          <div class="card-dark p-4 sm:p-6">
-            <h4 class="text-sm sm:text-base font-heading font-bold text-heritage-light flex items-center gap-2">
-              <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-              </svg>
-              <span>Official Social Media Channel</span>
-            </h4>
-            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Follow our official Instagram profile at <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="text-heritage-gold font-bold underline">{siteConfig.instagramHandle}</a> for visual updates, workshop activities, tyre care tips, and automotive product updates.
-            </p>
+            <!-- Item 2: Informational Policy -->
+            <div data-cnt-reveal="sheet-right" style="--reveal-delay: 80ms;" class="cnt-sheet p-4 sm:p-6 rounded-xl bg-[#F3F4F6] border-2 border-black">
+              <h4 class="text-sm sm:text-base font-heading font-bold text-slate-900 flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E6D32] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Informational Platform Standards</span>
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                This website serves strictly as a digital business profile. We do not process online transactions, collect private customer records, or conduct automated online scheduling. All service queries, tyre fitments, and product distribution consultations are handled directly and personally by our workshop team.
+              </p>
+            </div>
+
+            <!-- Item 3: Social & Verified Channels -->
+            <div data-cnt-reveal="sheet-left" style="--reveal-delay: 140ms;" class="cnt-sheet p-4 sm:p-6 rounded-xl bg-[#F3F4F6] border-2 border-black">
+              <h4 class="text-sm sm:text-base font-heading font-bold text-slate-900 flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E6D32] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+                <span>Official Social Media Channel</span>
+              </h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Follow our official Instagram profile at <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:text-blue-900 font-bold underline">{siteConfig.instagramHandle}</a> for visual updates, workshop activities, tyre care tips, and automotive product updates.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Bottom Brass Rule Bar -->
+    <div class="cnt-rule-bar relative z-10" aria-hidden="true"></div>
+  </div>
 </MainLayout>
+
+<style>
+  .contact-breadcrumbs-wrap :global(nav) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  /* ================================
+     SLOW AESTHETIC STATIONERY MORPH
+     Matches /workshop, /products, /tyres-and-brands, /services, /about-us & /gallery
+     cadence (530ms delay, 2.8s–3.4s transition), transforming into the light
+     correspondence stationery & envelope-fold UI of homepage Business Contact Information
+     ================================ */
+
+  .cnt-morph-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(246, 247, 249, 0.94) 0%,
+      rgba(236, 239, 244, 0.92) 50%,
+      rgba(246, 247, 249, 0.94) 100%
+    );
+    opacity: 0;
+    transition: opacity 2800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cnt-morph-ruled {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 37px,
+      rgba(30, 41, 59, 0.045) 37px,
+      rgba(30, 41, 59, 0.045) 38px
+    );
+    opacity: 0;
+    transition: opacity 3220ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
+  }
+
+  .cnt-margin-rule {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2.75rem;
+    width: 5px;
+    border-left: 1px solid rgba(197, 160, 89, 0.3);
+    border-right: 1px solid rgba(197, 160, 89, 0.16);
+    opacity: 0;
+    transition: opacity 3220ms cubic-bezier(0.22, 1, 0.36, 1) 340ms;
+  }
+
+  .cnt-morph-art {
+    opacity: 0;
+    transition: opacity 3360ms cubic-bezier(0.22, 1, 0.36, 1) 360ms;
+  }
+
+  .cnt-morph-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 52% 58% at 50% 42%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.12) 62%, transparent 100%);
+    opacity: 0;
+    transition: opacity 3000ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+  }
+
+  .cnt-shell.is-stationery .cnt-morph-bg,
+  .cnt-shell.is-stationery .cnt-morph-ruled,
+  .cnt-shell.is-stationery .cnt-margin-rule,
+  .cnt-shell.is-stationery .cnt-morph-art,
+  .cnt-shell.is-stationery .cnt-morph-glow {
+    opacity: 1;
+  }
+
+  /* Match Dispatch Folio punch-notches to the stationery wash */
+  .cnt-shell.is-stationery :global(.cd-notch) {
+    background-color: #EEF1F5;
+  }
+
+  /* Top & Bottom Brass Ledger Rule Bars */
+  .cnt-rule-bar {
+    height: 3px;
+    background: linear-gradient(90deg, #17191C 0%, #C5A059 50%, #17191C 100%);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition:
+      opacity 1800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      transform 2300ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  .cnt-shell.is-stationery .cnt-rule-bar {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* Compact Mode Toggle Button */
+  .cnt-theme-btn {
+    border-color: #17191C;
+    background-color: #FFFFFF;
+    color: #17191C;
+    box-shadow: 0 2px 0 #17191C;
+    transition: background-color 1960ms ease, color 1960ms ease, border-color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .cnt-theme-indicator {
+    background-color: #9E7D36;
+    transition: background-color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .cnt-shell.is-stationery .cnt-theme-btn {
+    background-color: #17191C;
+    color: #F3DA9C;
+    box-shadow: 0 2px 0 #C5A059;
+  }
+
+  .cnt-shell.is-stationery .cnt-theme-indicator {
+    background-color: #C5A059;
+    box-shadow: 0 0 6px #C5A059;
+  }
+
+  /* Correspondence Guideline Sheets Morph */
+  .cnt-sheet {
+    border-left-width: 2px;
+    transition:
+      background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 2380ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-left-color 2380ms ease,
+      border-left-width 1200ms ease,
+      transform 220ms ease;
+  }
+
+  .cnt-shell.is-stationery .cnt-sheet {
+    background-color: #FFFFFF;
+    border-left-width: 6px;
+    border-left-color: #C5A059;
+    box-shadow: 5px 5px 0 #17191C;
+  }
+
+  .cnt-sheet:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Replayable per-component scroll reveals (detached via .is-done so morph transitions stay intact) */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-cnt-reveal]:not(.is-in):not(.is-done) {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    [data-cnt-reveal='folio-rise'].is-in:not(.is-done) {
+      animation: cnt-folio-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-cnt-reveal='sheet-left'].is-in:not(.is-done) {
+      animation: cnt-sheet-left 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-cnt-reveal='sheet-right'].is-in:not(.is-done) {
+      animation: cnt-sheet-right 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+  }
+
+  @keyframes cnt-folio-rise {
+    from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.985); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes cnt-sheet-left {
+    from { opacity: 0; transform: translate3d(-38px, 6px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes cnt-sheet-right {
+    from { opacity: 0; transform: translate3d(38px, 6px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cnt-morph-bg,
+    .cnt-morph-ruled,
+    .cnt-margin-rule,
+    .cnt-morph-art,
+    .cnt-morph-glow,
+    .cnt-rule-bar,
+    .cnt-theme-btn,
+    .cnt-theme-indicator,
+    .cnt-sheet {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-cnt-shell]');
+  if (shell) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const themeBtn = shell.querySelector<HTMLButtonElement>('[data-cnt-theme-toggle]');
+    const themeLabel = shell.querySelector<HTMLElement>('[data-cnt-theme-label]');
+
+    const applyStationeryMode = (enabled: boolean) => {
+      shell.classList.toggle('is-stationery', enabled);
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      if (themeLabel) themeLabel.textContent = enabled ? 'Stationery Mode' : 'Daylight Mode';
+    };
+
+    // Match /workshop, /products, /tyres-and-brands, /services, /about-us & /gallery slow morph cadence
+    if (prefersReduced) {
+      applyStationeryMode(true);
+    } else {
+      window.setTimeout(() => {
+        applyStationeryMode(true);
+      }, 530);
+    }
+
+    themeBtn?.addEventListener('click', () => {
+      const next = !shell.classList.contains('is-stationery');
+      applyStationeryMode(next);
+    });
+
+    // Replayable scroll appearance animations
+    const revealEls = Array.from(shell.querySelectorAll<HTMLElement>('[data-cnt-reveal]'));
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-in', 'is-done'));
+    } else {
+      const vhInit = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach((el) => {
+        el.addEventListener('animationend', (e) => {
+          if (e.target === el && el.classList.contains('is-in')) {
+            el.classList.add('is-done');
+          }
+        });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            if (entry.isIntersecting) {
+              if (!el.classList.contains('is-in')) {
+                el.classList.remove('is-done');
+                el.classList.add('is-in');
+              }
+            } else {
+              const rect = el.getBoundingClientRect();
+              if (rect.top >= vh || rect.bottom <= 0) {
+                el.classList.remove('is-in', 'is-done');
+              }
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vhInit * 0.92 && rect.bottom > 0) {
+          el.classList.add('is-in');
+        }
+        revealObserver.observe(el);
+      });
+    }
+  }
+</script>

@@ -17,9 +17,9 @@ const normalize = (path: string) => {
 const activePath = normalize(currentPath);
 ---
 
-<header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs transition-all duration-200">
+<header class="site-header fixed top-0 left-0 right-0 z-[100] bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs" data-site-header>
   <!-- Main Navigation Row -->
-  <div class="container-custom">
+  <div class="w-full px-4 sm:px-6 xl:pl-6 xl:pr-4">
     <div class="flex items-center justify-between h-16 sm:h-20 lg:h-22 gap-2 sm:gap-4">
       <!-- Business Brand Identity / Clean Official Vector Logo -->
       <a href="/" class="flex items-center shrink-0 min-w-0 mr-2 sm:mr-3 xl:mr-4 group focus:outline-none" aria-label="Precision Auto Service Home">
@@ -33,7 +33,7 @@ const activePath = normalize(currentPath);
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="hidden lg:flex items-center justify-end gap-0.5 xl:gap-1 ml-auto" aria-label="Primary Navigation">
+      <nav class="hidden lg:flex items-center justify-end gap-0.5 xl:gap-1 ml-auto xl:mx-auto" aria-label="Primary Navigation">
         {navItems.map((item) => {
           const isCurrent = activePath === normalize(item.href);
           return (
@@ -56,7 +56,7 @@ const activePath = normalize(currentPath);
       </nav>
 
       <!-- Desktop RPM Tachometer Clock (12-hr) -->
-      <div class="hidden xl:flex items-center shrink-0 pl-3 ml-2 border-l border-slate-200">
+      <div class="hidden xl:flex items-center shrink-0">
         <RpmClock />
       </div>
 
@@ -144,7 +144,7 @@ const activePath = normalize(currentPath);
           href={`tel:${siteConfig.phoneRaw}`}
           class="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-md font-heading font-bold text-sm tracking-wider text-charcoal-900 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[48px]"
         >
-          <svg class="w-4 h-4 text-charcoal-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4 call-phone-ring shrink-0" viewBox="0 0 24 24" fill="#16A34A" stroke="currentColor" stroke-width="2.2">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
           <span>TELEPHONE: {siteConfig.phone}</span>
@@ -160,13 +160,188 @@ const activePath = normalize(currentPath);
     </div>
   </div>
 </header>
+<!-- Keeps page content aligned cleanly below the fixed header on every screen width -->
+<div class="site-header-spacer h-[108px] sm:h-[124px] xl:h-20" data-header-spacer aria-hidden="true"></div>
+
+<style>
+  .site-header {
+    transform: translate3d(0, 0, 0);
+    /* Snappy immediate drop-down when revealing on upward scroll */
+    transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms ease;
+    will-change: transform;
+  }
+
+  .site-header.is-hidden {
+    transform: translate3d(0, -100%, 0);
+    /* Smooth tuck-away when scrolling downward */
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  }
+
+  .site-header.is-elevated {
+    box-shadow: 0 8px 24px -10px rgba(15, 16, 18, 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .site-header.is-hidden {
+      transition: none;
+    }
+  }
+</style>
 
 <script>
+  // Smart Fixed Header: tucks away on scroll down, drops back from above IMMEDIATELY on ANY upward scroll
+  const siteHeader = document.querySelector<HTMLElement>('[data-site-header]');
+  const headerSpacer = document.querySelector<HTMLElement>('[data-header-spacer]');
+
   // Accessible, lightweight Mobile Menu Handler adhering to WCAG and modern web guidance
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-navigation-drawer');
   const openIcon = document.getElementById('menu-icon-open');
   const closeIcon = document.getElementById('menu-icon-close');
+
+  const syncHeaderSpacer = () => {
+    if (!siteHeader || !headerSpacer) return;
+    // Measure closed-drawer bar height so opening the mobile menu overlays instead of shifting page flow
+    const drawerOpen = drawer ? !drawer.classList.contains('hidden') : false;
+    if (drawerOpen) return;
+    const h = Math.round(siteHeader.getBoundingClientRect().height);
+    if (h > 0) headerSpacer.style.height = `${h}px`;
+  };
+
+  syncHeaderSpacer();
+  window.addEventListener('resize', syncHeaderSpacer, { passive: true });
+  window.addEventListener('load', syncHeaderSpacer, { once: true });
+
+  if (siteHeader) {
+    const getScrollY = () =>
+      Math.max(
+        0,
+        window.scrollY ||
+          window.pageYOffset ||
+          document.documentElement.scrollTop ||
+          document.body.scrollTop ||
+          0
+      );
+
+    const isInsideDialog = (target: EventTarget | null) =>
+      target instanceof Element && target.closest('dialog[open]') !== null;
+
+    let lastY = getScrollY();
+    let lastUpIntentTs = 0;
+    let lastTouchY: number | null = null;
+
+    const showHeader = (elevated: boolean) => {
+      siteHeader.classList.remove('is-hidden');
+      siteHeader.classList.toggle('is-elevated', elevated);
+    };
+
+    const handleScroll = (e?: Event) => {
+      // Ignore inner horizontal/panel scrolls (e.g., carousels, modals)
+      if (e && e.target && e.target !== window && e.target !== document && e.target !== document.documentElement && e.target !== document.body) {
+        return;
+      }
+
+      const y = getScrollY();
+      const headerH = siteHeader.getBoundingClientRect().height || 80;
+      const drawerOpen = drawer ? !drawer.classList.contains('hidden') : false;
+      const hasFocus = siteHeader.contains(document.activeElement) && document.activeElement !== document.body;
+
+      // Always show near top, while mobile menu is open, or when navigating inside header by keyboard
+      if (y <= headerH || drawerOpen || hasFocus) {
+        showHeader(y > 12);
+        lastY = y;
+        return;
+      }
+
+      // ANY upward scroll immediately reveals the top bar
+      if (y < lastY) {
+        lastUpIntentTs = performance.now();
+        showHeader(true);
+      } else if (
+        y > lastY + 6 &&
+        y > headerH + 40 &&
+        performance.now() - lastUpIntentTs > 220
+      ) {
+        siteHeader.classList.add('is-hidden');
+        siteHeader.classList.remove('is-elevated');
+      }
+
+      lastY = y;
+    };
+
+    // Synchronous listeners on window (capture covers documentElement & body scroll containers across browsers)
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    document.body.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Reveal immediately on the very first upward mouse-wheel / trackpad swipe tick
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.deltaY < 0 && !isInsideDialog(e.target)) {
+          lastUpIntentTs = performance.now();
+          showHeader(getScrollY() > 12);
+        }
+      },
+      { passive: true, capture: true }
+    );
+
+    // Reveal immediately on upward mobile touch drag (finger pulling down)
+    window.addEventListener(
+      'touchstart',
+      (e) => {
+        lastTouchY = e.touches[0]?.clientY ?? null;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        const currentY = e.touches[0]?.clientY;
+        if (currentY == null || lastTouchY == null) return;
+        if (currentY > lastTouchY + 2 && !isInsideDialog(e.target)) {
+          lastUpIntentTs = performance.now();
+          showHeader(getScrollY() > 12);
+        }
+        lastTouchY = currentY;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'touchend',
+      () => {
+        lastTouchY = null;
+      },
+      { passive: true }
+    );
+
+    // Reveal immediately on upward keyboard scrolling (ArrowUp, PageUp, Home)
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key !== 'ArrowUp' && e.key !== 'PageUp' && e.key !== 'Home') return;
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.closest('dialog[open]') ||
+            target.matches('input, textarea, select, [contenteditable="true"]'))
+        ) {
+          return;
+        }
+        lastUpIntentTs = performance.now();
+        showHeader(getScrollY() > 12);
+      },
+      { passive: true }
+    );
+
+    siteHeader.addEventListener('focusin', () => showHeader(getScrollY() > 12));
+    window.addEventListener('pageshow', () => {
+      lastY = getScrollY();
+      showHeader(lastY > 12);
+    });
+  }
 
   if (toggleBtn && drawer && openIcon && closeIcon) {
     const toggleMenu = (expand?: boolean) => {

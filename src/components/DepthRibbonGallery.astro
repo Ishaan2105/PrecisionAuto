@@ -3,34 +3,87 @@ import { galleryData, galleryCategories } from '../data/gallery';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 
 const itemsJson = JSON.stringify(galleryData);
+const gridAngles = [-2.1, 1.4, -1.2, 1.8, -1.5, 1.2];
+const gridDrops = [0, 4, -2, 3, -1, 2];
+const categoryOptions = galleryCategories.map((cat) => ({
+  ...cat,
+  count: cat.id === 'all'
+    ? galleryData.length
+    : galleryData.filter((item) => item.category === cat.id).length,
+}));
 ---
 
 <div class="depth-ribbon-gallery w-full" data-ribbon-root>
-  <!-- Top Filter & View Controls (kept aligned with site container width) -->
-  <div class="container-custom mb-5 sm:mb-6">
-    <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-      <!-- Category Tabs (horizontal scroll on portrait mobile, wrapped on desktop) -->
-      <div class="-mx-4 px-4 sm:mx-0 sm:px-0 min-w-0 flex-1">
-        <div
-          class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap pb-1.5 sm:pb-0 scrollbar-none scroll-smooth"
-          role="tablist"
-          aria-label="Gallery Categories"
+  <!-- Top Filter & View Controls (kept aligned with site container width and above floating ribbon cards) -->
+  <div class="container-custom relative z-50 mb-5 sm:mb-6">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Custom Styled Archive Album Dropdown -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 relative z-40" data-album-dropdown>
+        <span
+          id="gallery-album-label"
+          class="text-[10px] sm:text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-slate-700 shrink-0"
         >
-          {galleryCategories.map((cat, idx) => (
-            <button
-              type="button"
-              class={`ribbon-filter-btn shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-md text-[11px] font-heading font-bold tracking-wider transition-colors min-h-[38px] sm:min-h-[42px] border-2 border-black shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${
-                idx === 0
-                  ? 'bg-heritage-gold text-charcoal-950'
-                  : 'bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-100'
-              }`}
-              data-filter={cat.id}
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
+          Album
+        </span>
+        <div class="relative flex-1 sm:flex-none sm:w-[310px] min-w-0">
+          <button
+            type="button"
+            id="gallery-album-trigger"
+            data-album-trigger
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-labelledby="gallery-album-label gallery-album-value"
+            class="album-trigger relative w-full min-h-[42px] pl-3.5 pr-12 py-2 rounded-md border-2 border-black bg-white hover:bg-slate-50 text-left flex items-center justify-between gap-2 shadow-xs overflow-hidden cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+          >
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-heritage-gold shrink-0" aria-hidden="true"></span>
+              <span id="gallery-album-value" class="font-heading font-bold text-xs tracking-wide text-slate-900 truncate" data-album-label>
+                {categoryOptions[0]?.label}
+              </span>
+            </span>
+            <span
+              class="album-chevron-tab absolute right-0 top-0 bottom-0 w-9 bg-charcoal-900 border-l-2 border-black flex items-center justify-center text-[#D4AF37]"
+              aria-hidden="true"
             >
-              {cat.label}
-            </button>
-          ))}
+              <svg class="album-chevron w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Floating Custom Styled Album Listbox -->
+          <div
+            data-album-menu
+            role="listbox"
+            aria-labelledby="gallery-album-label"
+            class="album-menu hidden absolute left-0 right-0 top-[calc(100%+6px)] rounded-lg border-2 border-black bg-[#F3F4F6] shadow-2xl overflow-hidden z-50"
+          >
+            <div class="px-3.5 py-2 bg-[#17191C] border-b-2 border-black flex items-center justify-between text-[9px] font-mono uppercase tracking-[0.2em] text-[#D4AF37]">
+              <span>Select Photo Archive</span>
+              <span class="tabular-nums text-slate-300">{galleryData.length} Photos</span>
+            </div>
+            <div class="album-list-scroll max-h-[min(460px,62dvh)] overflow-y-auto py-1 divide-y divide-black/5">
+              {categoryOptions.map((cat, idx) => (
+                <button
+                  type="button"
+                  role="option"
+                  data-album-option={cat.id}
+                  data-label={cat.label}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  class={`album-option w-full px-3.5 py-2.5 flex items-center gap-2 text-left text-xs font-heading font-bold tracking-wide transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-heritage-gold ${
+                    idx === 0 ? 'is-selected' : ''
+                  }`}
+                >
+                  <span class="album-option-check w-3.5 h-3.5 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span class="truncate">{cat.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -64,7 +117,7 @@ const itemsJson = JSON.stringify(galleryData);
     data-ribbon-runway
     aria-roledescription="carousel"
     aria-label="Precision Auto Service 3D Depth Ribbon Gallery"
-    class="ribbon-runway relative w-full"
+    class="ribbon-runway relative z-10 w-full"
   >
     <!-- Framed Grey Showroom Stage matching .card-dark (#F3F4F6) -->
     <div class="w-[min(calc(100%-1.5rem),1440px)] mx-auto" data-ribbon-shell-wrap>
@@ -75,26 +128,11 @@ const itemsJson = JSON.stringify(galleryData);
       <!-- Subtle ambient depth glow -->
       <div class="ribbon-stage-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Ribbon Viewport (cards + connecting hairline spline) -->
+      <!-- Ribbon Viewport (cards only, no visible path line) -->
       <div
         class="ribbon-viewport relative flex-1 w-full overflow-hidden cursor-grab active:cursor-grabbing"
         data-ribbon-stage
       >
-        <!-- Precision SVG spline thread tracing the 3D ribbon path -->
-        <svg
-          class="ribbon-guide-svg absolute inset-0 w-full h-full pointer-events-none"
-          data-ribbon-svg
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <polyline
-            data-ribbon-thread
-            fill="none"
-            stroke="rgba(158, 125, 54, 0.45)"
-            stroke-width="1.3"
-          />
-        </svg>
-
         <!-- Winding Cards Layer -->
         <div class="ribbon-cards-layer relative w-full h-full" data-ribbon-track>
           {galleryData.map((item, idx) => (
@@ -129,52 +167,212 @@ const itemsJson = JSON.stringify(galleryData);
 
       <!-- Bottom Slim Caption & Controls Strip (No arrow buttons; scroll or drag to browse) -->
       <div class="relative z-20 border-t-2 border-black bg-white">
-        <div class="container-custom py-3 sm:py-4 flex flex-col gap-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="container-custom pt-2 sm:pt-2.5 pb-1 sm:pb-1.5 flex flex-col gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <!-- Active Focal Photo Meta -->
-            <div class="min-w-0 flex-1 space-y-0.5">
-              <div class="flex flex-wrap items-center gap-3">
+            <div class="min-w-0 flex-1 space-y-0">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <span
-                  class="badge-heritage text-[10px]"
+                  class="badge-heritage text-[9px]"
                   data-active-category
                 >
                   {galleryData[0]?.categoryLabel}
                 </span>
-                <span class="text-[11px] font-heading font-bold text-slate-500 tabular-nums" data-active-counter>
+                <span class="text-[10px] font-heading font-bold text-slate-500 tabular-nums" data-active-counter>
                   01 / {String(galleryData.length).padStart(2, '0')}
                 </span>
-                <span class="hidden md:inline text-[11px] text-slate-500">
+                <span class="hidden md:inline text-[10px] text-slate-500">
                   Scroll or drag to wind through the ribbon
                 </span>
               </div>
-              <h2 class="text-sm sm:text-lg font-heading font-black text-slate-900 truncate" data-active-title>
+              <h2 class="text-xs sm:text-sm font-heading font-black text-slate-900 truncate leading-snug" data-active-title>
                 {galleryData[0]?.title}
               </h2>
-              <p class="text-[11px] sm:text-xs text-slate-600 truncate max-w-3xl" data-active-caption>
+              <p class="text-[10px] sm:text-[11px] text-slate-600 truncate max-w-3xl leading-snug" data-active-caption>
                 {galleryData[0]?.caption}
               </p>
             </div>
+          </div>
+        </div>
 
-            <!-- Minimal Controls: Pause/Play Drift + Enlarge -->
-            <div class="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                data-ribbon-autoplay
-                class="min-h-[38px] px-3.5 rounded-md border-2 border-black bg-[#F3F4F6] hover:bg-slate-200 text-slate-900 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
-              >
-                Pause Drift
-              </button>
-              <button
-                type="button"
-                data-ribbon-expand
-                class="min-h-[38px] px-3.5 rounded-md border-2 border-black bg-heritage-gold hover:bg-heritage-light text-charcoal-950 font-heading font-bold text-[11px] uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
-              >
-                Open Photo
-              </button>
-            </div>
+        <!-- Open Road & Driving Car Scrubber (no card container; +20% taller section height with caption pinned at top) -->
+        <div class="ribbon-road-scrubber relative w-full h-[84px] sm:h-[104px] select-none overflow-x-clip">
+          <!-- Roadside Trees, Bushes & Grass Blades -->
+          <div class="road-scenery absolute inset-x-0 bottom-[21px] h-[48px] sm:h-[62px] pointer-events-none" aria-hidden="true">
+            <svg class="w-full h-full overflow-visible" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 54">
+              <!-- Soft background grass mounds & distant shrubs -->
+              <path d="M0 54 Q26 36 52 44 Q84 30 120 44 Q158 34 196 48 Q232 32 270 46 Q312 30 356 44 Q398 34 442 46 Q486 30 532 45 Q576 33 618 46 Q664 28 710 44 Q756 34 800 47 Q844 30 890 44 Q936 33 982 46 Q1028 29 1074 44 Q1122 33 1166 45 L1200 40 L1200 54 Z" fill="#A9C49D" opacity="0.55" />
+
+              <!-- Tree 1 (broadleaf) -->
+              <g>
+                <rect x="40" y="31" width="5" height="23" rx="1" fill="#5C4433" />
+                <circle cx="42.5" cy="23" r="13" fill="#3E6334" />
+                <circle cx="51" cy="27" r="9" fill="#537D46" />
+                <circle cx="35" cy="28" r="8" fill="#4A733E" />
+              </g>
+              <!-- Bush + grass blades -->
+              <g>
+                <circle cx="96" cy="46" r="8.5" fill="#4D7540" />
+                <circle cx="107" cy="48" r="7" fill="#638E54" />
+                <circle cx="86" cy="49" r="6" fill="#5A834B" />
+                <path d="M128 54 Q126 44 122 41 M131 54 Q132 43 135 40 M134 54 Q138 46 141 44" stroke="#4D7540" stroke-width="2" stroke-linecap="round" fill="none" />
+              </g>
+              <!-- Tree 2 (pine) -->
+              <g>
+                <rect x="176" y="34" width="4.5" height="20" rx="1" fill="#5C4433" />
+                <polygon points="178.25,5 162,36 194.5,36" fill="#315229" />
+                <polygon points="178.25,13 164,40 192.5,40" fill="#466E3A" />
+                <polygon points="178.25,22 166,44 190.5,44" fill="#5B854D" />
+              </g>
+              <!-- Bush cluster -->
+              <g>
+                <circle cx="242" cy="46" r="9" fill="#3F6634" />
+                <circle cx="255" cy="44" r="10.5" fill="#527C45" />
+                <circle cx="268" cy="48" r="7.5" fill="#6A955B" />
+                <path d="M214 54 Q212 45 209 42 M217 54 Q218 44 220 41" stroke="#4A733E" stroke-width="2" stroke-linecap="round" fill="none" />
+              </g>
+              <!-- Tree 3 (broadleaf) -->
+              <g>
+                <rect x="332" y="30" width="5.5" height="24" rx="1" fill="#5C4433" />
+                <circle cx="334.5" cy="21" r="14" fill="#3A5E31" />
+                <circle cx="323" cy="26" r="9.5" fill="#4E7842" />
+                <circle cx="346" cy="26" r="9" fill="#608A52" />
+              </g>
+              <!-- Grass tufts + low bush -->
+              <g>
+                <path d="M388 54 Q386 44 382 40 M392 54 Q392 42 394 38 M396 54 Q400 45 404 42" stroke="#4F7943" stroke-width="2" stroke-linecap="round" fill="none" />
+                <circle cx="430" cy="47" r="8" fill="#4D7540" />
+                <circle cx="441" cy="49" r="6.5" fill="#69945A" />
+              </g>
+              <!-- Tree 4 (pine) -->
+              <g>
+                <rect x="498" y="33" width="4.5" height="21" rx="1" fill="#5C4433" />
+                <polygon points="500.25,7 485,36 515.5,36" fill="#33542B" />
+                <polygon points="500.25,17 487,42 513.5,42" fill="#4B743F" />
+              </g>
+              <!-- Bush cluster -->
+              <g>
+                <circle cx="566" cy="47" r="8.5" fill="#486F3C" />
+                <circle cx="578" cy="44" r="10.5" fill="#3D6333" />
+                <circle cx="591" cy="48" r="8" fill="#628D53" />
+                <path d="M622 54 Q620 44 617 41 M625 54 Q627 43 630 40" stroke="#537D46" stroke-width="2" stroke-linecap="round" fill="none" />
+              </g>
+              <!-- Tree 5 (broadleaf) -->
+              <g>
+                <rect x="678" y="31" width="5.5" height="23" rx="1" fill="#5C4433" />
+                <circle cx="680.5" cy="22" r="13.5" fill="#3E6334" />
+                <circle cx="691" cy="26" r="9.5" fill="#568149" />
+                <circle cx="670" cy="27" r="8.5" fill="#4B743F" />
+              </g>
+              <!-- Grass tufts + bush -->
+              <g>
+                <circle cx="742" cy="46" r="8" fill="#4D7540" />
+                <circle cx="754" cy="48" r="6.5" fill="#669157" />
+                <path d="M782 54 Q779 44 776 41 M785 54 Q786 43 789 39 M788 54 Q792 46 795 43" stroke="#4D7540" stroke-width="2" stroke-linecap="round" fill="none" />
+              </g>
+              <!-- Tree 6 (pine) -->
+              <g>
+                <rect x="842" y="33" width="4.5" height="21" rx="1" fill="#5C4433" />
+                <polygon points="844.25,5 828,36 860.5,36" fill="#315229" />
+                <polygon points="844.25,14 830,41 858.5,41" fill="#466E3A" />
+                <polygon points="844.25,23 832,45 856.5,45" fill="#5B854D" />
+              </g>
+              <!-- Bush cluster -->
+              <g>
+                <circle cx="912" cy="46" r="9" fill="#406735" />
+                <circle cx="924" cy="44" r="10.5" fill="#568149" />
+                <circle cx="937" cy="48" r="7.5" fill="#6C975D" />
+                <path d="M968 54 Q966 44 963 41 M971 54 Q972 42 975 39" stroke="#4A733E" stroke-width="2" stroke-linecap="round" fill="none" />
+              </g>
+              <!-- Tree 7 (broadleaf) -->
+              <g>
+                <rect x="1024" y="30" width="5.5" height="24" rx="1" fill="#5C4433" />
+                <circle cx="1026.5" cy="21" r="14" fill="#3B5F31" />
+                <circle cx="1038" cy="26" r="9.5" fill="#5D874F" />
+                <circle cx="1015" cy="26" r="9" fill="#4D7640" />
+              </g>
+              <!-- Grass tufts + bush + Tree 8 (pine) -->
+              <g>
+                <circle cx="1086" cy="47" r="8" fill="#4B743F" />
+                <circle cx="1097" cy="48.5" r="6.5" fill="#679258" />
+                <path d="M1118 54 Q1115 44 1112 41 M1121 54 Q1122 43 1125 40" stroke="#4D7540" stroke-width="2" stroke-linecap="round" fill="none" />
+                <rect x="1156" y="33" width="4.5" height="21" rx="1" fill="#5C4433" />
+                <polygon points="1158.25,7 1143,36 1173.5,36" fill="#32532A" />
+                <polygon points="1158.25,17 1145,42 1171.5,42" fill="#4A733E" />
+              </g>
+            </svg>
           </div>
 
-          <!-- Interactive Scrubber Rail -->
+          <!-- Grass Verge Running Full Width Along the Road Shoulder -->
+          <div class="road-grass-verge absolute inset-x-0 bottom-[16px] h-[6px] pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Asphalt Road Surface & Dashed Heritage-Gold Center Lane -->
+          <div class="road-surface absolute inset-x-0 bottom-0 h-[16px] bg-[#1F242B] border-t border-white/80 pointer-events-none" aria-hidden="true">
+            <!-- Subtle driven progress strip behind the car -->
+            <div class="road-progress-trail absolute inset-y-0 left-0 bg-gradient-to-r from-[#C5A059]/20 to-[#C5A059]/45" data-road-fill style="width: 0%;"></div>
+            <!-- Dashed gold lane markings -->
+            <div class="road-lane-dashes absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px]"></div>
+          </div>
+
+          <!-- Foreground Roadside Bushes -->
+          <svg class="absolute left-3 bottom-[16px] w-10 h-6 pointer-events-none" viewBox="0 0 40 24" aria-hidden="true">
+            <circle cx="10" cy="18" r="7" fill="#3E6334" />
+            <circle cx="21" cy="14" r="9" fill="#537D46" />
+            <circle cx="31" cy="18" r="5.5" fill="#6D975E" />
+          </svg>
+          <svg class="absolute right-4 bottom-[16px] w-10 h-6 pointer-events-none" viewBox="0 0 40 24" aria-hidden="true">
+            <circle cx="9" cy="18.5" r="5.5" fill="#6D975E" />
+            <circle cx="19" cy="14" r="9" fill="#4A733E" />
+            <circle cx="30" cy="18" r="7" fill="#3A5E31" />
+          </svg>
+
+          <!-- Driving Car Indicator -->
+          <div
+            class="road-car absolute bottom-[5px] left-0 w-[44px] h-[22px] pointer-events-none"
+            data-road-car
+            aria-hidden="true"
+          >
+            <!-- Subtle headlight beam -->
+            <svg viewBox="0 0 56 26" class="w-full h-full overflow-visible" fill="none">
+              <polygon points="44,13 56,8 56,19" fill="url(#pasHeadlight)" />
+              <defs>
+                <linearGradient id="pasHeadlight" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#FDE68A" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Car chassis / coupe body -->
+              <path
+                d="M4 17 L4 13 Q4 11 7 10.5 L12 10 L17 4.5 Q18.5 3.2 21 3.2 L30.5 3.2 Q33.2 3.2 35 5.2 L39 10 L43 10.8 Q45.2 11.4 45.2 13.5 L45.2 17 Z"
+                fill="#17191C"
+                stroke="#000000"
+                stroke-width="1"
+              />
+              <!-- Heritage gold racing accent stripe -->
+              <path d="M5 13.5 L44.2 13.5" stroke="#C5A059" stroke-width="1.6" />
+              <!-- Windows -->
+              <path d="M18.5 5.2 L23.5 5.2 L23.5 9.8 L14.5 9.8 Z" fill="#E2E8F0" />
+              <path d="M25 5.2 L30.2 5.2 Q32.2 5.2 33.4 6.6 L36 9.8 L25 9.8 Z" fill="#E2E8F0" />
+              <!-- Taillight (Precision Red) & Headlight -->
+              <rect x="3.4" y="11.6" width="2.2" height="2.4" rx="0.6" fill="#EF4444" />
+              <rect x="43" y="11.6" width="2.2" height="2" rx="0.6" fill="#FEF08A" />
+              <!-- Rear & Front spinning wheels -->
+              <g data-road-wheel style="transform-box: view-box; transform-origin: 12.5px 18px;">
+                <circle cx="12.5" cy="18" r="4.4" fill="#0F1012" stroke="#FFFFFF" stroke-width="0.7" />
+                <circle cx="12.5" cy="18" r="2.2" fill="#C5A059" />
+                <line x1="12.5" y1="15.9" x2="12.5" y2="20.1" stroke="#17191C" stroke-width="0.9" />
+                <line x1="10.4" y1="18" x2="14.6" y2="18" stroke="#17191C" stroke-width="0.9" />
+              </g>
+              <g data-road-wheel style="transform-box: view-box; transform-origin: 36px 18px;">
+                <circle cx="36" cy="18" r="4.4" fill="#0F1012" stroke="#FFFFFF" stroke-width="0.7" />
+                <circle cx="36" cy="18" r="2.2" fill="#C5A059" />
+                <line x1="36" y1="15.9" x2="36" y2="20.1" stroke="#17191C" stroke-width="0.9" />
+                <line x1="33.9" y1="18" x2="38.1" y2="18" stroke="#17191C" stroke-width="0.9" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Transparent accessible range overlay so clicking/dragging/arrow-scrubbing drives the car -->
           <input
             type="range"
             min="0"
@@ -182,8 +380,8 @@ const itemsJson = JSON.stringify(galleryData);
             step="0.01"
             value="0"
             data-ribbon-scrubber
-            aria-label="Scrub through photo ribbon"
-            class="ribbon-scrubber w-full"
+            aria-label="Drive along the road to scrub through photo ribbon"
+            class="ribbon-road-input absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
           />
         </div>
       </div>
@@ -193,43 +391,65 @@ const itemsJson = JSON.stringify(galleryData);
     <p class="sr-only" role="status" aria-live="polite" data-ribbon-status></p>
   </section>
 
-  <!-- Grid View Panel (Shares Same Category Filters) -->
-  <div data-view-panel="grid" class="hidden container-custom pt-2">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8" data-grid-container>
-      {galleryData.map((item) => (
+  <!-- Grid View Panel (Shares Same Category Filters — Archival Hanging Prints UI) -->
+  <div data-view-panel="grid" class="hidden relative z-10 container-custom pt-4 sm:pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 sm:gap-x-8 gap-y-12 sm:gap-y-16 items-start" data-grid-container>
+      {galleryData.map((item, idx) => (
         <figure
-          class="ribbon-grid-item card-dark overflow-hidden flex flex-col group transition-all duration-300"
+          class="ribbon-grid-item gal-grid-hanger group relative flex flex-col items-center pt-5 sm:pt-6"
+          style={`--hg-angle: ${gridAngles[idx % gridAngles.length]}deg; --hg-drop: ${gridDrops[idx % gridDrops.length]}px;`}
           data-category={item.category}
           data-id={item.id}
         >
+          <!-- Continuous Row Hanging Wire Segment -->
+          <span class="gal-row-wire hidden sm:block pointer-events-none" aria-hidden="true"></span>
+
+          <!-- Vertical Drop Cord & Brass Bulldog Clip -->
+          <div class="gal-grid-clip hidden sm:flex flex-col items-center pointer-events-none" aria-hidden="true">
+            <span class="gal-grid-drop-line"></span>
+            <span class="gal-grid-bulldog">
+              <span class="gal-grid-clip-ring"></span>
+              <span class="gal-grid-clip-jaw"></span>
+            </span>
+          </div>
+
+          <!-- Cotton-Rag Museum Mat Print Frame -->
           <button
             type="button"
             data-grid-open={item.id}
-            class="relative w-full aspect-[16/10] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-heritage-gold"
             aria-label={`Enlarge ${item.title}`}
+            class="gal-grid-frame w-full text-left bg-[#FDFBF7] border-2 border-[#1E1914] p-2.5 sm:p-3 pb-4 sm:pb-5 rounded-[3px] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7D36]"
           >
-            {item.image ? (
-              <img
-                src={item.image}
-                alt={item.alt}
-                width="600"
-                height="375"
-                loading="lazy"
-                class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2.5' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
-              />
-            ) : (
-              <PhotoPlaceholder />
-            )}
-          </button>
+            <div class="relative w-full aspect-[4/3] bg-[#EAE3D5] border border-[#1E1914]/25 overflow-hidden flex items-center justify-center">
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  class={`gal-grid-photo w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2 bg-white' : 'object-cover'}`}
+                />
+              ) : (
+                <PhotoPlaceholder />
+              )}
+              <div class="gal-grid-vignette pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            </div>
 
-          <figcaption class="p-4 sm:p-5 flex flex-col flex-grow">
-            <h3 class="text-base sm:text-lg font-heading font-bold text-slate-900 group-hover:text-heritage-dark transition-colors">
-              {item.title}
-            </h3>
-            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
-              {item.caption}
-            </p>
-          </figcaption>
+            <figcaption class="pt-3.5 sm:pt-4 px-0.5 space-y-1">
+              <h3 class="gal-grid-serif italic font-semibold text-sm sm:text-[15px] text-[#1E1914] leading-snug line-clamp-2 min-h-[2.45rem]">
+                {item.title}
+              </h3>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="gal-grid-mono text-[10px] tracking-[0.08em] uppercase text-[#7A5E2B] truncate">
+                  {item.categoryLabel}
+                </span>
+                <span class="gal-grid-inspect gal-grid-mono text-[9px] uppercase tracking-[0.14em] text-[#1E1914]/70 shrink-0">
+                  Inspect &rarr;
+                </span>
+              </div>
+            </figcaption>
+          </button>
         </figure>
       ))}
     </div>
@@ -337,40 +557,315 @@ const itemsJson = JSON.stringify(galleryData);
     display: none;
   }
 
-  /* Scrubber bar styled to match light card-grey theme */
-  .ribbon-scrubber {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 6px;
-    background: #CBD5E1;
-    border: 1px solid #17191C;
-    border-radius: 2px;
-    outline-offset: 4px;
-    cursor: pointer;
+  /* Open Road & Driving Car Scrubber (no enclosing card border/box) */
+  .ribbon-road-scrubber {
+    background: transparent;
   }
 
-  .ribbon-scrubber::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 3px;
-    background: #C5A059;
-    border: 2px solid #000000;
-    cursor: pointer;
+  .road-grass-verge {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #537D46 0px,
+        #537D46 7px,
+        #689359 7px,
+        #689359 13px,
+        #476E3B 13px,
+        #476E3B 20px
+      );
+    border-top: 1px solid #3A5E31;
   }
 
-  .ribbon-scrubber::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 3px;
-    background: #C5A059;
-    border: 2px solid #000000;
-    cursor: pointer;
+  .road-lane-dashes {
+    background-image: repeating-linear-gradient(
+      90deg,
+      #C5A059 0px,
+      #C5A059 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    opacity: 0.9;
+  }
+
+  .road-car {
+    will-change: left, opacity;
+  }
+
+  .road-car.is-respawning {
+    animation: pas-car-respawn 280ms ease-out;
+  }
+
+  @keyframes pas-car-respawn {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .ribbon-road-scrubber:has(.ribbon-road-input:focus-visible) {
+    outline: 2px solid #C5A059;
+    outline-offset: -2px;
   }
 
   .ribbon-dialog::backdrop {
     background: rgba(15, 16, 18, 0.75);
+  }
+
+  /* Custom Styled Archive Album Dropdown */
+  .album-trigger[aria-expanded="true"] .album-chevron {
+    transform: rotate(180deg);
+  }
+
+  .album-trigger[aria-expanded="true"] {
+    box-shadow: 0 0 0 2px #C5A059;
+  }
+
+  .album-menu {
+    transform-origin: top center;
+    background-color: #FFFFFF;
+    animation: pas-album-open 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .album-list-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #C5A059 transparent;
+  }
+
+  .album-list-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .album-list-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .album-list-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(197, 160, 89, 0.7);
+    border-radius: 9999px;
+  }
+
+  .album-list-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #C5A059;
+  }
+
+  @keyframes pas-album-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .album-option {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border-left: 3px solid transparent;
+  }
+
+  .album-option:hover {
+    background-color: #FEF3C7;
+    color: #0F172A;
+    border-left-color: #C5A059;
+  }
+
+  .album-option-check {
+    opacity: 0;
+    color: #D4AF37;
+  }
+
+  .album-option.is-selected {
+    background-color: #17191C;
+    color: #FFFFFF;
+    border-left-color: #D4AF37;
+  }
+
+  .album-option.is-selected:hover {
+    background-color: #24282D;
+    color: #FFFFFF;
+  }
+
+  .album-option.is-selected .album-option-check {
+    opacity: 1;
+  }
+
+  /* Archival Hanging Print Grid View (matching homepage GalleryArchiveWall) */
+  .gal-grid-serif {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  .gal-grid-mono {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  }
+
+  .gal-grid-hanger {
+    position: relative;
+  }
+
+  .gal-grid-hanger:hover,
+  .gal-grid-hanger:focus-within {
+    z-index: 20;
+  }
+
+  .gal-row-wire {
+    position: absolute;
+    top: 10px;
+    left: -17px;
+    right: -17px;
+    height: 2px;
+    background: linear-gradient(90deg, #2E2419 0%, #6B5738 25%, #2E2419 50%, #6B5738 75%, #2E2419 100%);
+    box-shadow: 0 3px 4px rgba(30, 25, 20, 0.16);
+    z-index: 1;
+  }
+
+  .gal-grid-clip {
+    position: relative;
+    z-index: 12;
+    margin-top: -14px;
+    margin-bottom: -10px;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gal-grid-drop-line {
+    width: 1.5px;
+    height: calc(16px + var(--hg-drop, 0px));
+    background: #3E3326;
+    box-shadow: 1px 0 2px rgba(0, 0, 0, 0.16);
+    transform-origin: top center;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gal-grid-bulldog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gal-grid-clip-ring {
+    width: 14px;
+    height: 11px;
+    border: 2px solid #8E6D32;
+    border-bottom: none;
+    border-radius: 7px 7px 0 0;
+    background: transparent;
+    transform-origin: bottom center;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
+  }
+
+  .gal-grid-clip-jaw {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1.5px solid #1E1914;
+    background: linear-gradient(180deg, #E6C987 0%, #C5A059 48%, #7F6029 100%);
+    box-shadow: 0 3px 5px rgba(20, 15, 10, 0.35);
+    transform-origin: top center;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, filter 320ms ease;
+  }
+
+  .gal-grid-hanger:hover .gal-grid-drop-line,
+  .gal-grid-hanger:focus-within .gal-grid-drop-line {
+    transform: scaleY(0.58);
+  }
+
+  .gal-grid-hanger:hover .gal-grid-bulldog,
+  .gal-grid-hanger:focus-within .gal-grid-bulldog {
+    transform: translateY(-7px);
+  }
+
+  .gal-grid-hanger:hover .gal-grid-clip-ring,
+  .gal-grid-hanger:focus-within .gal-grid-clip-ring {
+    border-color: #C5A059;
+    transform: translateY(-1px) scaleY(1.18) rotate(-5deg);
+  }
+
+  .gal-grid-hanger:hover .gal-grid-clip-jaw,
+  .gal-grid-hanger:focus-within .gal-grid-clip-jaw {
+    filter: brightness(1.14);
+    transform: scaleX(1.07) scaleY(0.9);
+    box-shadow: 0 6px 10px rgba(20, 15, 10, 0.42);
+  }
+
+  .gal-grid-frame {
+    position: relative;
+    z-index: 10;
+    box-shadow:
+      0 14px 26px -10px rgba(30, 22, 14, 0.32),
+      0 4px 8px -2px rgba(30, 22, 14, 0.14);
+    transform: rotate(0deg);
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 640px) {
+    .gal-grid-frame {
+      transform: rotate(var(--hg-angle, 0deg));
+      transform-origin: 50% 4px;
+    }
+  }
+
+  .gal-grid-hanger:hover .gal-grid-frame,
+  .gal-grid-frame:focus-visible {
+    transform: rotate(0deg) translateY(-6px) scale(1.028);
+    box-shadow:
+      0 24px 36px -12px rgba(30, 22, 14, 0.42),
+      0 6px 12px -4px rgba(30, 22, 14, 0.18);
+  }
+
+  .gal-grid-photo {
+    filter: sepia(0.22) contrast(1.04) brightness(0.97);
+    transition:
+      filter 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gal-grid-hanger:hover .gal-grid-photo,
+  .gal-grid-frame:focus-visible .gal-grid-photo {
+    filter: sepia(0) contrast(1.02) brightness(1);
+    transform: scale(1.05);
+  }
+
+  .gal-grid-vignette {
+    box-shadow: inset 0 0 24px rgba(38, 28, 16, 0.2);
+  }
+
+  .gal-grid-inspect {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+
+  .gal-grid-hanger:hover .gal-grid-inspect,
+  .gal-grid-frame:focus-visible .gal-grid-inspect {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gal-grid-clip,
+    .gal-grid-drop-line,
+    .gal-grid-bulldog,
+    .gal-grid-clip-ring,
+    .gal-grid-clip-jaw,
+    .gal-grid-frame,
+    .gal-grid-photo,
+    .gal-grid-inspect {
+      transition: none;
+    }
+    .gal-grid-photo {
+      filter: none;
+    }
   }
 </style>
 
@@ -455,7 +950,11 @@ const itemsJson = JSON.stringify(galleryData);
     const rawJson = root.querySelector<HTMLScriptElement>('[data-ribbon-items]')?.textContent || '[]';
     const allItems: RibbonItem[] = JSON.parse(rawJson);
 
-    const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.ribbon-filter-btn'));
+    const albumDropdown = root.querySelector<HTMLElement>('[data-album-dropdown]');
+    const albumTrigger = root.querySelector<HTMLButtonElement>('[data-album-trigger]');
+    const albumMenu = root.querySelector<HTMLElement>('[data-album-menu]');
+    const albumLabelEl = root.querySelector<HTMLElement>('[data-album-label]');
+    const albumOptions = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-album-option]'));
     const viewBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.ribbon-view-btn'));
     const runway = root.querySelector<HTMLElement>('[data-ribbon-runway]');
     const gridPanel = root.querySelector<HTMLElement>('[data-view-panel="grid"]');
@@ -471,13 +970,12 @@ const itemsJson = JSON.stringify(galleryData);
     };
     syncStickyOffset();
     window.addEventListener('resize', syncStickyOffset);
-    const guideSvg = root.querySelector<SVGSVGElement>('[data-ribbon-svg]');
-    const guideThread = root.querySelector<SVGPolylineElement>('[data-ribbon-thread]');
     const allCards = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ribbon-card]'));
 
-    const autoplayBtn = root.querySelector<HTMLButtonElement>('[data-ribbon-autoplay]');
-    const expandBtn = root.querySelector<HTMLButtonElement>('[data-ribbon-expand]');
     const scrubber = root.querySelector<HTMLInputElement>('[data-ribbon-scrubber]');
+    const roadCar = root.querySelector<HTMLElement>('[data-road-car]');
+    const roadFill = root.querySelector<HTMLElement>('[data-road-fill]');
+    const roadWheels = Array.from(root.querySelectorAll<SVGGElement>('[data-road-wheel]'));
     const statusEl = root.querySelector<HTMLElement>('[data-ribbon-status]');
 
     const activeCategoryEl = root.querySelector<HTMLElement>('[data-active-category]');
@@ -508,10 +1006,10 @@ const itemsJson = JSON.stringify(galleryData);
     // Continuous drift offset + scroll/drag offset (measured in card indices)
     let driftPhase = 0;
     let manualOffset = 0;
-    let autoPlay = !prefersReducedMotion; // ALWAYS ON by default (honors reduced motion)
+    const autoPlay = !prefersReducedMotion; // Locked permanently ON (honors reduced motion)
     let lastScrollOffset = 0;
     let lastReportedIdx = -1;
-    let activeIdx = 0;
+    let lastCarProgress = 0;
     let lightboxIndex = 0;
 
     let isDragging = false;
@@ -521,29 +1019,8 @@ const itemsJson = JSON.stringify(galleryData);
     let dragStartManual = 0;
 
     let lastTime = 0;
-    let cachedW = 0;
-    let cachedH = 0;
 
     const mod = (n: number, m: number) => ((n % m) + m) % m;
-
-    const updateAutoplayButton = () => {
-      if (!autoplayBtn) return;
-      autoplayBtn.textContent = autoPlay ? 'Pause Drift' : 'Auto-Drift';
-    };
-
-    const drawGuideThread = (w: number, h: number, points: Vec3[]) => {
-      if (!guideSvg || !guideThread) return;
-      guideSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      const pts: string[] = [];
-      const steps = 110;
-      for (let i = 0; i <= steps; i++) {
-        const p = sampleSpline(points, i / steps);
-        const px = w * 0.5 + p.x * w;
-        const py = h * 0.5 + p.y * h;
-        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-      }
-      guideThread.setAttribute('points', pts.join(' '));
-    };
 
     const updateActiveMeta = (idx: number) => {
       const len = visibleItems.length;
@@ -551,7 +1028,6 @@ const itemsJson = JSON.stringify(galleryData);
       const safeIdx = mod(idx, len);
       if (safeIdx === lastReportedIdx) return;
       lastReportedIdx = safeIdx;
-      activeIdx = safeIdx;
 
       const item = visibleItems[safeIdx];
       if (!item) return;
@@ -584,12 +1060,6 @@ const itemsJson = JSON.stringify(galleryData);
         const points = isMobile ? MOBILE_POINTS : DESKTOP_POINTS;
         const focusT = isMobile ? FOCUS_T_MOBILE : FOCUS_T_DESKTOP;
 
-        if (w !== cachedW || h !== cachedH) {
-          cachedW = w;
-          cachedH = h;
-          drawGuideThread(w, h, points);
-        }
-
         // Advance continuous ambient drift smoothly whenever active and not dragging/in lightbox
         if (autoPlay && !isDragging && !dialog?.open && visibleCards.length > 1) {
           driftPhase += dt * 0.28;
@@ -601,6 +1071,30 @@ const itemsJson = JSON.stringify(galleryData);
 
         const totalOffset = driftPhase + manualOffset + lastScrollOffset;
         const len = visibleCards.length;
+
+        // Drive the road car continuously across 0% -> 100%, respawning cleanly back to start when the ribbon loops
+        const carProgress = len <= 1 ? 0 : mod(totalOffset + focusT * len, len) / len;
+        if (roadCar) {
+          const respawned = carProgress < lastCarProgress - 0.5;
+          if (respawned) {
+            roadCar.classList.remove('is-respawning');
+            void roadCar.offsetWidth;
+            roadCar.classList.add('is-respawning');
+          }
+          const pct = (carProgress * 100).toFixed(2);
+          const carOffsetPx = (carProgress * 44).toFixed(1);
+          roadCar.style.left = `calc(${pct}% - ${carOffsetPx}px)`;
+        }
+        if (roadFill) {
+          roadFill.style.width = `${(carProgress * 100).toFixed(2)}%`;
+        }
+        if (!prefersReducedMotion && roadWheels.length) {
+          const deg = ((totalOffset * 280) % 360).toFixed(1);
+          for (const wheel of roadWheels) {
+            wheel.style.transform = `rotate(${deg}deg)`;
+          }
+        }
+        lastCarProgress = carProgress;
 
         // +30% larger focal photo size, constrained by both width and height so all edges stay cleanly inside the frame
         const baseW = isMobile
@@ -664,14 +1158,20 @@ const itemsJson = JSON.stringify(galleryData);
       requestAnimationFrame(renderFrame);
     };
 
+    const setAlbumMenuOpen = (open: boolean) => {
+      if (!albumTrigger || !albumMenu) return;
+      albumTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      albumMenu.classList.toggle('hidden', !open);
+    };
+
     const applyFilter = (filter: string) => {
-      filterBtns.forEach((btn) => {
-        const selected = btn.dataset.filter === filter;
-        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
-        btn.classList.toggle('bg-heritage-gold', selected);
-        btn.classList.toggle('text-charcoal-950', selected);
-        btn.classList.toggle('bg-white', !selected);
-        btn.classList.toggle('text-slate-700', !selected);
+      albumOptions.forEach((opt) => {
+        const selected = opt.dataset.albumOption === filter;
+        opt.setAttribute('aria-selected', selected ? 'true' : 'false');
+        opt.classList.toggle('is-selected', selected);
+        if (selected) {
+          if (albumLabelEl) albumLabelEl.textContent = opt.dataset.label || '';
+        }
       });
 
       visibleCards = [];
@@ -692,10 +1192,12 @@ const itemsJson = JSON.stringify(galleryData);
       });
 
       driftPhase = 0;
-      manualOffset = 0;
+      manualOffset = visibleCards.length > 1
+        ? -(visibleCards.length * (window.innerWidth < 640 ? FOCUS_T_MOBILE : FOCUS_T_DESKTOP))
+        : 0;
       lastScrollOffset = 0;
       lastReportedIdx = -1;
-      activeIdx = 0;
+      lastCarProgress = 0;
       updateActiveMeta(0);
     };
 
@@ -712,11 +1214,6 @@ const itemsJson = JSON.stringify(galleryData);
 
       runway?.classList.toggle('hidden', view !== 'ribbon');
       gridPanel?.classList.toggle('hidden', view !== 'grid');
-
-      if (view === 'ribbon') {
-        cachedW = 0;
-        cachedH = 0;
-      }
     };
 
     const renderLightbox = () => {
@@ -755,20 +1252,53 @@ const itemsJson = JSON.stringify(galleryData);
     };
 
     // --- Event Listeners ---
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
+    albumTrigger?.addEventListener('click', () => {
+      const isOpen = albumTrigger.getAttribute('aria-expanded') === 'true';
+      setAlbumMenuOpen(!isOpen);
+    });
+
+    albumOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        applyFilter(opt.dataset.albumOption || 'all');
+        setAlbumMenuOpen(false);
+        albumTrigger?.focus({ preventScroll: true });
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!albumDropdown || !albumMenu || albumMenu.classList.contains('hidden')) return;
+      if (!albumDropdown.contains(e.target as Node)) {
+        setAlbumMenuOpen(false);
+      }
+    });
+
+    albumDropdown?.addEventListener('keydown', (e) => {
+      const isOpen = albumTrigger?.getAttribute('aria-expanded') === 'true';
+      if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        setAlbumMenuOpen(false);
+        albumTrigger?.focus({ preventScroll: true });
+        return;
+      }
+      if (!isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        setAlbumMenuOpen(true);
+        const current = albumOptions.find((o) => o.classList.contains('is-selected')) || albumOptions[0];
+        current?.focus();
+        return;
+      }
+      if (isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        const focusedIdx = albumOptions.indexOf(document.activeElement as HTMLButtonElement);
+        const delta = e.key === 'ArrowDown' ? 1 : -1;
+        const nextIdx = focusedIdx === -1 ? 0 : mod(focusedIdx + delta, albumOptions.length);
+        albumOptions[nextIdx]?.focus();
+      }
     });
 
     viewBtns.forEach((btn) => {
       btn.addEventListener('click', () => setView(btn.dataset.viewBtn === 'grid' ? 'grid' : 'ribbon'));
     });
-
-    autoplayBtn?.addEventListener('click', () => {
-      autoPlay = !autoPlay;
-      updateAutoplayButton();
-    });
-
-    expandBtn?.addEventListener('click', () => openLightbox(activeIdx));
 
     scrubber?.addEventListener('input', () => {
       const len = visibleCards.length;
@@ -876,7 +1406,6 @@ const itemsJson = JSON.stringify(galleryData);
     });
 
     // Initialize
-    updateAutoplayButton();
     applyFilter('all');
     requestAnimationFrame(renderFrame);
   }

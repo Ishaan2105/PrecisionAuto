@@ -1,0 +1,635 @@
+---
+import { servicesData } from '../data/services';
+import { siteConfig } from '../config/site';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
+
+const groupMap: Record<string, { key: string; shortLabel: string; tag: string }> = {
+  'car-servicing': { key: 'mechanical', shortLabel: 'Car Servicing', tag: 'Mechanical' },
+  'car-inspection': { key: 'mechanical', shortLabel: 'Inspection Report', tag: '1969 USP' },
+  'car-washing': { key: 'care', shortLabel: 'Wash & Underchassis', tag: 'Wash Bay' },
+  'wheel-alignment': { key: 'wheels', shortLabel: 'Wheel Alignment', tag: 'Geometry' },
+  'wheel-balancing': { key: 'wheels', shortLabel: 'Wheel Balancing', tag: 'Rotation' },
+  'tyre-sales': { key: 'wheels', shortLabel: 'Tyres & Fitment', tag: 'Dealership' },
+  'car-detailing': { key: 'care', shortLabel: 'Detailing & Care', tag: 'Interior' },
+};
+
+const enriched = servicesData.map((srv) => {
+  const meta = groupMap[srv.id] || { key: 'mechanical', shortLabel: srv.title, tag: 'Service' };
+  return {
+    ...srv,
+    groupKey: meta.key,
+    shortLabel: meta.shortLabel,
+    tag: meta.tag,
+  };
+});
+
+const initial = enriched[0];
+const servicesJson = JSON.stringify(enriched);
+---
+
+<section
+  class="srv-board-section relative overflow-x-clip py-12 sm:py-20 lg:py-24"
+  aria-labelledby="services-overview-heading"
+  data-services-board
+>
+  <!-- Tactile Brushed-Steel Concrete Workshop Backdrop (distinct from film, showroom grid & dark blueprint) -->
+  <div class="srv-brushed-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="srv-corner-hatch srv-hatch-left pointer-events-none hidden lg:block" aria-hidden="true"></div>
+  <div class="srv-corner-hatch srv-hatch-right pointer-events-none hidden lg:block" aria-hidden="true"></div>
+
+  <div class="container-custom relative z-10">
+    <!-- Section Heading -->
+    <div class="mb-7 sm:mb-10 max-w-2xl">
+      <h2
+        id="services-overview-heading"
+        class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-slate-900"
+      >
+        Our Automotive Services
+      </h2>
+      <p class="mt-2.5 text-xs sm:text-base text-slate-700 leading-relaxed">
+        Select any job card below to inspect our workshop checkpoints or view full service specifications.
+      </p>
+    </div>
+
+    <!-- Split Workshop Job-Card Board -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-stretch">
+
+      <!-- LEFT: Stamped Job-Card Index Tabs (lg:col-span-5) -->
+      <div
+        class="lg:col-span-5 flex flex-row lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 scrollbar-none"
+        role="tablist"
+        aria-label="Workshop service job cards"
+        data-srv-tabs
+      >
+        {enriched.map((srv, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`srv-tab-${srv.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls="srv-active-sheet"
+            data-srv-tab
+            data-srv-index={idx}
+            data-srv-group={srv.groupKey}
+            class={`srv-job-tab relative text-left shrink-0 w-[230px] sm:w-[250px] lg:w-full rounded-lg border-2 border-black px-3.5 py-3 flex items-center gap-3 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${
+              idx === 0 ? 'is-active' : ''
+            }`}
+          >
+            <!-- Left Brass Index Bar -->
+            <span class="srv-tab-bar absolute left-0 top-0 bottom-0 w-1.5 rounded-l-md" aria-hidden="true"></span>
+
+            <!-- Bespoke Mechanical Icon Chip -->
+            <span class="srv-tab-icon w-9 h-9 rounded-md border-2 border-black flex items-center justify-center shrink-0">
+              {srv.icon === 'Wrench' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              )}
+              {srv.icon === 'ClipboardCheck' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="2" width="8" height="4" rx="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <path d="m9 14 2 2 4-4" />
+                </svg>
+              )}
+              {srv.icon === 'Shield' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              )}
+              {srv.icon === 'Compass' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              )}
+              {srv.icon === 'Disc' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+                </svg>
+              )}
+              {srv.icon === 'CircleDot' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1.5" />
+                </svg>
+              )}
+              {srv.icon === 'Sparkles' && (
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                  <path d="M19 3v4M17 5h4" />
+                </svg>
+              )}
+            </span>
+
+            <span class="min-w-0 flex-grow">
+              <span class="flex items-center gap-2 text-[9px] font-mono uppercase tracking-[0.16em] srv-tab-code">
+                <span class={srv.isUSP ? 'text-[#9E7D36] font-bold srv-usp-txt' : ''}>{srv.tag}</span>
+              </span>
+              <span class="block text-xs sm:text-[13px] font-heading font-black text-slate-900 truncate mt-0.5 srv-tab-title">
+                {srv.shortLabel}
+              </span>
+            </span>
+
+            <span aria-hidden="true" class="srv-tab-arrow text-xs font-black shrink-0 transition-transform">&rarr;</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- RIGHT: Live Workshop Inspection Clipboard Sheet (lg:col-span-7) -->
+      <div class="lg:col-span-7 flex flex-col">
+        <div
+          id="srv-active-sheet"
+          role="tabpanel"
+          aria-labelledby={`srv-tab-${initial.id}`}
+          data-srv-sheet
+          class="srv-clipboard relative rounded-xl border-2 border-black bg-[#FAF9F5] shadow-[6px_6px_0_#17191C] overflow-hidden flex flex-col flex-grow"
+        >
+          <!-- Metallic Clipboard Top Clasp Strip -->
+          <div class="px-4 sm:px-6 py-2.5 bg-[#17191C] text-slate-100 border-b-2 border-black flex items-center justify-end gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] text-slate-400 tabular-nums mr-1" data-srv-counter>
+                01 / 0{enriched.length}
+              </span>
+              <button
+                type="button"
+                data-srv-prev
+                aria-label="Previous service job card"
+                class="w-7 h-7 rounded border border-white/25 bg-white/5 hover:bg-[#C5A059] hover:text-[#0F1012] hover:border-[#C5A059] text-white flex items-center justify-center transition-colors cursor-pointer text-xs"
+              >
+                &larr;
+              </button>
+              <button
+                type="button"
+                data-srv-next
+                aria-label="Next service job card"
+                class="w-7 h-7 rounded border border-white/25 bg-white/5 hover:bg-[#C5A059] hover:text-[#0F1012] hover:border-[#C5A059] text-white flex items-center justify-center transition-colors cursor-pointer text-xs"
+              >
+                &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Sheet Body (smoothly fades/slides when switching job cards) -->
+          <div class="p-4 sm:p-6 flex flex-col flex-grow gap-4 sm:gap-5 srv-sheet-inner" data-srv-sheet-body>
+            <!-- Top Row: Image Frame + Title / Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center">
+              <div class="sm:col-span-5 relative aspect-[16/10] rounded-lg overflow-hidden border-2 border-black bg-white">
+                <img
+                  data-srv-img
+                  src={initial.image || ''}
+                  alt={initial.title}
+                  width="500"
+                  height="312"
+                  loading="lazy"
+                  class={`w-full h-full object-cover ${initial.image ? '' : 'hidden'}`}
+                />
+                <div data-srv-placeholder class={`w-full h-full ${initial.image ? 'hidden' : ''}`}>
+                  <PhotoPlaceholder />
+                </div>
+              </div>
+
+              <div class="sm:col-span-7 space-y-2">
+                <h3 class="text-lg sm:text-xl lg:text-2xl font-heading font-black text-slate-900 tracking-tight leading-snug" data-srv-title>
+                  {initial.title}
+                </h3>
+
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" data-srv-short>
+                  {initial.shortDescription}
+                </p>
+              </div>
+            </div>
+
+            <!-- Detailed Paragraph -->
+            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed border-l-4 border-[#C5A059] pl-3.5" data-srv-detail>
+              {initial.fullDescription[0]}
+            </p>
+
+            <!-- Auto-Checking Service Checkpoints -->
+            <div class="rounded-lg border-2 border-black bg-white p-3.5 sm:p-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-srv-checklist>
+                {initial.keyHighlights.map((item) => (
+                  <div class="srv-check-row flex items-start gap-2.5 p-2.5 rounded-md border border-slate-200 bg-[#FAF9F5]">
+                    <span class="srv-autobox mt-0.5 w-[18px] h-[18px] rounded-[4px] border-2 border-slate-400 bg-white flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg class="srv-check-svg w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="srv-check-path" d="M5 12.5 9.5 17 19 7.5" />
+                      </svg>
+                    </span>
+                    <span class="text-[11px] sm:text-xs font-medium text-slate-800 leading-snug srv-check-text">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Bottom Sheet Action Bar -->
+            <div class="mt-auto pt-3 border-t-2 border-black/15 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={`/services#${initial.id}`}
+                data-srv-link
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border-2 border-black bg-[#17191C] hover:bg-[#C5A059] text-white hover:text-[#0F1012] text-[11px] font-heading font-black uppercase tracking-wider transition-colors min-h-[40px]"
+              >
+                <span>Full Service Specs</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+
+              <a
+                href={`tel:${siteConfig.phoneRaw}`}
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border-2 border-black bg-heritage-gold hover:bg-heritage-light text-charcoal-950 text-[11px] font-heading font-black uppercase tracking-wider transition-colors min-h-[40px]"
+              >
+                <svg class="w-3.5 h-3.5 call-phone-ring shrink-0" viewBox="0 0 24 24" fill="#16A34A" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Call {siteConfig.phone}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom All-Services Link -->
+    <div class="mt-8 sm:mt-10 text-center">
+      <a
+        href="/services"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-[#17191C] hover:text-white border-2 border-black shadow-xs transition-colors min-h-[44px]"
+      >
+        <span>EXPLORE ALL 7 SERVICE SPECIFICATIONS</span>
+        <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <script type="application/json" data-srv-data set:html={servicesJson} />
+</section>
+
+<style>
+  /* Brushed-steel concrete workshop surface — unmistakably distinct from film, slate showroom & dark blueprint */
+  .srv-board-section {
+    background: linear-gradient(180deg, rgba(235, 234, 229, 0.72) 0%, rgba(226, 225, 220, 0.65) 50%, rgba(235, 234, 229, 0.72) 100%);
+  }
+
+  .srv-brushed-bg {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(23, 25, 28, 0.025) 0px,
+        rgba(23, 25, 28, 0.025) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      radial-gradient(ellipse 55% 45% at 15% 20%, rgba(197, 160, 89, 0.12), transparent 65%),
+      radial-gradient(ellipse 50% 45% at 85% 80%, rgba(23, 25, 28, 0.06), transparent 65%);
+  }
+
+  .srv-corner-hatch {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(23, 25, 28, 0.12) 0px,
+      rgba(23, 25, 28, 0.12) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+
+  .srv-hatch-left { left: 0; }
+  .srv-hatch-right { right: 0; }
+
+  /* Stamped Job-Card Index Tabs */
+  .srv-job-tab {
+    background-color: #FFFFFF;
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+  }
+
+  .srv-tab-bar {
+    background-color: #CBD5E1;
+    transition: background-color 180ms ease;
+  }
+
+  .srv-tab-icon {
+    background-color: #F3F4F6;
+    color: #17191C;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .srv-tab-code {
+    color: #64748B;
+  }
+
+  .srv-tab-arrow {
+    color: #94A3B8;
+  }
+
+  .srv-job-tab:hover:not(.is-active) {
+    transform: translateX(3px);
+    background-color: #FAF9F5;
+  }
+
+  .srv-job-tab:hover:not(.is-active) .srv-tab-bar {
+    background-color: #C5A059;
+  }
+
+  .srv-job-tab.is-active {
+    background-color: #17191C;
+    box-shadow: 4px 4px 0 #C5A059;
+    transform: translateX(0);
+  }
+
+  @media (min-width: 1024px) {
+    .srv-job-tab.is-active {
+      transform: translateX(6px);
+    }
+  }
+
+  .srv-job-tab.is-active .srv-tab-bar {
+    background-color: #C5A059;
+  }
+
+  .srv-job-tab.is-active .srv-tab-icon {
+    background-color: #C5A059;
+    color: #0F1012;
+  }
+
+  .srv-job-tab.is-active .srv-tab-code {
+    color: #CBD5E1;
+  }
+
+  .srv-job-tab.is-active .srv-usp-txt {
+    color: #F3DA9C;
+  }
+
+  .srv-job-tab.is-active .srv-tab-title {
+    color: #FFFFFF;
+  }
+
+  .srv-job-tab.is-active .srv-tab-arrow {
+    color: #D4AF37;
+    transform: translateX(3px);
+  }
+
+  .srv-job-tab.is-filtered-out {
+    display: none;
+  }
+
+  /* Inspection Clipboard Sheet */
+  .srv-clipboard {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(250, 249, 245, 0.9) 100%);
+  }
+
+  .srv-sheet-inner.is-switching {
+    animation: srv-card-swap 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes srv-card-swap {
+    from { opacity: 0.2; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Auto-Checking Service Checkpoints (non-interactive; checks itself in sequence on scroll/tab switch) */
+  .srv-check-row {
+    transition: background-color 280ms ease, border-color 280ms ease;
+  }
+
+  .srv-autobox {
+    transition: background-color 260ms ease, border-color 260ms ease;
+  }
+
+  .srv-check-path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 320ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  .srv-check-row.is-checked {
+    background-color: #F0FDF4;
+    border-color: #16A34A;
+  }
+
+  .srv-check-row.is-checked .srv-autobox {
+    background-color: #16A34A;
+    border-color: #15803D;
+    animation: srv-box-pop 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .srv-check-row.is-checked .srv-check-path {
+    stroke-dashoffset: 0;
+  }
+
+  .srv-check-row.is-checked .srv-check-text {
+    color: #14532D;
+    font-weight: 600;
+  }
+
+  @keyframes srv-box-pop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .srv-job-tab,
+    .srv-sheet-inner.is-switching,
+    .srv-check-row,
+    .srv-autobox,
+    .srv-check-path {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  interface ServiceRecord {
+    id: string;
+    tag: string;
+    groupKey: string;
+    title: string;
+    shortLabel: string;
+    shortDescription: string;
+    fullDescription: string[];
+    keyHighlights: string[];
+    image?: string;
+    isUSP?: boolean;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-services-board]');
+  const dataEl = root?.querySelector<HTMLScriptElement>('[data-srv-data]');
+  if (root && dataEl) {
+    const services: ServiceRecord[] = JSON.parse(dataEl.textContent || '[]');
+    const tabBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-srv-tab]'));
+    const sheet = root.querySelector<HTMLElement>('[data-srv-sheet]');
+    const sheetBody = root.querySelector<HTMLElement>('[data-srv-sheet-body]');
+    const counterEl = root.querySelector<HTMLElement>('[data-srv-counter]');
+    const titleEl = root.querySelector<HTMLElement>('[data-srv-title]');
+    const shortEl = root.querySelector<HTMLElement>('[data-srv-short]');
+    const detailEl = root.querySelector<HTMLElement>('[data-srv-detail]');
+    const imgEl = root.querySelector<HTMLImageElement>('[data-srv-img]');
+    const placeholderEl = root.querySelector<HTMLElement>('[data-srv-placeholder]');
+    const checklistEl = root.querySelector<HTMLElement>('[data-srv-checklist]');
+    const linkEl = root.querySelector<HTMLAnchorElement>('[data-srv-link]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-srv-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-srv-next]');
+
+    let activeIdx = 0;
+    let visibleIndices = services.map((_, i) => i);
+    let checkTimers: number[] = [];
+    let isBoardInView = false;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const clearCheckTimers = () => {
+      checkTimers.forEach((id) => window.clearTimeout(id));
+      checkTimers = [];
+    };
+
+    const resetChecklistVisual = () => {
+      clearCheckTimers();
+      if (!checklistEl) return;
+      const rows = Array.from(checklistEl.querySelectorAll<HTMLElement>('.srv-check-row'));
+      rows.forEach((row) => row.classList.remove('is-checked'));
+    };
+
+    const playAutoChecklist = () => {
+      clearCheckTimers();
+      if (!checklistEl) return;
+      const rows = Array.from(checklistEl.querySelectorAll<HTMLElement>('.srv-check-row'));
+      if (prefersReduced) {
+        rows.forEach((row) => row.classList.add('is-checked'));
+        return;
+      }
+      rows.forEach((row) => row.classList.remove('is-checked'));
+      rows.forEach((row, idx) => {
+        const tId = window.setTimeout(() => {
+          row.classList.add('is-checked');
+        }, 260 + idx * 320);
+        checkTimers.push(tId);
+      });
+    };
+
+    const buildCheckRow = (text: string) => {
+      const row = document.createElement('div');
+      row.className = 'srv-check-row flex items-start gap-2.5 p-2.5 rounded-md border border-slate-200 bg-[#FAF9F5]';
+      const box = document.createElement('span');
+      box.className = 'srv-autobox mt-0.5 w-[18px] h-[18px] rounded-[4px] border-2 border-slate-400 bg-white flex items-center justify-center shrink-0';
+      box.setAttribute('aria-hidden', 'true');
+      box.innerHTML = '<svg class="srv-check-svg w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path class="srv-check-path" d="M5 12.5 9.5 17 19 7.5" /></svg>';
+      const span = document.createElement('span');
+      span.className = 'text-[11px] sm:text-xs font-medium text-slate-800 leading-snug srv-check-text';
+      span.textContent = text;
+      row.append(box, span);
+      return row;
+    };
+
+    const renderService = (idx: number, animate = true) => {
+      const srv = services[idx];
+      if (!srv) return;
+      activeIdx = idx;
+
+      tabBtns.forEach((tab) => {
+        const isCurrent = Number(tab.dataset.srvIndex) === idx;
+        tab.classList.toggle('is-active', isCurrent);
+        tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+
+      sheet?.setAttribute('aria-labelledby', `srv-tab-${srv.id}`);
+      if (counterEl) {
+        const pos = Math.max(1, visibleIndices.indexOf(idx) + 1);
+        counterEl.textContent = `${String(pos).padStart(2, '0')} / ${String(visibleIndices.length).padStart(2, '0')}`;
+      }
+      if (titleEl) titleEl.textContent = srv.title;
+      if (shortEl) shortEl.textContent = srv.shortDescription;
+      if (detailEl) detailEl.textContent = srv.fullDescription[0] || '';
+      if (linkEl) linkEl.href = `/services#${srv.id}`;
+
+      if (srv.image && imgEl) {
+        imgEl.src = srv.image;
+        imgEl.alt = srv.title;
+        imgEl.classList.remove('hidden');
+        placeholderEl?.classList.add('hidden');
+      } else {
+        imgEl?.classList.add('hidden');
+        placeholderEl?.classList.remove('hidden');
+      }
+
+      if (checklistEl) {
+        checklistEl.innerHTML = '';
+        srv.keyHighlights.forEach((item) => checklistEl.appendChild(buildCheckRow(item)));
+        if (isBoardInView || animate) {
+          playAutoChecklist();
+        } else {
+          resetChecklistVisual();
+        }
+      }
+
+      if (animate && sheetBody) {
+        sheetBody.classList.remove('is-switching');
+        void sheetBody.offsetWidth;
+        sheetBody.classList.add('is-switching');
+      }
+    };
+
+    const stepVisible = (delta: number) => {
+      if (visibleIndices.length === 0) return;
+      const pos = visibleIndices.indexOf(activeIdx);
+      const nextPos = ((pos < 0 ? 0 : pos) + delta + visibleIndices.length) % visibleIndices.length;
+      renderService(visibleIndices[nextPos], true);
+    };
+
+    tabBtns.forEach((tab) => {
+      const idx = Number(tab.dataset.srvIndex || 0);
+      tab.addEventListener('click', () => renderService(idx, true));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepVisible(1);
+          tabBtns[activeIdx]?.focus({ preventScroll: true });
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepVisible(-1);
+          tabBtns[activeIdx]?.focus({ preventScroll: true });
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => stepVisible(-1));
+    nextBtn?.addEventListener('click', () => stepVisible(1));
+
+    // Trigger sequential self-checking animation when scrolled into view (replays on re-entry)
+    if (prefersReduced || !('IntersectionObserver' in window) || !checklistEl) {
+      isBoardInView = true;
+      playAutoChecklist();
+    } else {
+      const checkObserver = new IntersectionObserver(
+        (entries) => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!isBoardInView) {
+                isBoardInView = true;
+                playAutoChecklist();
+              }
+            } else {
+              const rect = entry.target.getBoundingClientRect();
+              if (rect.top >= vh || rect.bottom <= 0) {
+                isBoardInView = false;
+                resetChecklistVisual();
+              }
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      checkObserver.observe(checklistEl);
+    }
+  }
+</script>

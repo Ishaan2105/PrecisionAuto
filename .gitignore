@@ -13,3 +13,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# raw source zip archives (extracted & optimized into src/data/articles.ts and public/images/articles/)
+articles/
+

@@ -2,20 +2,18 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import ServiceCard from '../components/ServiceCard.astro';
 import BrandCard from '../components/BrandCard.astro';
 import ProductCard from '../components/ProductCard.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import ServicesBayBoard from '../components/ServicesBayBoard.astro';
+import WorkshopBayConsole from '../components/WorkshopBayConsole.astro';
+import GalleryArchiveWall from '../components/GalleryArchiveWall.astro';
 import ContactDetails from '../components/ContactDetails.astro';
-import { servicesData } from '../data/services';
 import { brandsData } from '../data/brands';
 import { productsData } from '../data/products';
-import { workshopEquipment } from '../data/workshop';
-import { galleryData } from '../data/gallery';
 import { businessData } from '../data/business';
 
 const pageTitle = "Precision Auto Service";
-const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Serving the automotive industry since 1969. Comprehensive car servicing, complimentary inspection reports, Goodyear & Continental tyres, and IFTEX & ROGERAB distribution.";
+const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Serving the automotive industry since 1969. Comprehensive car servicing, inspection reports, Goodyear & Continental tyres, and IFTEX & ROGERAB distribution.";
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
@@ -23,7 +21,7 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
   <Hero />
 
   <!-- Heritage Section: Since 1969 & The Founder's Philosophy -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-transparent border-b border-slate-200/80" aria-labelledby="heritage-heading">
+  <section class="pt-6 pb-12 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 bg-transparent" aria-labelledby="heritage-heading">
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
         
@@ -86,11 +84,8 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
               </svg>
             </div>
             <div>
-              <span class="text-[10px] sm:text-[11px] font-heading font-bold text-heritage-dark uppercase tracking-wider block">
-                SIGNATURE USP INTRODUCED IN 1969
-              </span>
-              <h3 class="text-sm sm:text-base font-heading font-bold text-slate-900 mt-0.5">
-                Complimentary Vehicle Inspection Report with Every Car Wash
+              <h3 class="text-sm sm:text-base font-heading font-bold text-slate-900">
+                Vehicle Inspection Report with Every Car Wash
               </h3>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                 A distinctive tradition introduced by our founder that continues to be an integral part of our service philosophy today.
@@ -116,256 +111,1266 @@ const pageDescription = "Precision Auto Service in Kolhapur, Maharashtra. Servin
   </section>
 
   <!-- The Four Core Principles Section -->
-  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="principles-heading">
+  <section class="py-16 sm:py-20 bg-transparent" aria-labelledby="principles-heading">
     <div class="container-custom">
       <SectionHeading
         title="Our Four Core Principles"
         subtitle="Centred around the technical health and roadworthiness of your vehicle, not just its cosmetic shine."
       />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-8 sm:mt-12">
-        {businessData.fourPrinciples.map((principle) => (
-          <div class="card-dark p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <span class="text-2xl font-heading font-black text-heritage-dark/40">
-                0{principle.number}
-              </span>
-              <h3 class="text-base font-heading font-bold text-slate-900">
-                {principle.title}
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                {principle.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-8 sm:mt-12 items-stretch">
+        {businessData.fourPrinciples.map((principle, idx) => {
+          const vbX = idx * 330;
+          const bodyId = `pas-limo-body-${idx}`;
+          const glassId = `pas-limo-glass-${idx}`;
+          const headGlowId = `pas-limo-head-${idx}`;
+          const tailGlowId = `pas-limo-tail-${idx}`;
+          return (
+            <div class="card-dark relative p-5 sm:p-6 shadow-xs flex flex-col justify-between overflow-hidden group">
+              <!-- Seamless 4-Card Continuous Stretch Limousine Watermark Underlapping Text -->
+              <div
+                class="pointer-events-none select-none absolute inset-0 z-0 flex items-center overflow-hidden opacity-[0.17] group-hover:opacity-[0.26] transition-opacity duration-300"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox={`${vbX} 0 300 165`}
+                  class="w-full h-auto block"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <defs>
+                    <linearGradient id={bodyId} x1="0" y1="26" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#334155" />
+                      <stop offset="40%" stop-color="#17191C" />
+                      <stop offset="78%" stop-color="#0B0D0F" />
+                      <stop offset="100%" stop-color="#1E293B" />
+                    </linearGradient>
+                    <linearGradient id={glassId} x1="0" y1="34" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#64748B" />
+                      <stop offset="50%" stop-color="#334155" />
+                      <stop offset="100%" stop-color="#0F172A" />
+                    </linearGradient>
+                    <radialGradient id={headGlowId} cx="1244" cy="96" r="46" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#EAB308" stop-opacity="0.7" />
+                      <stop offset="100%" stop-color="#EAB308" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id={tailGlowId} cx="28" cy="88" r="34" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.6" />
+                      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
 
-  <!-- Services Overview Grid (7 Service Cards) -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-transparent border-b border-slate-200" aria-labelledby="services-overview-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Our Automotive Services"
-        subtitle="Comprehensive car servicing, underchassis cleaning, complimentary inspection reports, computerized wheel geometry, and authorised tyre fitment."
-      />
+                  <!-- Subtle Floating Ground Shadow -->
+                  <rect x="26" y="146" width="1226" height="10" rx="5" fill="#0F172A" opacity="0.32" />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mt-8 sm:mt-12">
-        {servicesData.map((service) => (
-          <ServiceCard service={service} />
-        ))}
-      </div>
+                  <!-- Subtle Headlight & Taillight Glows -->
+                  <polygon points="1250,86 1282,72 1282,118 1250,104" fill={`url(#${headGlowId})`} />
+                  <circle cx="28" cy="88" r="28" fill={`url(#${tailGlowId})`} />
 
-      <div class="mt-8 sm:mt-12 text-center">
-        <a
-          href="/services"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-slate-50 border border-slate-300 shadow-xs transition-colors min-h-[44px]"
-        >
-          <span>EXPLORE COMPLETE SERVICE SPECIFICATIONS</span>
-          <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
+                  <!-- Continuous Classic Stretch Limousine Silhouette (gap-compensated across 4 cards) -->
+                  <path
+                    d="M24,126 L18,114 Q18,84 36,76 L146,72 L208,28 L926,28 L1004,72 L1212,80 Q1244,82 1252,100 L1254,120 Q1254,128 1242,128 L1170,128 A34,34 0 0 0 1102,128 L182,128 A34,34 0 0 0 114,128 L36,128 Q26,128 24,126 Z"
+                    fill={`url(#${bodyId})`}
+                    stroke="#000000"
+                    stroke-width="2"
+                  />
 
-  <!-- Generational Reach: Vintage to Modern Electric Vehicles -->
-  <section class="py-12 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="vintage-to-ev-heading">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center space-y-4">
-        <h2 id="vintage-to-ev-heading" class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-slate-900">
-          Vintage Cars to Modern Electric Vehicles
-        </h2>
-        <p class="text-xs sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Over 57 years, vehicles have evolved from mechanical carburetted engines to sophisticated electronic, hybrid, and electric powertrains. Precision Auto Service caters to vehicles from every generation.
-        </p>
+                  <!-- Roofline Highlight -->
+                  <line x1="210" y1="31" x2="924" y2="31" stroke="#CBD5E1" stroke-width="2" opacity="0.6" />
 
-        <!-- Categories tags -->
-        <div class="pt-3 sm:pt-4 flex flex-wrap justify-center gap-2 sm:gap-3">
-          {businessData.generationalReach.vehicleCategories.map((cat) => (
-            <span class="px-3 sm:px-3.5 py-1.5 rounded-sm bg-white border border-slate-300 border-l-2 border-l-heritage-gold text-xs font-bold text-slate-800 shadow-xs">
-              {cat}
-            </span>
-          ))}
-        </div>
+                  <!-- Rear Window & Stretch Privacy Cabin Greenhouse -->
+                  <path d="M218,37 L370,37 L370,71 L168,71 Z" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                  <rect x="386" y="37" width="164" height="34" rx="1.5" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                  <rect x="566" y="37" width="148" height="34" rx="1.5" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                  <rect x="730" y="37" width="124" height="34" rx="1.5" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                  <path d="M870,37 L918,37 L974,71 L870,71 Z" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
 
-        <div class="pt-4 sm:pt-6">
-          <p class="text-xs sm:text-sm font-heading font-bold text-heritage-dark italic">
-            "{businessData.generationalReach.tagline}"
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+                  <!-- Subtle Window Glare Reflections -->
+                  <polygon points="242,39 272,39 252,69 222,69" fill="#FFFFFF" opacity="0.14" />
+                  <polygon points="424,39 456,39 436,69 404,69" fill="#FFFFFF" opacity="0.14" />
+                  <polygon points="596,39 628,39 608,69 576,69" fill="#FFFFFF" opacity="0.14" />
+                  <polygon points="766,39 796,39 776,69 746,69" fill="#FFFFFF" opacity="0.14" />
+                  <polygon points="884,39 908,39 890,69 874,69" fill="#FFFFFF" opacity="0.14" />
 
-  <!-- Brand Associations Section (Goodyear, Continental, IFTEX, ROGERAB) -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-transparent border-b border-slate-200" aria-labelledby="brands-overview-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Our Automotive Brand Associations"
-        subtitle="Current authorised tyre dealerships with Goodyear and Continental, alongside long-standing distribution of IFTEX fuel additives and ROGERAB suspension modulators."
-      />
+                  <!-- Chrome Window Beltline Sill -->
+                  <line x1="168" y1="71.5" x2="976" y2="71.5" stroke="#E2E8F0" stroke-width="2" opacity="0.85" />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 mt-8 sm:mt-12">
-        {brandsData.map((brand) => (
-          <BrandCard brand={brand} />
-        ))}
-      </div>
-    </div>
-  </section>
+                  <!-- Gold Coach Lamp on Rear C-Pillar -->
+                  <rect x="172" y="48" width="7" height="14" rx="2.5" fill="#C5A059" stroke="#000000" stroke-width="1" />
+                  <circle cx="175.5" cy="55" r="2" fill="#FEF3C7" />
 
-  <!-- Automotive Products Spotlight (IFTEX & ROGERAB) -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="products-overview-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Automotive Products and Solutions"
-        subtitle="Genuine fuel-system treatments from IFTEX (associated since 2002) alongside suspension enhancement modulators and aerodynamic wiper blades from Roger Motors (associated since 2016)."
-      />
+                  <!-- Unbroken Signature Heritage-Gold Coachline Pinstripe -->
+                  <line x1="32" y1="86" x2="1234" y2="86" stroke="#C5A059" stroke-width="2.8" />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 sm:gap-8 mt-8 sm:mt-12">
-        {productsData.map((product) => (
-          <ProductCard product={product} />
-        ))}
-      </div>
+                  <!-- Body Panel Shutlines (positioned cleanly inside cards, never clipped on a gap) -->
+                  <line x1="378" y1="72" x2="378" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                  <line x1="558" y1="72" x2="558" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                  <line x1="722" y1="72" x2="722" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                  <line x1="862" y1="72" x2="862" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                  <line x1="1008" y1="72" x2="1002" y2="120" stroke="#090A0C" stroke-width="1.6" />
 
-      <div class="mt-8 sm:mt-12 text-center">
-        <a
-          href="/products"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-slate-50 border border-slate-300 shadow-xs transition-colors min-h-[44px]"
-        >
-          <span>VIEW DETAILED PRODUCT SPECIFICATIONS</span>
-          <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
+                  <!-- Chrome Door Handles & Side Mirror (kept cleanly clear of card 3→4 boundary) -->
+                  <rect x="398" y="79" width="18" height="4" rx="1.5" fill="#E2E8F0" />
+                  <rect x="692" y="79" width="18" height="4" rx="1.5" fill="#E2E8F0" />
+                  <rect x="880" y="79" width="18" height="4" rx="1.5" fill="#E2E8F0" />
+                  <rect x="894" y="62" width="16" height="10" rx="3.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.2" />
 
-  <!-- Workshop Infrastructure Preview -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-transparent border-b border-slate-200" aria-labelledby="workshop-preview-heading">
-    <div class="container-custom">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12">
-        <div class="max-w-2xl">
-          <h2 id="workshop-preview-heading" class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-slate-900">
-            Our Workshop and Facilities
-          </h2>
-          <p class="mt-2.5 sm:mt-3 text-xs sm:text-base text-slate-600">
-            Equipped with professional two-post lifts, computerized optical wheel alignment, high-speed dynamic wheel balancers, and dedicated pneumatic systems.
-          </p>
-        </div>
-        <div class="mt-4 sm:mt-6 md:mt-0">
-          <a
-            href="/workshop"
-            class="inline-flex items-center gap-1.5 text-xs font-heading font-bold tracking-wider text-heritage-dark hover:text-amber-700 transition-colors"
-          >
-            <span>FULL WORKSHOP TOUR</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+                  <!-- Chrome Lower Rocker Trim -->
+                  <line x1="194" y1="118" x2="1090" y2="118" stroke="#CBD5E1" stroke-width="2.6" opacity="0.85" />
+                  <line x1="34" y1="118" x2="102" y2="118" stroke="#CBD5E1" stroke-width="2.4" opacity="0.75" />
+                  <line x1="1182" y1="118" x2="1240" y2="118" stroke="#CBD5E1" stroke-width="2.4" opacity="0.75" />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {workshopEquipment.slice(0, 3).map((item) => (
-          <div class="card-dark p-4 sm:p-5 flex flex-col group">
-            <div class="w-full aspect-[16/10] bg-slate-200/60 rounded-md overflow-hidden border-2 border-black mb-3.5 sm:mb-4">
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  width="600"
-                  height="375"
-                  loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              ) : (
-                <PhotoPlaceholder />
-              )}
-            </div>
-            <span class="text-[10px] font-heading font-bold text-heritage-dark uppercase tracking-wider mb-1">
-              {item.category}
-            </span>
-            <h3 class="text-sm sm:text-base font-heading font-bold text-slate-900 mb-1.5 sm:mb-2">
-              {item.name}
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              {item.description}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+                  <!-- Front Fender Luxury Vent -->
+                  <rect x="1028" y="93" width="30" height="8" rx="2" fill="#334155" stroke="#C5A059" stroke-width="1.1" />
+                  <line x1="1034" y1="97" x2="1052" y2="97" stroke="#CBD5E1" stroke-width="1.3" />
 
-  <!-- Photo Gallery Preview -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="gallery-preview-heading">
-    <div class="container-custom">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12">
-        <div class="max-w-2xl">
-          <h2 id="gallery-preview-heading" class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-slate-900">
-            A Glimpse of Precision Auto Service
-          </h2>
-          <p class="mt-2.5 sm:mt-3 text-xs sm:text-base text-slate-600">
-            A curated photographic showcase of our workshop machinery, tyre dealerships, vehicle maintenance bays, and distributed automotive products.
-          </p>
-        </div>
-        <div class="mt-4 sm:mt-6 md:mt-0">
-          <a
-            href="/gallery"
-            class="inline-flex items-center gap-1.5 text-xs font-heading font-bold tracking-wider text-heritage-dark hover:text-amber-700 transition-colors"
-          >
-            <span>VIEW ALL PHOTOGRAPHS</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+                  <!-- Rear Taillight & Bumper Tip -->
+                  <rect x="20" y="81" width="18" height="14" rx="2.5" fill="#DC2626" stroke="#000000" stroke-width="1.2" />
+                  <rect x="14" y="114" width="22" height="8" rx="2.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.1" />
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
-        {galleryData.slice(0, 4).map((item) => (
-          <div class="card-dark overflow-hidden group">
-            <div class="w-full aspect-[16/10] bg-slate-100 overflow-hidden relative flex items-center justify-center">
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  width="600"
-                  height="375"
-                  loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              ) : (
-                <PhotoPlaceholder />
-              )}
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
-                <span class="text-[10px] font-heading font-bold text-heritage-gold uppercase">
-                  {item.categoryLabel}
+                  <!-- Front Headlight, Grille & Bumper -->
+                  <rect x="1226" y="90" width="24" height="12" rx="3" fill="#FEF08A" stroke="#0F172A" stroke-width="1.1" />
+                  <rect x="1241" y="104" width="12" height="13" rx="2" fill="#CBD5E1" stroke="#0F172A" stroke-width="1" />
+                  <rect x="1230" y="116" width="25" height="7" rx="2.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.1" />
+
+                  <!-- Rear & Front Multi-Spoke Alloy Wheels (Rear cx=148, Front cx=1136, r=27) -->
+                  <g>
+                    <path d="M114,128 A34,34 0 0 1 182,128" fill="none" stroke="#64748B" stroke-width="2.4" />
+                    <circle cx="148" cy="127" r="27" fill="#0B0D0F" stroke="#000000" stroke-width="1.5" />
+                    <circle cx="148" cy="127" r="18" fill="#1E232A" stroke="#E2E8F0" stroke-width="2.8" />
+                    <g stroke="#CBD5E1" stroke-width="1.8">
+                      <line x1="148" y1="109.5" x2="148" y2="144.5" />
+                      <line x1="130.5" y1="127" x2="165.5" y2="127" />
+                      <line x1="135.6" y1="114.6" x2="160.4" y2="139.4" />
+                      <line x1="160.4" y1="114.6" x2="135.6" y2="139.4" />
+                    </g>
+                    <circle cx="148" cy="127" r="5" fill="#C5A059" stroke="#000000" stroke-width="1.2" />
+                  </g>
+                  <g>
+                    <path d="M1102,128 A34,34 0 0 1 1170,128" fill="none" stroke="#64748B" stroke-width="2.4" />
+                    <circle cx="1136" cy="127" r="27" fill="#0B0D0F" stroke="#000000" stroke-width="1.5" />
+                    <circle cx="1136" cy="127" r="18" fill="#1E232A" stroke="#E2E8F0" stroke-width="2.8" />
+                    <g stroke="#CBD5E1" stroke-width="1.8">
+                      <line x1="1136" y1="109.5" x2="1136" y2="144.5" />
+                      <line x1="1118.5" y1="127" x2="1153.5" y2="127" />
+                      <line x1="1123.6" y1="114.6" x2="1148.4" y2="139.4" />
+                      <line x1="1148.4" y1="114.6" x2="1123.6" y2="139.4" />
+                    </g>
+                    <circle cx="1136" cy="127" r="5" fill="#C5A059" stroke="#000000" stroke-width="1.2" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Card Text Layered Cleanly Over the Watermark -->
+              <div class="relative z-10 space-y-2">
+                <span class="text-2xl font-heading font-black text-heritage-dark/80">
+                  0{principle.number}
                 </span>
-                <p class="text-xs text-white font-semibold">
-                  {item.title}
+                <h3 class="text-base font-heading font-bold text-black">
+                  {principle.title}
+                </h3>
+                <p class="text-xs text-black leading-relaxed">
+                  {principle.description}
                 </p>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- Business Contact Information Section -->
-  <section class="py-12 sm:py-20 lg:py-24 bg-transparent" aria-labelledby="contact-section-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Business Contact Information"
-        subtitle="Precision Auto Service is located in Kolhapur, Maharashtra. Reach out directly via telephone or email for information regarding our services, tyres, or distributed products."
-      />
+  <!-- Interactive Workshop Job-Card Board (All 7 Services) -->
+  <ServicesBayBoard />
+
+  <!-- Generational Reach: Vintage 35mm Film Sheet — Vintage Cars to Modern Electric Vehicles -->
+  <section class="vintage-film-section relative overflow-x-clip border-y-2 border-[#15120E]" aria-labelledby="vintage-to-ev-heading">
+    <!-- Top 35mm Film Sprocket Rail -->
+    <div class="vintage-film-rail" aria-hidden="true">
+      <div class="vintage-sprockets"></div>
+    </div>
+
+    <!-- Aged Sepia Contact-Sheet Frame -->
+    <div class="vintage-film-frame relative py-12 sm:py-16 lg:py-20">
+      <!-- Subtle analog film grain & warm sepia vignette -->
+      <div class="vintage-film-grain pointer-events-none" aria-hidden="true"></div>
+      <div class="vintage-film-vignette pointer-events-none" aria-hidden="true"></div>
+      <!-- Subtle hairline film scratches -->
+      <div class="vintage-film-scratches pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Synchronized Left->Right Time-Machine Crossing: 90s Vintage Car enters behind card, 2026 EV emerges right -->
+      <div class="vintage-car-track pointer-events-none" aria-hidden="true">
+        <!-- Subtle Split Era Road Line (sepia vintage tarmac left -> modern EV slate right, seam hidden behind card) -->
+        <div class="vintage-road-line vintage-road-left"></div>
+        <div class="vintage-road-line vintage-road-right"></div>
+
+        <!-- LEFT HALF (clipped at exact left card edge): Classic 1990s Vintage Saloon -->
+        <div class="vintage-lane vintage-lane-left">
+          <div class="vintage-car-mover">
+            <div class="vintage-bob-wrap">
+              <!-- Drifting Exhaust Smoke Puffs (pure CSS, trailing behind tailpipe) -->
+              <span class="vintage-smoke vintage-smoke-1"></span>
+              <span class="vintage-smoke vintage-smoke-2"></span>
+              <span class="vintage-smoke vintage-smoke-3"></span>
+
+              <svg viewBox="0 0 240 96" class="w-full h-auto block overflow-visible">
+                <defs>
+                  <linearGradient id="vCarBody" x1="0" y1="22" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9A3B31" />
+                    <stop offset="50%" stop-color="#7B2D26" />
+                    <stop offset="100%" stop-color="#4A1813" />
+                  </linearGradient>
+                  <linearGradient id="vCarGlass" x1="0" y1="24" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D6C8B0" />
+                    <stop offset="55%" stop-color="#6B5E4E" />
+                    <stop offset="100%" stop-color="#3E352B" />
+                  </linearGradient>
+                  <linearGradient id="vHeadBeam" x1="224" y1="54" x2="296" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Warm Amber Classic Headlight Cone -->
+                <polygon points="222,48 296,34 296,76 222,62" fill="url(#vHeadBeam)" />
+
+                <!-- Ground Shadow -->
+                <ellipse cx="118" cy="83" rx="102" ry="5.5" fill="#2A1F14" opacity="0.28" />
+
+                <!-- Chrome Exhaust Tailpipe -->
+                <rect x="6" y="70" width="16" height="4" rx="1.5" fill="#6B7280" stroke="#1C1917" stroke-width="0.9" />
+
+                <!-- Classic Boxy 90s Sedan Body -->
+                <path
+                  d="M18,72 L16,58 Q16,47 26,46 L54,45 L68,22 Q70,19 76,19 L142,19 Q148,19 152,23 L168,45 L212,46 Q224,47 226,56 L226,71 Q226,75 218,75 L190,75 A18,18 0 0 0 154,75 L74,75 A18,18 0 0 0 38,75 L24,75 Q18,75 18,72 Z"
+                  fill="url(#vCarBody)"
+                  stroke="#1C1917"
+                  stroke-width="1.6"
+                />
+
+                <!-- Two-Tone Cream Vintage Roof -->
+                <path d="M68,23 Q70,19 76,19 L142,19 Q148,19 152,23 L154,26 L66,26 Z" fill="#EFE5CF" stroke="#1C1917" stroke-width="1.2" />
+
+                <!-- Upright Boxy Chrome-Trimmed Windows -->
+                <polygon points="73,25 107,25 107,44 59,44" fill="url(#vCarGlass)" stroke="#292524" stroke-width="1.3" />
+                <polygon points="113,25 147,25 161,44 113,44" fill="url(#vCarGlass)" stroke="#292524" stroke-width="1.3" />
+                <!-- Window glare -->
+                <polygon points="78,26 90,26 82,43 70,43" fill="#FFFFFF" opacity="0.24" />
+                <polygon points="120,26 132,26 124,43 112,43" fill="#FFFFFF" opacity="0.22" />
+
+                <!-- Chrome Beltline & Door Side Molding -->
+                <line x1="20" y1="53" x2="222" y2="53" stroke="#E7E0D0" stroke-width="2" opacity="0.9" />
+                <line x1="78" y1="67" x2="150" y2="67" stroke="#D6C8B0" stroke-width="1.5" opacity="0.7" />
+
+                <!-- Vertical Door Seam, Retro Chrome Handles & Square Mirror -->
+                <line x1="110" y1="45" x2="110" y2="73" stroke="#1C1917" stroke-width="1.3" opacity="0.85" />
+                <line x1="65" y1="46" x2="65" y2="62" stroke="#1C1917" stroke-width="1" opacity="0.7" />
+                <line x1="158" y1="46" x2="158" y2="73" stroke="#1C1917" stroke-width="1" opacity="0.7" />
+                <rect x="96" y="49" width="9" height="2.8" rx="1" fill="#F5F0E6" stroke="#1C1917" stroke-width="0.6" />
+                <rect x="139" y="49" width="9" height="2.8" rx="1" fill="#F5F0E6" stroke="#1C1917" stroke-width="0.6" />
+                <rect x="155" y="40" width="8" height="6" rx="1.2" fill="#E7E0D0" stroke="#1C1917" stroke-width="0.9" />
+
+                <!-- Classic Chrome Front & Rear Bumpers -->
+                <rect x="11" y="65" width="16" height="6.5" rx="2.5" fill="#E5E7EB" stroke="#1C1917" stroke-width="1.1" />
+                <rect x="215" y="65" width="17" height="6.5" rx="2.5" fill="#E5E7EB" stroke="#1C1917" stroke-width="1.1" />
+
+                <!-- Vintage Boxy Red Taillight & Round Amber Headlamp -->
+                <rect x="16" y="49" width="8" height="10" rx="1.2" fill="#DC2626" stroke="#1C1917" stroke-width="0.9" />
+                <rect x="17" y="50.5" width="4" height="3" rx="0.6" fill="#FCA5A5" />
+                <rect x="218" y="49" width="9" height="10" rx="2" fill="#FEF3C7" stroke="#1C1917" stroke-width="0.9" />
+                <circle cx="222.5" cy="54" r="3.2" fill="#FDE047" opacity="0.85" />
+
+                <!-- Spinning Classic Whitewall Steel Wheels (axle-centered at 0,0 inside translate wrapper) -->
+                <g transform="translate(56 74)">
+                  <g class="vintage-wheel-spin">
+                    <circle cx="0" cy="0" r="15.5" fill="#1C1917" stroke="#000000" stroke-width="1.1" />
+                    <circle cx="0" cy="0" r="10.8" fill="none" stroke="#EFE5CF" stroke-width="2.6" />
+                    <circle cx="0" cy="0" r="8" fill="#52525B" stroke="#1C1917" stroke-width="0.9" />
+                    <line x1="0" y1="-7" x2="0" y2="7" stroke="#D6D3D1" stroke-width="1.4" />
+                    <line x1="-7" y1="0" x2="7" y2="0" stroke="#D6D3D1" stroke-width="1.4" />
+                    <circle cx="0" cy="0" r="4.2" fill="#E5E7EB" stroke="#1C1917" stroke-width="0.9" />
+                  </g>
+                </g>
+
+                <g transform="translate(172 74)">
+                  <g class="vintage-wheel-spin">
+                    <circle cx="0" cy="0" r="15.5" fill="#1C1917" stroke="#000000" stroke-width="1.1" />
+                    <circle cx="0" cy="0" r="10.8" fill="none" stroke="#EFE5CF" stroke-width="2.6" />
+                    <circle cx="0" cy="0" r="8" fill="#52525B" stroke="#1C1917" stroke-width="0.9" />
+                    <line x1="0" y1="-7" x2="0" y2="7" stroke="#D6D3D1" stroke-width="1.4" />
+                    <line x1="-7" y1="0" x2="7" y2="0" stroke="#D6D3D1" stroke-width="1.4" />
+                    <circle cx="0" cy="0" r="4.2" fill="#E5E7EB" stroke="#1C1917" stroke-width="0.9" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT HALF (clipped at exact 50% viewport center behind opaque card): Sleek 2026 Modern Electric Vehicle -->
+        <div class="vintage-lane vintage-lane-right">
+          <div class="vintage-car-mover">
+            <!-- Whisper-Smooth EV Energy Slipstream Trail (zero exhaust!) -->
+            <span class="ev-trail ev-trail-1"></span>
+            <span class="ev-trail ev-trail-2"></span>
+
+            <svg viewBox="0 0 240 96" class="w-full h-auto block overflow-visible">
+              <defs>
+                <linearGradient id="evCarBody" x1="0" y1="24" x2="0" y2="76" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E2E8F0" />
+                  <stop offset="28%" stop-color="#64748B" />
+                  <stop offset="68%" stop-color="#1E293B" />
+                  <stop offset="100%" stop-color="#0F172A" />
+                </linearGradient>
+                <linearGradient id="evCanopy" x1="0" y1="20" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+                  <stop offset="45%" stop-color="#0F172A" />
+                  <stop offset="100%" stop-color="#020617" />
+                </linearGradient>
+                <linearGradient id="evHeadBeam" x1="224" y1="53" x2="306" y2="53" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65" />
+                  <stop offset="35%" stop-color="#E0F2FE" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="evChargeStrip" x1="26" y1="71" x2="210" y2="71" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10B981" />
+                  <stop offset="55%" stop-color="#06B6D4" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+
+              <!-- Crisp LED Headlight Laser Beam Cone -->
+              <polygon points="222,50 306,36 306,74 222,58" fill="url(#evHeadBeam)" />
+
+              <!-- Subtle Cyan EV Under-Glow Reflection -->
+              <ellipse cx="122" cy="83" rx="104" ry="5" fill="#06B6D4" opacity="0.22" />
+              <ellipse cx="122" cy="84" rx="96" ry="3.5" fill="#0F172A" opacity="0.24" />
+
+              <!-- Low-Drag Aerodynamic Fastback EV Body -->
+              <path
+                d="M14,62 L18,45 Q21,40 34,38 C64,21 98,19 138,21 C160,23 176,34 190,42 L218,48 Q230,51 232,62 L230,72 Q228,76 220,76 L196,76 A19,19 0 0 0 158,76 L72,76 A19,19 0 0 0 34,76 L20,76 Q14,76 14,69 Z"
+                fill="url(#evCarBody)"
+                stroke="#0F172A"
+                stroke-width="1.5"
+              />
+
+              <!-- Swept Seamless Panoramic Glass Canopy -->
+              <path
+                d="M48,39 C74,24 102,22 138,24 C156,26 169,34 181,42 L52,42 Z"
+                fill="url(#evCanopy)"
+                stroke="#0B1220"
+                stroke-width="1.2"
+              />
+              <!-- Specular Roof & Glass Arc Highlights -->
+              <path d="M58,36 C82,25 110,24 140,26" fill="none" stroke="#BAE6FD" stroke-width="1.6" opacity="0.65" />
+              <line x1="112" y1="24" x2="110" y2="41" stroke="#0F172A" stroke-width="1.8" opacity="0.85" />
+
+              <!-- Sculpted Side Shoulder Crease & Flush Aero Handles -->
+              <path d="M36,48 Q120,44 216,52" fill="none" stroke="#E2E8F0" stroke-width="1.4" opacity="0.7" />
+              <rect x="86" y="48" width="12" height="2.2" rx="1" fill="#38BDF8" opacity="0.85" />
+              <rect x="136" y="48" width="12" height="2.2" rx="1" fill="#38BDF8" opacity="0.85" />
+
+              <!-- Sleek Wing Aero Mirror -->
+              <path d="M158,41 L169,38 L170,43 L158,43 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="0.9" />
+
+              <!-- Glowing Cyan-Emerald EV Rocker Signature Strip -->
+              <line x1="78" y1="71" x2="152" y2="71" stroke="url(#evChargeStrip)" stroke-width="2.4" stroke-linecap="round" />
+
+              <!-- Razor-Thin Red Rear LED Blade & Ice-Cyan Front LED Light Bar -->
+              <rect x="14" y="44" width="15" height="3.8" rx="1.9" fill="#EF4444" />
+              <rect x="14" y="44.8" width="9" height="1.8" rx="0.9" fill="#FECACA" />
+              <path d="M204,50 L230,54 L230,58 L204,54 Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="0.8" />
+              <!-- Subtle EV Bolt Badge on Front Fender -->
+              <polygon points="196,57 193,62 196,62 194.5,66 199.5,60.5 196.5,60.5" fill="#22D3EE" />
+
+              <!-- Spinning Futuristic Turbine Aero Wheels (axle-centered at 0,0 inside translate wrapper) -->
+              <g transform="translate(53 74)">
+                <g class="vintage-wheel-spin ev-wheel-spin">
+                  <circle cx="0" cy="0" r="16.2" fill="#0B0F17" stroke="#000000" stroke-width="1.2" />
+                  <circle cx="0" cy="0" r="12.2" fill="#1E293B" stroke="#94A3B8" stroke-width="1.4" />
+                  <polygon points="0,-12 3,-2 0,0" fill="#CBD5E1" />
+                  <polygon points="11.5,-3.5 2.5,1.5 0,0" fill="#94A3B8" />
+                  <polygon points="7,10 -1,2.5 0,0" fill="#CBD5E1" />
+                  <polygon points="-7,10 -2.5,0.5 0,0" fill="#94A3B8" />
+                  <polygon points="-11.5,-3.5 -1,-2 0,0" fill="#CBD5E1" />
+                  <circle cx="0" cy="0" r="3.4" fill="#06B6D4" stroke="#0F172A" stroke-width="0.9" />
+                </g>
+              </g>
+
+              <g transform="translate(177 74)">
+                <g class="vintage-wheel-spin ev-wheel-spin">
+                  <circle cx="0" cy="0" r="16.2" fill="#0B0F17" stroke="#000000" stroke-width="1.2" />
+                  <circle cx="0" cy="0" r="12.2" fill="#1E293B" stroke="#94A3B8" stroke-width="1.4" />
+                  <polygon points="0,-12 3,-2 0,0" fill="#CBD5E1" />
+                  <polygon points="11.5,-3.5 2.5,1.5 0,0" fill="#94A3B8" />
+                  <polygon points="7,10 -1,2.5 0,0" fill="#CBD5E1" />
+                  <polygon points="-7,10 -2.5,0.5 0,0" fill="#94A3B8" />
+                  <polygon points="-11.5,-3.5 -1,-2 0,0" fill="#CBD5E1" />
+                  <circle cx="0" cy="0" r="3.4" fill="#06B6D4" stroke="#0F172A" stroke-width="0.9" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-custom relative z-10">
+        <div class="vintage-sheet-card max-w-4xl mx-auto px-5 py-9 sm:px-10 sm:py-12 lg:px-14 text-center relative">
+          <!-- Crisp vintage corner registration brackets -->
+          <span class="vintage-corner vintage-corner-tl" aria-hidden="true"></span>
+          <span class="vintage-corner vintage-corner-tr" aria-hidden="true"></span>
+          <span class="vintage-corner vintage-corner-bl" aria-hidden="true"></span>
+          <span class="vintage-corner vintage-corner-br" aria-hidden="true"></span>
+
+          <!-- Decorative Double Rule Above Headline -->
+          <div class="vintage-rule mx-auto mb-5 sm:mb-6" aria-hidden="true"></div>
+
+          <h2 id="vintage-to-ev-heading" class="text-2xl xs:text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.2] tracking-tight flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
+            <span class="vintage-serif font-black text-[#211A12]">Vintage Cars</span>
+            <span class="vintage-serif italic font-semibold text-[#7D6132] text-[0.78em]">to</span>
+            <span class="ev-headline-badge relative inline-flex items-center pb-1.5">
+              <span class="ev-headline-text">Modern Electric Vehicles</span>
+              <span class="ev-charge-bar pointer-events-none" aria-hidden="true">
+                <span class="ev-charge-pulse"></span>
+              </span>
+            </span>
+          </h2>
+
+          <!-- Decorative Double Rule Below Headline -->
+          <div class="vintage-rule mx-auto mt-5 sm:mt-6 mb-5 sm:mb-6" aria-hidden="true"></div>
+
+          <p class="vintage-mono text-xs sm:text-[15px] text-[#3D3123] leading-[1.8] max-w-2xl mx-auto">
+            Over 57 years, vehicles have evolved from mechanical carburetted engines to sophisticated electronic, hybrid, and electric powertrains. Precision Auto Service caters to vehicles from every generation.
+          </p>
+
+          <!-- Vintage Film-Frame Category Stamps -->
+          <div class="pt-7 sm:pt-9 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5 text-center">
+            {businessData.generationalReach.vehicleCategories.map((cat) => (
+              <div class="vintage-stamp group relative flex items-center justify-center p-4 sm:p-5 min-h-[78px]">
+                <span class="vintage-mono text-xs sm:text-[13px] font-bold text-[#211A12] leading-snug">
+                  {cat}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Vintage Ornament + Italic Serif Tagline -->
+          <div class="pt-8 sm:pt-10 space-y-4">
+            <div class="flex items-center justify-center gap-3" aria-hidden="true">
+              <span class="h-px w-12 sm:w-20 bg-[#9E7D36]/60"></span>
+              <span class="w-2 h-2 rotate-45 border border-[#9E7D36] bg-[#C5A059]/40"></span>
+              <span class="h-px w-12 sm:w-20 bg-[#9E7D36]/60"></span>
+            </div>
+            <p class="vintage-serif italic font-semibold text-sm sm:text-base lg:text-lg text-[#70521E] leading-relaxed max-w-2xl mx-auto">
+              "{businessData.generationalReach.tagline}"
+            </p>
+            <p class="vintage-mono text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-[#7D6132]/85">
+              — Precision Auto Service • Since 1969 —
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom 35mm Film Sprocket Rail -->
+    <div class="vintage-film-rail" aria-hidden="true">
+      <div class="vintage-sprockets"></div>
+    </div>
+  </section>
+
+  <style>
+    .vintage-serif {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    .vintage-mono {
+      font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    }
+
+    /* Futuristic aerodynamic EV cockpit display typography for "Modern Electric Vehicles" */
+    .ev-headline-text {
+      font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      background: linear-gradient(
+        100deg,
+        #0F172A 0%,
+        #0E7490 28%,
+        #059669 52%,
+        #0284C7 76%,
+        #0F172A 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: pas-ev-shimmer 4.8s linear infinite;
+    }
+
+    @keyframes pas-ev-shimmer {
+      from { background-position: 0% 50%; }
+      to   { background-position: 220% 50%; }
+    }
+
+    .ev-charge-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 9999px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .ev-charge-pulse {
+      display: block;
+      width: 42%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, #10B981 40%, #06B6D4 72%, #38BDF8 100%);
+      animation: pas-ev-charge-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes pas-ev-charge-sweep {
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ev-headline-text,
+      .ev-charge-pulse {
+        animation: none;
+      }
+      .ev-charge-pulse {
+        width: 100%;
+        transform: none;
+      }
+    }
+
+    /* Warm espresso-black 35mm film strip rails */
+    .vintage-film-section {
+      background-color: #1D1813;
+      color: #211A12;
+    }
+
+    .vintage-film-rail {
+      background: linear-gradient(180deg, #16120E 0%, #221C16 50%, #16120E 100%);
+      display: flex;
+      align-items: center;
+      height: 38px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .vintage-film-rail {
+        height: 48px;
+      }
+    }
+
+    /* Repeating 35mm sprocket perforation holes moving continuously left -> right */
+    .vintage-sprockets {
+      flex-shrink: 0;
+      width: calc(100% + 48px);
+      height: 16px;
+      margin: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 14px,
+        #EAE0C8 14px,
+        #EAE0C8 34px,
+        transparent 34px,
+        transparent 48px
+      );
+      mask-image: linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 1px,
+        #000 1px,
+        #000 15px,
+        transparent 15px
+      );
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 1px,
+        #000 1px,
+        #000 15px,
+        transparent 15px
+      );
+      opacity: 0.92;
+      position: relative;
+      will-change: transform;
+      animation: pas-film-scroll-sm 1.8s linear infinite;
+    }
+
+    .vintage-sprockets::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 13px,
+        rgba(0, 0, 0, 0.55) 13px,
+        rgba(0, 0, 0, 0.55) 14px,
+        transparent 14px,
+        transparent 34px,
+        rgba(0, 0, 0, 0.55) 34px,
+        rgba(0, 0, 0, 0.55) 35px,
+        transparent 35px,
+        transparent 48px
+      );
+    }
+
+    @keyframes pas-film-scroll-sm {
+      from { transform: translate3d(-48px, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes pas-film-scroll-lg {
+      from { transform: translate3d(-60px, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+
+    @media (min-width: 640px) {
+      .vintage-sprockets {
+        width: calc(100% + 60px);
+        height: 22px;
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 18px,
+          #EAE0C8 18px,
+          #EAE0C8 42px,
+          transparent 42px,
+          transparent 60px
+        );
+        mask-image: linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 1.5px,
+          #000 1.5px,
+          #000 20.5px,
+          transparent 20.5px
+        );
+        -webkit-mask-image: linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 1.5px,
+          #000 1.5px,
+          #000 20.5px,
+          transparent 20.5px
+        );
+        animation: pas-film-scroll-lg 1.8s linear infinite;
+      }
+
+      .vintage-sprockets::before {
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 17px,
+          rgba(0, 0, 0, 0.55) 17px,
+          rgba(0, 0, 0, 0.55) 18px,
+          transparent 18px,
+          transparent 42px,
+          rgba(0, 0, 0, 0.55) 42px,
+          rgba(0, 0, 0, 0.55) 43px,
+          transparent 43px,
+          transparent 60px
+        );
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vintage-sprockets {
+        animation: none;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Warm sepia celluloid/archival print surface */
+    .vintage-film-frame {
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 45%, #F6EFE0 0%, #EBDEC4 62%, #DCCBA8 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: inset 0 18px 36px -18px rgba(20, 14, 8, 0.42), inset 0 -18px 36px -18px rgba(20, 14, 8, 0.42);
+    }
+
+    /* Subtle analog grain overlay (inline SVG noise, zero extra asset requests) */
+    .vintage-film-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    /* Soft antique edge vignette + delicate warm light-leak corner */
+    .vintage-film-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(197, 132, 65, 0.16), transparent 36%),
+        radial-gradient(circle at 92% 88%, rgba(168, 108, 48, 0.14), transparent 38%),
+        radial-gradient(ellipse at center, transparent 58%, rgba(33, 24, 15, 0.24) 100%);
+    }
+
+    /* Faint vertical vintage film emulsion scratches */
+    .vintage-film-scratches {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 14%, rgba(65, 48, 30, 0.08) 14.08%, transparent 14.16%),
+        linear-gradient(90deg, transparent 78%, rgba(255, 248, 230, 0.28) 78.06%, transparent 78.12%),
+        linear-gradient(90deg, transparent 86.5%, rgba(65, 48, 30, 0.06) 86.55%, transparent 86.62%);
+    }
+
+    /* Inner archival contact-sheet bordered panel (solid opaque so cars pass cleanly behind it) */
+    .vintage-sheet-card {
+      background: #FAF4E6;
+      border: 1.5px solid #423322;
+      box-shadow:
+        0 0 0 5px rgba(235, 222, 196, 0.72),
+        0 0 0 6.5px rgba(66, 51, 34, 0.42),
+        0 20px 44px -22px rgba(25, 18, 10, 0.55);
+    }
+
+    /* ================================
+       SYNCHRONIZED 90s VINTAGE CAR -> 2026 EV PORTAL CROSSING
+       Pinned to exact card edges (50% ± 442px for max-w-4xl 896px card) so as soon as
+       the 90s vintage car enters behind the left edge, the EV exits the right edge simultaneously
+       ================================ */
+    .vintage-car-track {
+      --runway: max(260px, calc(50vw - 442px));
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .vintage-car-track {
+        display: block;
+      }
+    }
+
+    .vintage-road-line {
+      position: absolute;
+      top: calc(52% + 36px);
+      height: 16px;
+      opacity: 0.72;
+    }
+
+    .vintage-road-left {
+      left: 0;
+      right: calc(50% + 442px);
+      background:
+        linear-gradient(180deg, rgba(66, 51, 34, 0.45) 0%, rgba(66, 51, 34, 0.14) 100%);
+      border-top: 1.5px solid rgba(66, 51, 34, 0.55);
+      border-bottom: 1px dashed rgba(66, 51, 34, 0.35);
+    }
+
+    .vintage-road-right {
+      left: calc(50% + 442px);
+      right: 0;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.34) 0%, rgba(6, 182, 212, 0.14) 100%);
+      border-top: 1.5px solid rgba(6, 182, 212, 0.55);
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.32);
+    }
+
+    .vintage-lane {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+    }
+
+    .vintage-lane-left {
+      left: 0;
+      right: calc(50% + 442px);
+    }
+
+    .vintage-lane-right {
+      left: calc(50% + 442px);
+      right: 0;
+    }
+
+    .vintage-car-mover {
+      position: absolute;
+      bottom: calc(48% - 41px);
+      width: clamp(188px, 16.5vw, 240px);
+      will-change: transform;
+    }
+
+    /* 90s Vintage Car enters from off-screen left, hits card edge at 38%, vanishes inside by 54% */
+    .vintage-lane-left .vintage-car-mover {
+      right: 0;
+      animation: pas-vintage-enter 6.2s linear infinite;
+    }
+
+    /* 2026 EV stays hidden inside until 38%, then emerges SIMULTANEOUSLY out the right edge (38%->54%) and exits right (54%->92%) */
+    .vintage-lane-right .vintage-car-mover {
+      left: 0;
+      animation: pas-ev-exit 6.2s linear infinite;
+    }
+
+    @keyframes pas-vintage-enter {
+      0%   { transform: translate3d(calc(-1 * (var(--runway) + 100%)), 0, 0); }
+      38%  { transform: translate3d(0, 0, 0); }
+      54%  { transform: translate3d(100%, 0, 0); }
+      100% { transform: translate3d(100%, 0, 0); }
+    }
+
+    @keyframes pas-ev-exit {
+      0%   { transform: translate3d(-100%, 0, 0); }
+      38%  { transform: translate3d(-100%, 0, 0); }
+      54%  { transform: translate3d(0, 0, 0); }
+      92%  { transform: translate3d(calc(var(--runway) + 100%), 0, 0); }
+      100% { transform: translate3d(calc(var(--runway) + 100%), 0, 0); }
+    }
+
+    .vintage-bob-wrap {
+      position: relative;
+      animation: pas-vintage-bob 0.38s ease-in-out infinite alternate;
+    }
+
+    @keyframes pas-vintage-bob {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-1.6px); }
+    }
+
+    .vintage-wheel-spin {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: pas-car-wheel 0.42s linear infinite;
+    }
+
+    .ev-wheel-spin {
+      animation-duration: 0.36s;
+    }
+
+    @keyframes pas-car-wheel {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Vintage Exhaust Smoke Puffs */
+    .vintage-smoke {
+      position: absolute;
+      left: -4px;
+      bottom: 18px;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: rgba(110, 96, 80, 0.45);
+      pointer-events: none;
+      animation: pas-smoke-drift 1.1s ease-out infinite;
+    }
+
+    .vintage-smoke-2 {
+      width: 14px;
+      height: 14px;
+      animation-delay: 0.36s;
+    }
+
+    .vintage-smoke-3 {
+      width: 10px;
+      height: 10px;
+      animation-delay: 0.72s;
+    }
+
+    @keyframes pas-smoke-drift {
+      0%   { opacity: 0.65; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-44px, -22px) scale(2.1); }
+    }
+
+    /* EV Clean Electric Slipstream Ribbons */
+    .ev-trail {
+      position: absolute;
+      right: calc(100% - 14px);
+      height: 2px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.35) 55%, rgba(56, 189, 248, 0.9) 100%);
+      animation: pas-ev-streak 0.65s ease-out infinite;
+    }
+
+    .ev-trail-1 {
+      width: 58px;
+      bottom: 43px;
+    }
+
+    .ev-trail-2 {
+      width: 44px;
+      bottom: 20px;
+      animation-delay: 0.25s;
+    }
+
+    @keyframes pas-ev-streak {
+      0%   { opacity: 0.9; transform: translateX(0) scaleX(1); }
+      100% { opacity: 0; transform: translateX(-28px) scaleX(1.3); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vintage-car-mover,
+      .vintage-bob-wrap,
+      .vintage-wheel-spin,
+      .vintage-smoke,
+      .ev-trail {
+        animation: none;
+      }
+      .vintage-lane-left .vintage-car-mover {
+        right: 16px;
+        transform: translate3d(0, 0, 0);
+      }
+      .vintage-lane-right .vintage-car-mover {
+        left: 16px;
+        transform: translate3d(0, 0, 0);
+      }
+      .vintage-smoke,
+      .ev-trail {
+        display: none;
+      }
+    }
+
+    /* Classic photographic registration corner ticks */
+    .vintage-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #8C6A2E;
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .vintage-corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .vintage-corner-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .vintage-corner-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .vintage-corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    /* Classic workshop double-rule divider */
+    .vintage-rule {
+      width: min(220px, 60%);
+      height: 5px;
+      border-top: 1.5px solid #8C6A2E;
+      border-bottom: 1px solid rgba(140, 106, 46, 0.5);
+    }
+
+    /* Vintage archival vehicle frame stamps */
+    .vintage-stamp {
+      background: #FBF6EA;
+      border: 1.5px solid #3A2C1D;
+      border-top: 3px solid #9E7D36;
+      box-shadow: 2px 2px 0 rgba(58, 44, 29, 0.16);
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .vintage-stamp:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 3px 4px 0 rgba(58, 44, 29, 0.24);
+    }
+  </style>
+
+  <!-- Brand Associations Section (Goodyear, Continental, IFTEX, ROGERAB) -->
+  <section class="brand-showroom-section relative overflow-x-clip" aria-labelledby="brands-overview-heading" data-brand-showroom>
+    <div class="relative pt-12 pb-6 sm:pt-16 sm:pb-8 lg:pt-20 lg:pb-10">
+      <!-- Visible Showroom Check/Grid Backdrop -->
+      <div class="brand-showroom-grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="container-custom relative z-10">
+        <SectionHeading
+          title="Our Automotive Brand Associations"
+          subtitle="Current authorised tyre dealerships with Goodyear and Continental, alongside long-standing distribution of IFTEX fuel additives and ROGERAB suspension modulators."
+        />
+
+        <!-- Exact 2x2 Brand Card Grid Layout Preserved (interactive 3D tilt & flip cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 mt-8 sm:mt-12 items-stretch">
+          {brandsData.map((brand) => (
+            <BrandCard brand={brand} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .brand-showroom-section {
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.55) 0%, rgba(226, 232, 240, 0.4) 50%, rgba(241, 245, 249, 0.55) 100%);
+    }
+
+    .brand-showroom-grid-bg {
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+
+  <script>
+    const showroom = document.querySelector<HTMLElement>('[data-brand-showroom]');
+    if (showroom) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cards = Array.from(showroom.querySelectorAll<HTMLElement>('[data-brand-card]'));
+
+      cards.forEach((card) => {
+        const frontFace = card.querySelector<HTMLElement>('[data-brand-front]');
+        const backFace = card.querySelector<HTMLElement>('[data-brand-back]');
+        const openBtn = card.querySelector<HTMLButtonElement>('[data-brand-flip="open"]');
+        const closeBtn = card.querySelector<HTMLButtonElement>('[data-brand-flip="close"]');
+
+        // Sync inert / aria-hidden so keyboard focus never enters the turned-away face
+        const setFlipped = (flipped: boolean) => {
+          card.classList.toggle('is-flipped', flipped);
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+          if (frontFace) {
+            frontFace.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+            frontFace.inert = flipped;
+          }
+          if (backFace) {
+            backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+            backFace.inert = !flipped;
+          }
+          if (flipped) {
+            window.setTimeout(() => closeBtn?.focus({ preventScroll: true }), 260);
+          } else {
+            window.setTimeout(() => openBtn?.focus({ preventScroll: true }), 260);
+          }
+        };
+
+        if (backFace) backFace.inert = true;
+
+        openBtn?.addEventListener('click', () => setFlipped(true));
+        closeBtn?.addEventListener('click', () => setFlipped(false));
+
+        // Interactive 3D perspective tilt + moving spotlight on mouse hover
+        if (!reducedMotion) {
+          card.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse' || card.classList.contains('is-flipped')) return;
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 8;
+            const rotX = (0.5 - py) * 7;
+            card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            card.style.setProperty('--tilt-x', `${rotX.toFixed(2)}deg`);
+            card.style.setProperty('--tilt-y', `${rotY.toFixed(2)}deg`);
+          });
+
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+          });
+        }
+      });
+    }
+  </script>
+
+  <!-- Automotive Products Spotlight (IFTEX & ROGERAB) -->
+  <section class="brand-showroom-section relative overflow-x-clip" aria-labelledby="products-overview-heading" data-product-showroom>
+    <div class="relative pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
+      <!-- Matching Showroom Check/Grid Backdrop -->
+      <div class="brand-showroom-grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="container-custom relative z-10">
+        <SectionHeading
+          title="Automotive Products and Solutions"
+          subtitle="Genuine fuel-system treatments from IFTEX (associated since 2002) alongside suspension enhancement modulators and aerodynamic wiper blades from Roger Motors (associated since 2016)."
+        />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 xl:gap-4 mt-8 sm:mt-12 items-stretch">
+          {productsData.map((product) => (
+            <ProductCard product={product} variant="showroom" />
+          ))}
+        </div>
+
+        <div class="mt-8 sm:mt-12 text-center">
+          <a
+            href="/products"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-[#17191C] hover:text-white border-2 border-black shadow-xs transition-colors min-h-[44px]"
+          >
+            <span>VIEW DETAILED PRODUCT SPECIFICATIONS</span>
+            <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const productShowroom = document.querySelector<HTMLElement>('[data-product-showroom]');
+    if (productShowroom) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cards = Array.from(productShowroom.querySelectorAll<HTMLElement>('[data-showroom-card]'));
+
+      cards.forEach((card) => {
+        const frontFace = card.querySelector<HTMLElement>('[data-showroom-front]');
+        const backFace = card.querySelector<HTMLElement>('[data-showroom-back]');
+        const openBtn = card.querySelector<HTMLButtonElement>('[data-showroom-flip="open"]');
+        const closeBtn = card.querySelector<HTMLButtonElement>('[data-showroom-flip="close"]');
+
+        const setFlipped = (flipped: boolean) => {
+          card.classList.toggle('is-flipped', flipped);
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+          if (frontFace) {
+            frontFace.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+            frontFace.inert = flipped;
+          }
+          if (backFace) {
+            backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+            backFace.inert = !flipped;
+          }
+          if (flipped) {
+            window.setTimeout(() => closeBtn?.focus({ preventScroll: true }), 260);
+          } else {
+            window.setTimeout(() => openBtn?.focus({ preventScroll: true }), 260);
+          }
+        };
+
+        if (backFace) backFace.inert = true;
+
+        openBtn?.addEventListener('click', () => setFlipped(true));
+        closeBtn?.addEventListener('click', () => setFlipped(false));
+
+        if (!reducedMotion) {
+          card.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse' || card.classList.contains('is-flipped')) return;
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 9;
+            const rotX = (0.5 - py) * 7;
+            card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            card.style.setProperty('--tilt-x', `${rotX.toFixed(2)}deg`);
+            card.style.setProperty('--tilt-y', `${rotY.toFixed(2)}deg`);
+          });
+
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+          });
+        }
+      });
+    }
+  </script>
+
+  <!-- Interactive Workshop Infrastructure Bay Console (All 9 Bays) -->
+  <WorkshopBayConsole />
+
+  <!-- Historical Photography Exhibition Wall -->
+  <GalleryArchiveWall />
+
+  <!-- Business Contact Information Section (Light Correspondence Stationery & Envelope-Fold Backdrop) -->
+  <section class="contact-desk-section relative overflow-x-clip py-12 sm:py-20 lg:py-24" aria-labelledby="contact-section-heading">
+    <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <!-- Faint horizontal ruled letter-paper lines -->
+      <div class="contact-ruled-lines absolute inset-0"></div>
+
+      <!-- Subtle double brass stationery margin rule (desktop) -->
+      <div class="contact-margin-rule hidden lg:block absolute inset-y-0 left-11" aria-hidden="true"></div>
+
+      <!-- Architectural Origami Envelope Crease Lines & Minimal Correspondence Motifs (Zero Circles) -->
+      <svg
+        viewBox="0 0 1440 640"
+        preserveAspectRatio="xMidYMid slice"
+        class="absolute inset-0 w-full h-full"
+        fill="none"
+      >
+        <!-- Crisp full-bleed diagonal envelope fold creases -->
+        <g stroke="#334155" stroke-width="1" opacity="0.09">
+          <line x1="0" y1="0" x2="720" y2="335" />
+          <line x1="1440" y1="0" x2="720" y2="335" />
+          <line x1="0" y1="640" x2="540" y2="251" />
+          <line x1="1440" y1="640" x2="900" y2="251" />
+        </g>
+
+        <!-- Fine heritage-gold corner accents following the crease angle -->
+        <g stroke="#9E7D36" stroke-width="1.4" opacity="0.2">
+          <polyline points="28,72 28,28 72,28" />
+          <polyline points="1412,72 1412,28 1368,28" />
+          <polyline points="28,568 28,612 72,612" />
+          <polyline points="1412,568 1412,612 1368,612" />
+        </g>
+
+        <!-- Left Margin: Minimal Folded Envelope Watermark -->
+        <g transform="translate(116 320) rotate(-7)" stroke="#1E293B" stroke-width="1.5" opacity="0.11">
+          <rect x="-56" y="-36" width="112" height="72" rx="4" fill="#FFFFFF" fill-opacity="0.45" />
+          <polyline points="-54,-34 0,8 54,-34" />
+          <line x1="-54" y1="34" x2="-18" y2="-4" />
+          <line x1="54" y1="34" x2="18" y2="-4" />
+        </g>
+
+        <!-- Right Margin: Minimal Stacked Correspondence / Calling-Card Lines -->
+        <g transform="translate(1322 318) rotate(6)" opacity="0.12">
+          <rect x="-54" y="-34" width="108" height="68" rx="4" fill="#FFFFFF" fill-opacity="0.4" stroke="#9E7D36" stroke-width="1.4" />
+          <rect x="-64" y="-44" width="108" height="68" rx="4" fill="#FFFFFF" fill-opacity="0.55" stroke="#1E293B" stroke-width="1.5" />
+          <line x1="-48" y1="-26" x2="2" y2="-26" stroke="#9E7D36" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="-48" y1="-10" x2="26" y2="-10" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="-48" y1="2" x2="18" y2="2" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="-48" y1="14" x2="6" y2="14" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+      </svg>
+
+      <!-- Soft radial highlight behind the dispatch card so text stays crisp -->
+      <div class="contact-desk-glow absolute inset-0"></div>
+    </div>
+
+    <div class="container-custom relative z-10">
+      <div class="mb-8 sm:mb-12 text-center mx-auto max-w-3xl">
+        <h2
+          id="contact-section-heading"
+          class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight leading-tight text-slate-900 break-words"
+        >
+          Business Contact Information
+        </h2>
+        <p class="mt-2.5 sm:mt-3.5 text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600">
+          Precision Auto Service is located in Kolhapur, Maharashtra. Reach out directly via telephone or email for information regarding our services, tyres, or distributed products.
+        </p>
+      </div>
 
       <ContactDetails />
     </div>
   </section>
 </MainLayout>
+
+<style>
+  .contact-desk-section {
+    background: linear-gradient(180deg, rgba(246, 247, 249, 0.94) 0%, rgba(236, 239, 244, 0.92) 50%, rgba(246, 247, 249, 0.94) 100%);
+  }
+
+  .contact-ruled-lines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 37px,
+      rgba(30, 41, 59, 0.042) 37px,
+      rgba(30, 41, 59, 0.042) 38px
+    );
+  }
+
+  .contact-margin-rule {
+    width: 5px;
+    border-left: 1px solid rgba(197, 160, 89, 0.28);
+    border-right: 1px solid rgba(197, 160, 89, 0.16);
+  }
+
+  .contact-desk-glow {
+    background: radial-gradient(ellipse 52% 58% at 50% 52%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.14) 62%, transparent 100%);
+  }
+
+  .contact-desk-section :global(.cd-notch) {
+    background-color: #EEF1F5;
+  }
+</style>

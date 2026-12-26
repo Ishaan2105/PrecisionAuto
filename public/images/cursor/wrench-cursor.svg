@@ -1,8 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
   <defs>
-    <filter id="cursorShadow" x="-20%" y="-20%" width="150%" height="150%">
-      <feDropShadow dx="1" dy="1" stdDeviation="0.5" flood-color="#000000" flood-opacity="0.8"/>
+    <linearGradient id="cSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="50%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <filter id="cShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0.6" dy="0.8" stdDeviation="0.5" flood-color="#000000" flood-opacity="0.6" />
     </filter>
   </defs>
-  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADsklEQVR4nO2WS28bVRSA773jqWfiseOxPRPbY9d5OrHrOgEXvypTkweP1EljWllZpFKAAAKxQSwiQTesGgnxB2ARo25IUSmbQkkjwAEpVdMfADTOw9hRHJFadju249dFRnUUsaI0HrHotzpz7pHOd3XPvRoAAAAsy8LZ2dnB5Z9/+e7O6t21+eiVG8MjL74CpCIUCvUvfHV15V58DWeyWZx7IOJkagdPT7/2QbN7w0bg9XlfnpycnAcA6EOhsRrH8aBU2q8ZDYbT5XL5TtMMOjs7SbPZLKvHCCFzMBj8slQq4/RuulSr1bAgCFfqS83qj5xOZ7vH4+lYWlr63Ofz5acuTt3KZu+DB7kchhCC0dHRHgihtlkCskwmU0gkEmw2m8vPR6N/tqqVxZuL35bu/RaXnT9/Ab/59lsnotHos+Vy+ftmCKBYLJYMBoOnksk/jiECiS20gspmHh6z9tpQ9ItolaJIZmxs7L3D83Lk8DyPZmZmPjUKwrsfXrp0l+f5a5FIJHl57jLOZO/jSq2Kw+FwU24EbAQsy8qcTucnA88MeBcWFq6KD8VFOUVFyqWShWXZ1q6uLm5lZeX9fD6/2hQBnuPJPlvfaYTQFMa4HwP8daVcWdvc3Izv7Oz8CgDgVCrVgJplb29ubKSPXOARBEEQnQih+uRzGOMERVFVm93Wsp1K/ZBMpko6TqfXarT01tbWZrFYxEACEIRQYWlvPyMIptZ6gmVZtc1uP6nT6f5+P54E+DjFFovFSRDE3u7u7jZEUM5xXA/AILm+vp6RRKCORqM5TtM0Ku7vJ3iOY0RR5EmSrKS2U1vFwuMfCQT/AYVCoRYEwZjeTf+eF/NkS0sLo9fr28qVysZ6PC4CKWAYhrLb7QFVq0r+aCOkzWZ7zuP1nABSQRCEzOFwnO3o6OAaOZ1O1xsIBM7xPP/EA/qv6bP1jTtOOvob33K5XO12uy/29vYeiDUdg8EQcLlcZw+lCKu155zb7fZJJtHW1mb3er1vMAxzMNwajabfdcp1QTIJrVZ7fOLVic8EwUg3ckNDw2e6u7vDDMMQ/6xHRy2wt7eXiP0Y+8jv992wWnva6z+8NE0NmEymuZGRwVWapqQZToIg6HB44qfh4aGIWq2WkSQ5OD4+vqxUKj8+/P6gZglUq9XC9evfvJDL5V4ym82vAwCXVSrlnCAIIoSQatRBIAFGo3Ha7/dPFQr5a4uLt25Xq9VsrVZbl6L3AQghk1wuf0cmkz1fPyFJmz/lKf9r/gICkjjJEXp1AwAAAABJRU5ErkJggg==" width="32" height="32" preserveAspectRatio="xMinYMin meet" filter="url(#cursorShadow)" />
+  <g filter="url(#cShadow)">
+    <g transform="translate(3.4 2.4) rotate(36) scale(0.074) translate(0 30)">
+      <path
+        d="M 4 -34 C 14 -64, 52 -74, 88 -62 C 108 -55, 118 -37, 134 -24 L 344 -26 C 355 -34, 376 -36, 391 -23 C 406 -11, 406 11, 391 23 C 376 36, 355 34, 344 26 L 132 24 C 118 39, 102 52, 74 54 C 42 56, 18 48, 10 38 C 6 33, 8 26, 14 23 L 66 20 C 72 19, 75 15, 75 9 L 75 -11 C 75 -17, 71 -21, 64 -21 L 6 -23 C 1 -24, 1 -29, 4 -34 Z M 386 0 A 16 16 0 1 0 354 0 A 16 16 0 1 0 386 0 Z"
+        fill="url(#cSteel)"
+        fill-rule="evenodd"
+        stroke="#0F1012"
+        stroke-width="14"
+        stroke-linejoin="round"
+      />
+      <!-- Solid filled dark handle panel + gold inlay -->
+      <rect x="142" y="-14" width="188" height="28" rx="14" fill="#272D35" stroke="#0F1012" stroke-width="6" />
+      <line x1="162" y1="0" x2="310" y2="0" stroke="#D4AF37" stroke-width="9" stroke-linecap="round" />
+      <!-- Worm gear cutout -->
+      <rect x="76" y="4" width="34" height="26" rx="5" fill="#17191C" stroke="#0F1012" stroke-width="6" />
+      <line x1="86" y1="8" x2="90" y2="26" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round" />
+      <line x1="98" y1="8" x2="102" y2="26" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round" />
+    </g>
+  </g>
 </svg>

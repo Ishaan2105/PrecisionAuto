@@ -1,9 +1,6 @@
-<!-- Automotive Scroll Choreography: Redline Progress Bar, Rolling Wheel Dial & Distinct Per-Section Garage Animations -->
+<!-- Automotive Scroll Choreography: Rolling Wheel Dial & Distinct Per-Section Garage Animations -->
 
-<!-- 1. Top Redline Scroll Progress Bar -->
-<div class="scroll-redline-bar" data-scroll-progress aria-hidden="true"></div>
-
-<!-- 2. Subtle Rolling Alloy Wheel & Trip-Odometer Scroll-to-Top Indicator (Desktop) -->
+<!-- 1. Subtle Rolling Alloy Wheel & Trip-Odometer Scroll-to-Top Indicator (Desktop) -->
 <button
   type="button"
   class="scroll-wheel-widget hidden md:flex"
@@ -13,20 +10,76 @@
 >
   <span class="scroll-wheel-rotor" data-scroll-wheel-rotor aria-hidden="true">
     <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none">
-      <!-- Outer tyre rubber ring -->
-      <circle cx="32" cy="32" r="29" stroke="#17191C" stroke-width="4" />
-      <!-- Tread notch marks -->
-      <circle cx="32" cy="32" r="29" stroke="#F8F9FA" stroke-width="4" stroke-dasharray="3 6.1" />
-      <!-- Alloy rim inner ring -->
-      <circle cx="32" cy="32" r="22" stroke="#17191C" stroke-width="1.6" />
-      <!-- 5 precision alloy spokes -->
-      <line x1="32" y1="32" x2="32" y2="11" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
-      <line x1="32" y1="32" x2="52" y2="25.5" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
-      <line x1="32" y1="32" x2="44.3" y2="49" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
-      <line x1="32" y1="32" x2="19.7" y2="49" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
-      <line x1="32" y1="32" x2="12" y2="25.5" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" />
-      <!-- Heritage gold center lug cap -->
-      <circle cx="32" cy="32" r="5" fill="#C5A059" stroke="#17191C" stroke-width="1.5" />
+      <defs>
+        <radialGradient id="pasTyreRubber" cx="50%" cy="50%" r="50%">
+          <stop offset="68%" stop-color="#111316" />
+          <stop offset="82%" stop-color="#272C33" />
+          <stop offset="93%" stop-color="#17191C" />
+          <stop offset="100%" stop-color="#0B0D0F" />
+        </radialGradient>
+        <radialGradient id="pasAlloyWell" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1F242B" />
+          <stop offset="72%" stop-color="#363D47" />
+          <stop offset="100%" stop-color="#1A1E24" />
+        </radialGradient>
+        <linearGradient id="pasRimLip" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F1F5F9" />
+          <stop offset="45%" stop-color="#94A3B8" />
+          <stop offset="100%" stop-color="#E2E8F0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Solid thick rubber tyre sidewall -->
+      <circle cx="32" cy="32" r="30.2" fill="url(#pasTyreRubber)" stroke="#000000" stroke-width="1" />
+      <!-- Subtle outer rubber tread shoulder blocks (all dark, realistic tyre profile) -->
+      <circle cx="32" cy="32" r="29.4" stroke="#090A0C" stroke-width="2" stroke-dasharray="4.2 5.0" />
+      <!-- Inner sidewall molding ring -->
+      <circle cx="32" cy="32" r="24.2" stroke="#363C45" stroke-width="1" opacity="0.85" />
+      <!-- Subtle valve stem mark / tire sidewall tick so rotation reads crisply -->
+      <rect x="30.6" y="6.8" width="2.8" height="2.4" rx="0.7" fill="#C5A059" opacity="0.85" />
+
+      <!-- Alloy wheel well & machined outer rim barrel lip -->
+      <circle cx="32" cy="32" r="20.4" fill="url(#pasAlloyWell)" stroke="url(#pasRimLip)" stroke-width="2.4" />
+
+      <!-- Brushed steel brake disc peeking behind the alloy spokes -->
+      <circle cx="32" cy="32" r="14.6" fill="#475569" stroke="#64748B" stroke-width="0.9" opacity="0.7" />
+      <circle cx="32" cy="32" r="11.2" stroke="#334155" stroke-width="0.8" stroke-dasharray="2 2.4" opacity="0.85" />
+
+      <!-- 5 sculpted split/twin alloy spokes (evenly rotated every 72 deg) -->
+      <g stroke-linejoin="round">
+        <g transform="rotate(0 32 32)">
+          <path d="M27.8 25 L26.2 12.6 L29.2 12.2 L30.8 24.4 Z" fill="#E2E8F0" stroke="#0F1012" stroke-width="0.7" />
+          <path d="M36.2 25 L37.8 12.6 L34.8 12.2 L33.2 24.4 Z" fill="#CBD5E1" stroke="#0F1012" stroke-width="0.7" />
+        </g>
+        <g transform="rotate(72 32 32)">
+          <path d="M27.8 25 L26.2 12.6 L29.2 12.2 L30.8 24.4 Z" fill="#E2E8F0" stroke="#0F1012" stroke-width="0.7" />
+          <path d="M36.2 25 L37.8 12.6 L34.8 12.2 L33.2 24.4 Z" fill="#CBD5E1" stroke="#0F1012" stroke-width="0.7" />
+        </g>
+        <g transform="rotate(144 32 32)">
+          <path d="M27.8 25 L26.2 12.6 L29.2 12.2 L30.8 24.4 Z" fill="#E2E8F0" stroke="#0F1012" stroke-width="0.7" />
+          <path d="M36.2 25 L37.8 12.6 L34.8 12.2 L33.2 24.4 Z" fill="#CBD5E1" stroke="#0F1012" stroke-width="0.7" />
+        </g>
+        <g transform="rotate(216 32 32)">
+          <path d="M27.8 25 L26.2 12.6 L29.2 12.2 L30.8 24.4 Z" fill="#E2E8F0" stroke="#0F1012" stroke-width="0.7" />
+          <path d="M36.2 25 L37.8 12.6 L34.8 12.2 L33.2 24.4 Z" fill="#CBD5E1" stroke="#0F1012" stroke-width="0.7" />
+        </g>
+        <g transform="rotate(288 32 32)">
+          <path d="M27.8 25 L26.2 12.6 L29.2 12.2 L30.8 24.4 Z" fill="#E2E8F0" stroke="#0F1012" stroke-width="0.7" />
+          <path d="M36.2 25 L37.8 12.6 L34.8 12.2 L33.2 24.4 Z" fill="#CBD5E1" stroke="#0F1012" stroke-width="0.7" />
+        </g>
+      </g>
+
+      <!-- Hub barrel & 5 chrome lug nuts -->
+      <circle cx="32" cy="32" r="9.4" fill="#1E232A" stroke="#CBD5E1" stroke-width="1" />
+      <circle cx="32" cy="25.2" r="1.3" fill="#E2E8F0" />
+      <circle cx="38.5" cy="29.9" r="1.3" fill="#E2E8F0" />
+      <circle cx="36" cy="37.5" r="1.3" fill="#E2E8F0" />
+      <circle cx="28" cy="37.5" r="1.3" fill="#E2E8F0" />
+      <circle cx="25.5" cy="29.9" r="1.3" fill="#E2E8F0" />
+
+      <!-- Heritage-gold center wheel cap -->
+      <circle cx="32" cy="32" r="4.2" fill="#C5A059" stroke="#0F1012" stroke-width="1.1" />
+      <circle cx="32" cy="32" r="1.4" fill="#17191C" />
     </svg>
   </span>
   <span class="scroll-wheel-readout" aria-hidden="true">
@@ -36,35 +89,7 @@
 </button>
 
 <style is:global>
-  /* --- 1. Top Redline Scroll Progress Bar --- */
-  .scroll-redline-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    z-index: 60;
-    pointer-events: none;
-    background: linear-gradient(90deg, #C5A059 0%, #D4AF37 68%, #EF4444 100%);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      @keyframes pas-redline-progress {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-      }
-
-      .scroll-redline-bar {
-        animation: pas-redline-progress auto linear;
-        animation-timeline: scroll(root block);
-      }
-    }
-  }
-
-  /* --- 2. Rolling Wheel + Trip-Meter Back-to-Top Widget --- */
+  /* --- 1. Rolling Wheel + Trip-Meter Back-to-Top Widget --- */
   .scroll-wheel-widget {
     position: fixed;
     right: 1.15rem;
@@ -245,16 +270,27 @@
       transform: translate3d(0, -28px, 0);
     }
 
-    /* Settled visible state for all variants */
+    /* Settled visible state for all variants (avoid permanent clip-path / perspective layers that clip 2px borders) */
     [data-pas-reveal].is-revealed {
       opacity: 1;
-      transform: perspective(920px) rotateX(0deg) translate3d(0, 0, 0) scale(1) scaleY(1) rotate(0deg) skewX(0deg);
+      transform: translate3d(0, 0, 0);
+    }
+
+    [data-pas-reveal='hood-flip'].is-revealed {
+      transform: perspective(920px) rotateX(0deg) translate3d(0, 0, 0);
+    }
+
+    [data-pas-reveal='overhead-shutter'].is-revealed,
+    [data-pas-reveal='diag-chassis'].is-revealed,
+    [data-pas-reveal='wipe-left'].is-revealed {
       clip-path: inset(0 0 0 0);
     }
 
-    /* Once settled on screen, release transform/delay so card hover lifts stay razor-snappy */
+    /* Once settled on screen, release transform/clip-path/will-change so borders, shadows & hover lifts stay razor-crisp */
     [data-pas-reveal].is-revealed.is-hover-ready {
       will-change: auto;
+      transform: none;
+      clip-path: none;
       transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
     }
 
@@ -267,29 +303,6 @@
       transition-duration: 0ms;
       transition-delay: 0ms;
     }
-
-    /* Unique subtle torque accent rule under revealed headings */
-    [data-pas-heading]::after {
-      content: '';
-      display: block;
-      width: 3.25rem;
-      height: 3px;
-      margin-top: 0.6rem;
-      background: linear-gradient(90deg, #C5A059 0%, #EF4444 100%);
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
-    }
-
-    [data-pas-heading].text-center::after,
-    .text-center > [data-pas-heading]::after {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    [data-pas-heading].is-revealed::after {
-      transform: scaleX(1);
-    }
   }
 </style>
 
@@ -297,8 +310,7 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
 
-  // --- Scroll progress / rolling wheel / trip readout ---
-  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  // --- Rolling wheel / trip readout ---
   const wheelBtn = document.querySelector<HTMLButtonElement>('[data-scroll-wheel-btn]');
   const wheelRotor = document.querySelector<HTMLElement>('[data-scroll-wheel-rotor]');
   const pctEl = document.querySelector<HTMLElement>('[data-scroll-pct]');
@@ -325,9 +337,6 @@
     }
 
     if (!prefersReduced && !supportsScrollTimeline) {
-      if (progressBar) {
-        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
       if (wheelRotor) {
         wheelRotor.style.transform = `rotate(${(ratio * 1080).toFixed(1)}deg)`;
       }
@@ -357,7 +366,6 @@
         media: string;
         block: string;
         stagger: number;
-        withUnderline?: boolean;
       }
 
       const themes: Record<string, SectionTheme> = {
@@ -368,7 +376,6 @@
           media: 'overhead-shutter',
           block: 'bay-lift',
           stagger: 80,
-          withUnderline: true,
         },
         'pit-drive-in': {
           name: 'pit-drive-in',
@@ -393,7 +400,6 @@
           media: 'iris-zoom',
           block: 'iris-zoom',
           stagger: 55,
-          withUnderline: true,
         },
         'hood-flip': {
           name: 'hood-flip',
@@ -418,7 +424,6 @@
           media: 'wing-left',
           block: 'wing-left',
           stagger: 80,
-          withUnderline: true,
         },
         'diag-chassis': {
           name: 'diag-chassis',
@@ -464,6 +469,7 @@
         'rogerab': 'hood-flip',
       };
 
+      const sectionTargets = new Map<HTMLElement, HTMLElement[]>();
       const register = (el: HTMLElement, variant: string, delayMs: number, durationMs?: number) => {
         if (el.closest('header, footer, dialog, [data-ribbon-root], .rpm-clock')) return;
         if (el.hasAttribute('data-pas-reveal') || el.parentElement?.closest('[data-pas-reveal]')) return;
@@ -473,6 +479,12 @@
         if (delayMs > 0) el.style.setProperty('--pas-delay', `${delayMs}ms`);
         if (durationMs) el.style.setProperty('--pas-dur', `${durationMs}ms`);
         targets.push(el);
+        const ownerSection = el.closest<HTMLElement>('main > section');
+        if (ownerSection) {
+          const list = sectionTargets.get(ownerSection) || [];
+          list.push(el);
+          sectionTargets.set(ownerSection, list);
+        }
       };
 
       const sections = Array.from(main.querySelectorAll<HTMLElement>(':scope > section'));
@@ -494,7 +506,6 @@
         // 1. Section heading (distinct motion per section!)
         const heading = section.querySelector<HTMLElement>('h2');
         if (heading && !heading.closest('.card-dark, article, [data-ribbon-root]')) {
-          if (theme.withUnderline) heading.setAttribute('data-pas-heading', '');
           register(heading, theme.heading, 0);
         }
 
@@ -549,47 +560,86 @@
         });
       });
 
+      const SECTION_TRIGGER_RATIO = 0.233; // Wait until 23.3% of the section has passed into view
       const hoverTimers = new WeakMap<HTMLElement, number>();
+      const revealedSections = new WeakSet<HTMLElement>();
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const el = entry.target as HTMLElement;
-            const prevTimer = hoverTimers.get(el);
-            if (prevTimer) {
-              window.clearTimeout(prevTimer);
-              hoverTimers.delete(el);
-            }
-
-            if (entry.isIntersecting) {
-              el.classList.remove('is-hover-ready');
-              // Ensure browser has committed the off-screen start frame before transitioning in
-              void el.offsetWidth;
-              el.classList.add('is-revealed');
-
-              const delayVal = parseInt(el.style.getPropertyValue('--pas-delay') || '0', 10) || 0;
-              const inlineDur = parseInt(el.style.getPropertyValue('--pas-dur') || '0', 10);
-              const durVal = inlineDur > 0 ? inlineDur : 740;
-              const tId = window.setTimeout(() => {
-                if (el.classList.contains('is-revealed')) {
-                  el.classList.add('is-hover-ready');
-                }
-                hoverTimers.delete(el);
-              }, durVal + delayVal + 40);
-              hoverTimers.set(el, tId);
-            } else {
-              // Reset instantly once completely outside the viewport so scrolling back replays cleanly
-              el.classList.remove('is-revealed', 'is-hover-ready');
-            }
-          });
-        },
-        {
-          threshold: 0,
-          rootMargin: '-12px 0px -28px 0px',
+      const revealElement = (el: HTMLElement) => {
+        const prevTimer = hoverTimers.get(el);
+        if (prevTimer) {
+          window.clearTimeout(prevTimer);
+          hoverTimers.delete(el);
         }
-      );
+        el.classList.remove('is-hover-ready');
+        // Ensure browser has committed the off-screen start frame before transitioning in
+        void el.offsetWidth;
+        el.classList.add('is-revealed');
 
-      targets.forEach((el) => observer.observe(el));
+        const delayVal = parseInt(el.style.getPropertyValue('--pas-delay') || '0', 10) || 0;
+        const inlineDur = parseInt(el.style.getPropertyValue('--pas-dur') || '0', 10);
+        const durVal = inlineDur > 0 ? inlineDur : 740;
+        const tId = window.setTimeout(() => {
+          if (el.classList.contains('is-revealed')) {
+            el.classList.add('is-hover-ready');
+          }
+          hoverTimers.delete(el);
+        }, durVal + delayVal + 40);
+        hoverTimers.set(el, tId);
+      };
+
+      const resetElement = (el: HTMLElement) => {
+        const prevTimer = hoverTimers.get(el);
+        if (prevTimer) {
+          window.clearTimeout(prevTimer);
+          hoverTimers.delete(el);
+        }
+        // Reset instantly once completely outside the viewport so scrolling back replays cleanly
+        el.classList.remove('is-revealed', 'is-hover-ready');
+      };
+
+      let sectionTicking = false;
+      const updateSectionReveals = () => {
+        sectionTicking = false;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+
+        sectionTargets.forEach((elements, section) => {
+          const rect = section.getBoundingClientRect();
+          const isOffScreen = rect.top >= vh || rect.bottom <= 0;
+
+          if (isOffScreen) {
+            if (revealedSections.has(section)) {
+              revealedSections.delete(section);
+              elements.forEach(resetElement);
+            }
+            return;
+          }
+
+          if (revealedSections.has(section)) return;
+
+          // Pixels of the section visible past the entering edge (down-scroll: from bottom, up-scroll: from top)
+          const visibleFromBottom = vh - rect.top;
+          const visibleFromTop = rect.bottom;
+          const enteredPx = Math.min(visibleFromBottom, visibleFromTop);
+          // Require 23.3% of the section (capped safely on ultra-tall sections so content isn't stuck hidden on short screens)
+          const triggerPx = Math.min(rect.height * SECTION_TRIGGER_RATIO, vh * 0.55);
+
+          if (enteredPx >= triggerPx) {
+            revealedSections.add(section);
+            elements.forEach(revealElement);
+          }
+        });
+      };
+
+      const scheduleSectionReveals = () => {
+        if (!sectionTicking) {
+          sectionTicking = true;
+          requestAnimationFrame(updateSectionReveals);
+        }
+      };
+
+      window.addEventListener('scroll', scheduleSectionReveals, { passive: true });
+      window.addEventListener('resize', scheduleSectionReveals, { passive: true });
+      updateSectionReveals();
 
       // Replayable odometer tick-up for big heritage numerals (1969, 57, 3)
       const statCandidates = Array.from(main.querySelectorAll<HTMLElement>('span')).filter((el) => {
@@ -641,7 +691,7 @@
             statRafs.set(el, requestAnimationFrame(step));
           });
         },
-        { threshold: 0.2 }
+        { threshold: 0.233 }
       );
 
       statCandidates.forEach((el) => statObserver.observe(el));

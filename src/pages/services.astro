@@ -8,197 +8,934 @@ import { businessData } from '../data/business';
 import { siteConfig } from '../config/site';
 
 const pageTitle = "Automotive Services | Precision Auto Service";
-const pageDescription = "Comprehensive car servicing, underchassis cleaning, complimentary inspection reports, computerized wheel alignment & balancing, Goodyear & Continental tyres in Kolhapur.";
+const pageDescription = "Comprehensive car servicing, underchassis cleaning, inspection reports, computerized wheel alignment & balancing, Goodyear & Continental tyres in Kolhapur.";
+
+const groupMap: Record<string, { key: string; tag: string }> = {
+  'car-servicing': { key: 'mechanical', tag: 'Mechanical' },
+  'car-inspection': { key: 'mechanical', tag: '1969 USP' },
+  'car-washing': { key: 'care', tag: 'Wash Bay' },
+  'wheel-alignment': { key: 'wheels', tag: 'Geometry' },
+  'wheel-balancing': { key: 'wheels', tag: 'Rotation' },
+  'tyre-sales': { key: 'wheels', tag: 'Dealership' },
+  'car-detailing': { key: 'care', tag: 'Interior' },
+};
+
+const services = servicesData.map((srv) => {
+  const meta = groupMap[srv.id] || { key: 'mechanical', tag: 'Service' };
+  return {
+    ...srv,
+    groupKey: meta.key,
+    tag: meta.tag,
+  };
+});
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
-  <Breadcrumbs items={[{ title: 'Our Services' }]} />
+  <div class="srvp-shell relative overflow-x-clip" data-srvp-shell>
+    <!-- Slow Morphing Brushed-Steel Workshop Backdrop (matches /workshop, /products, /tyres-and-brands cadence) -->
+    <div class="srvp-morph-bg pointer-events-none" aria-hidden="true"></div>
+    <div class="srvp-morph-brush pointer-events-none" aria-hidden="true"></div>
+    <div class="srvp-hatch srvp-hatch-left pointer-events-none hidden lg:block" aria-hidden="true"></div>
+    <div class="srvp-hatch srvp-hatch-right pointer-events-none hidden lg:block" aria-hidden="true"></div>
 
-  <!-- Page Header -->
-  <section class="py-10 sm:py-16 bg-white/80 border-b border-slate-200 backdrop-blur-xs">
-    <div class="container-custom">
-      <div class="max-w-4xl">
-        <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
-          AUTOMOTIVE SERVICES &amp; CARE
-        </h1>
-        <p class="mt-2.5 sm:mt-3 text-base sm:text-xl font-heading font-bold text-heritage-gold">
-          "{businessData.motto}"
-        </p>
-        <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
-          Comprehensive vehicle servicing, deep underchassis cleaning, signature complimentary inspection reports, computerized wheel geometry, and authorised tyre fitment performed in Kolhapur with professional workshop equipment.
-        </p>
-      </div>
+    <!-- Top Brass & Charcoal Rule Bar -->
+    <div class="srvp-rule-bar relative z-10" aria-hidden="true"></div>
+
+    <!-- Compact Job-Card Mode Toggle pinned to the top-right corner (~50% smaller) -->
+    <button
+      type="button"
+      data-srvp-theme-toggle
+      aria-pressed="true"
+      class="srvp-theme-btn absolute top-[14px] right-3 sm:right-5 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[9px] leading-none font-heading font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+    >
+      <span class="srvp-theme-indicator w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+      <span data-srvp-theme-label>Job-Card Mode</span>
+    </button>
+
+    <div class="relative z-10 pr-28 sm:pr-32 srvp-breadcrumbs-wrap">
+      <Breadcrumbs items={[{ title: 'Our Services' }]} />
     </div>
-  </section>
 
-  <!-- Signature USP Hero Highlight: Complimentary Inspection Report -->
-  <section class="py-10 sm:py-12 bg-transparent border-b border-slate-200">
-    <div class="container-custom">
-      <div class="p-5 sm:p-10 rounded-2xl bg-[#F3F4F6] border-2 border-black shadow-md relative overflow-hidden">
-        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-          <div class="space-y-2.5 sm:space-y-3 max-w-3xl">
-            <h2 class="text-xl sm:text-3xl font-heading font-black text-slate-900">
-              {businessData.signatureUSP.title}
-            </h2>
-            <p class="text-xs sm:text-base text-slate-600 leading-relaxed">
-              At a time when most service stations only washed cars, our founder introduced a complimentary vehicle inspection report with every wash. Examining fluid levels, mechanical components, and accessible undercarriage moving parts, this practice continues to define our commitment to your car's roadworthiness.
-            </p>
-          </div>
+    <!-- Page Header (tightened above & below) -->
+    <section class="relative z-10 pt-1.5 pb-3 sm:pt-2 sm:pb-4 bg-transparent">
+      <div class="container-custom">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900">
+            AUTOMOTIVE SERVICES &amp; CARE
+          </h1>
+          <p class="mt-1.5 sm:mt-2 text-base sm:text-xl font-heading font-bold text-heritage-gold">
+            "{businessData.motto}"
+          </p>
+          <p class="mt-2 text-sm sm:text-lg text-slate-600 leading-relaxed">
+            Comprehensive vehicle servicing, deep underchassis cleaning, signature inspection reports, computerized wheel geometry, and authorised tyre fitment performed in Kolhapur with professional workshop equipment.
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <div class="p-4 sm:p-5 rounded-xl bg-white border-2 border-black shadow-xs shrink-0 text-left sm:text-right w-full sm:w-auto">
-            <span class="text-[11px] sm:text-xs text-slate-500 font-semibold uppercase block">SERVICE TRADITION</span>
-            <span class="text-2xl sm:text-3xl font-heading font-black text-heritage-gold">57 Years</span>
-            <span class="text-xs text-slate-900 block mt-0.5">Continuous Practice</span>
+    <!-- Signature USP Hero Highlight: Vehicle Inspection Report -->
+    <section class="relative z-10 py-6 sm:py-8 bg-transparent">
+      <div class="container-custom">
+        <div
+          data-srvp-reveal="bay-lift"
+          class="srvp-usp-panel p-5 sm:p-8 rounded-xl bg-[#F3F4F6] border-2 border-black shadow-md relative overflow-hidden"
+        >
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+            <div class="space-y-2 max-w-3xl">
+              <h2 class="text-xl sm:text-3xl font-heading font-black text-slate-900">
+                {businessData.signatureUSP.title}
+              </h2>
+              <p class="text-xs sm:text-base text-slate-700 leading-relaxed">
+                At a time when most service stations only washed cars, our founder introduced a vehicle inspection report with every wash. Examining fluid levels, mechanical components, and accessible undercarriage moving parts, this practice continues to define our commitment to your car's roadworthiness.
+              </p>
+            </div>
+
+            <div class="srvp-usp-stat p-4 sm:p-5 rounded-xl bg-white border-2 border-black shrink-0 text-left sm:text-right w-full sm:w-auto">
+              <span class="text-[10px] sm:text-xs text-slate-500 font-mono font-bold uppercase tracking-wider block">Service Tradition</span>
+              <span class="text-2xl sm:text-3xl font-heading font-black text-heritage-dark">57 Years</span>
+              <span class="text-xs text-slate-900 font-semibold block mt-0.5">Continuous Practice</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Detailed Service Showcase (Iterating over core services with alternating layout) -->
-  <section class="py-12 sm:py-20 bg-transparent divide-y divide-slate-200">
-    {servicesData.map((service, index) => {
-      const isEven = index % 2 === 1;
-      return (
-        <article id={service.id} class="py-12 sm:py-20 first:pt-0 last:pb-0 scroll-mt-24">
-          <div class="container-custom">
-            <div class={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center ${isEven ? 'lg:flex-row-reverse' : ''}`}>
-              
-              <!-- Service Media Image (lg:col-span-6) -->
-              <div class={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                <div class="relative w-full aspect-[16/10] bg-[#F3F4F6] rounded-xl overflow-hidden border-2 border-black shadow-md">
-                  {service.image ? (
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      width="700"
-                      height="438"
-                      loading="lazy"
-                      class="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <PhotoPlaceholder />
-                  )}
-                </div>
-              </div>
-
-              <!-- Service Narrative & Highlights (lg:col-span-6) -->
-              <div class={`lg:col-span-6 space-y-5 sm:space-y-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                <div>
-                  <span class="text-[11px] sm:text-xs font-heading font-bold text-heritage-gold tracking-widest uppercase block mb-1">
-                    PRECISION AUTO SERVICE
+    <!-- Detailed Service Job-Card Sheets (all 7 services, filterable + interactive checklists) -->
+    <section class="relative z-10 py-6 sm:py-12 bg-transparent">
+      <div class="container-custom space-y-6 sm:space-y-10">
+        {services.map((service, index) => {
+          const isEven = index % 2 === 1;
+          const revealCycle = [
+            'bay-lift',
+            'hood-flip',
+            'drive-left',
+            'tyre-roll',
+            'shutter-drop',
+            'drive-right',
+            'iris-snap',
+          ];
+          const revealAnim = revealCycle[index % revealCycle.length];
+          return (
+            <article
+              id={service.id}
+              data-srvp-card
+              data-srvp-reveal={revealAnim}
+              data-srvp-group={service.groupKey}
+              style={`--stagger: ${index * 110}ms;`}
+              class="srvp-clipboard rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden scroll-mt-24"
+            >
+              <!-- Stamped Clipboard Top Clasp Bar -->
+              <div class={`srvp-clasp border-b-2 border-black flex items-center justify-end ${service.isUSP ? 'px-4 sm:px-6 py-2' : 'h-3'}`}>
+                {service.isUSP && (
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#C5A059] border border-black text-[9px] font-heading font-black uppercase tracking-[0.12em] text-[#0F1012]">
+                    <span aria-hidden="true">&#9733;</span>
+                    <span>1969 Signature USP</span>
                   </span>
-                  <h2 class="text-xl sm:text-3xl font-heading font-black text-slate-900 tracking-tight">
-                    {service.title}
-                  </h2>
-                </div>
-
-                <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {service.fullDescription.map((paragraph) => (
-                    <p>{paragraph}</p>
-                  ))}
-                </div>
-
-                <div class="pt-4 border-t border-slate-200">
-                  <h3 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-3">
-                    Service Focus &amp; Parameters:
-                  </h3>
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600">
-                    {service.keyHighlights.map((highlight) => (
-                      <li class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-heritage-gold flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                )}
               </div>
 
-            </div>
-          </div>
-        </article>
-      );
-    })}
-  </section>
+              <!-- Alternating Clipboard Content Grid -->
+              <div class="p-4 sm:p-7 lg:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                  <!-- Service Media Image (lg:col-span-5) -->
+                  <div class={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <div class="relative w-full aspect-[16/10] bg-white rounded-lg overflow-hidden border-2 border-black">
+                      {service.image ? (
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          width="700"
+                          height="438"
+                          loading="lazy"
+                          class="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <PhotoPlaceholder />
+                      )}
+                    </div>
+                  </div>
 
-  <!-- Four Core Principles Section -->
-  <section class="py-16 sm:py-20 bg-white/60 border-t border-b border-slate-200 backdrop-blur-xs" aria-labelledby="principles-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Our Four Core Service Principles"
-        subtitle="Every vehicle undergoing service at Precision Auto Service is evaluated against these four standards."
-      />
+                  <!-- Service Narrative & Interactive Checklist (lg:col-span-7) -->
+                  <div class={`lg:col-span-7 space-y-4 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-slate-900 tracking-tight leading-snug">
+                      {service.title}
+                    </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-        {businessData.fourPrinciples.map((principle) => (
-          <div class="card-dark p-6 shadow-xs flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <span class="text-2xl font-heading font-black text-heritage-gold/50">
-                0{principle.number}
-              </span>
-              <h3 class="text-base font-heading font-bold text-slate-900">
-                {principle.title}
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                {principle.description}
-              </p>
-            </div>
-          </div>
-        ))}
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed border-l-4 srvp-desc-bar pl-3.5">
+                      {service.fullDescription.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+
+                    <!-- Auto-Checking Service Checkpoints -->
+                    <div class="srvp-checklist-box rounded-lg border-2 border-black bg-white p-3.5 sm:p-4" data-srvp-checklist>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {service.keyHighlights.map((highlight, cIdx) => (
+                          <div
+                            style={`--chk-delay: ${220 + cIdx * 65}ms;`}
+                            class="srvp-check-row flex items-start gap-2.5 p-2.5 rounded-md border border-slate-200 bg-[#FAF9F5]"
+                          >
+                            <span class="srvp-autobox mt-0.5 w-[18px] h-[18px] rounded-[4px] border-2 border-slate-400 bg-white flex items-center justify-center shrink-0" aria-hidden="true">
+                              <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="srvp-check-path" d="M5 12.5 9.5 17 19 7.5" />
+                              </svg>
+                            </span>
+                            <span class="text-[11px] sm:text-xs font-medium text-slate-800 leading-snug srvp-check-text">
+                              {highlight}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Generational Vehicles Catered -->
-  <section class="py-16 bg-transparent border-b border-slate-200">
-    <div class="container-custom text-center max-w-4xl">
-      <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
-        Catering to Every Era of Automobiles
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-        From vintage classics to modern petrol, diesel, hybrid, and electric vehicles, our technicians combine mechanical experience with contemporary diagnostic systems.
-      </p>
+    <!-- Four Core Principles Section -->
+    <section class="relative z-10 py-12 sm:py-16 bg-transparent" aria-labelledby="principles-heading">
+      <div class="container-custom">
+        <SectionHeading
+          title="Our Four Core Service Principles"
+          subtitle="Every vehicle undergoing service at Precision Auto Service is evaluated against these four standards."
+        />
 
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        {businessData.generationalReach.vehicleCategories.map((cat) => (
-          <span class="px-3.5 py-1.5 rounded-sm bg-white border border-slate-300 border-l-2 border-l-heritage-gold text-xs font-bold text-slate-800 shadow-xs">
-            {cat}
-          </span>
-        ))}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10 items-stretch">
+          {businessData.fourPrinciples.map((principle, idx) => {
+            const vbX = idx * 326;
+            const bodyId = `srvp-limo-body-${idx}`;
+            const glassId = `srvp-limo-glass-${idx}`;
+            const headGlowId = `srvp-limo-head-${idx}`;
+            const tailGlowId = `srvp-limo-tail-${idx}`;
+            return (
+              <div
+                data-srvp-reveal={idx % 2 === 0 ? 'wing-left' : 'wing-right'}
+                class="srvp-principle-card group rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden flex flex-col"
+                style={`--stagger: ${idx * 110}ms; --reveal-delay: ${idx * 90}ms;`}
+              >
+                <div class="srvp-principle-bar px-4 py-2 border-b-2 border-black flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em]">
+                  <span>Standard</span>
+                  <span class="font-bold tabular-nums">0{principle.number}</span>
+                </div>
+                <div class="relative p-5 flex-grow overflow-hidden">
+                  <!-- Seamless 4-Card Continuous Vintage Stretch Limousine Watermark Underlapping Text -->
+                  <div
+                    class="pointer-events-none select-none absolute inset-0 z-0 flex items-center overflow-hidden opacity-[0.17] group-hover:opacity-[0.26] transition-opacity duration-300"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox={`${vbX} 0 300 165`}
+                      class="w-full h-auto block"
+                      preserveAspectRatio="xMidYMid meet"
+                    >
+                      <defs>
+                        <linearGradient id={bodyId} x1="0" y1="26" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#334155" />
+                          <stop offset="40%" stop-color="#17191C" />
+                          <stop offset="78%" stop-color="#0B0D0F" />
+                          <stop offset="100%" stop-color="#1E293B" />
+                        </linearGradient>
+                        <linearGradient id={glassId} x1="0" y1="34" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#64748B" />
+                          <stop offset="50%" stop-color="#334155" />
+                          <stop offset="100%" stop-color="#0F172A" />
+                        </linearGradient>
+                        <radialGradient id={headGlowId} cx="1244" cy="96" r="46" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#EAB308" stop-opacity="0.7" />
+                          <stop offset="100%" stop-color="#EAB308" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id={tailGlowId} cx="28" cy="88" r="34" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#DC2626" stop-opacity="0.6" />
+                          <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+                        </radialGradient>
+                      </defs>
+
+                      <!-- Subtle Floating Ground Shadow -->
+                      <rect x="26" y="146" width="1226" height="10" rx="5" fill="#0F172A" opacity="0.32" />
+
+                      <!-- Subtle Headlight & Taillight Glows -->
+                      <polygon points="1250,86 1282,72 1282,118 1250,104" fill={`url(#${headGlowId})`} />
+                      <circle cx="28" cy="88" r="28" fill={`url(#${tailGlowId})`} />
+
+                      <!-- Continuous Classic Stretch Limousine Silhouette (gap-compensated across 4 cards) -->
+                      <path
+                        d="M24,126 L18,114 Q18,84 36,76 L146,72 L208,28 L926,28 L1004,72 L1212,80 Q1244,82 1252,100 L1254,120 Q1254,128 1242,128 L1170,128 A34,34 0 0 0 1102,128 L182,128 A34,34 0 0 0 114,128 L36,128 Q26,128 24,126 Z"
+                        fill={`url(#${bodyId})`}
+                        stroke="#000000"
+                        stroke-width="2"
+                      />
+
+                      <!-- Roofline Highlight -->
+                      <line x1="210" y1="31" x2="924" y2="31" stroke="#CBD5E1" stroke-width="2" opacity="0.6" />
+
+                      <!-- Rear Window & Stretch Privacy Cabin Greenhouse -->
+                      <path d="M218,37 L370,37 L370,71 L168,71 Z" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                      <rect x="386" y="37" width="164" height="34" rx="1.5" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                      <rect x="566" y="37" width="148" height="34" rx="1.5" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                      <rect x="730" y="37" width="124" height="34" rx="1.5" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+                      <path d="M870,37 L918,37 L974,71 L870,71 Z" fill={`url(#${glassId})`} stroke="#0B0D0F" stroke-width="1.6" />
+
+                      <!-- Subtle Window Glare Reflections -->
+                      <polygon points="242,39 272,39 252,69 222,69" fill="#FFFFFF" opacity="0.14" />
+                      <polygon points="424,39 456,39 436,69 404,69" fill="#FFFFFF" opacity="0.14" />
+                      <polygon points="596,39 628,39 608,69 576,69" fill="#FFFFFF" opacity="0.14" />
+                      <polygon points="766,39 796,39 776,69 746,69" fill="#FFFFFF" opacity="0.14" />
+                      <polygon points="884,39 908,39 890,69 874,69" fill="#FFFFFF" opacity="0.14" />
+
+                      <!-- Chrome Window Beltline Sill -->
+                      <line x1="168" y1="71.5" x2="976" y2="71.5" stroke="#E2E8F0" stroke-width="2" opacity="0.85" />
+
+                      <!-- Gold Coach Lamp on Rear C-Pillar -->
+                      <rect x="172" y="48" width="7" height="14" rx="2.5" fill="#C5A059" stroke="#000000" stroke-width="1" />
+                      <circle cx="175.5" cy="55" r="2" fill="#FEF3C7" />
+
+                      <!-- Unbroken Signature Heritage-Gold Coachline Pinstripe -->
+                      <line x1="32" y1="86" x2="1234" y2="86" stroke="#C5A059" stroke-width="2.8" />
+
+                      <!-- Body Panel Shutlines (positioned cleanly inside cards, never clipped on a gap) -->
+                      <line x1="378" y1="72" x2="378" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                      <line x1="558" y1="72" x2="558" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                      <line x1="722" y1="72" x2="722" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                      <line x1="862" y1="72" x2="862" y2="120" stroke="#090A0C" stroke-width="1.6" />
+                      <line x1="1008" y1="72" x2="1002" y2="120" stroke="#090A0C" stroke-width="1.6" />
+
+                      <!-- Chrome Door Handles & Side Mirror (kept cleanly clear of card 3→4 boundary) -->
+                      <rect x="398" y="79" width="18" height="4" rx="1.5" fill="#E2E8F0" />
+                      <rect x="692" y="79" width="18" height="4" rx="1.5" fill="#E2E8F0" />
+                      <rect x="880" y="79" width="18" height="4" rx="1.5" fill="#E2E8F0" />
+                      <rect x="894" y="62" width="16" height="10" rx="3.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.2" />
+
+                      <!-- Chrome Lower Rocker Trim -->
+                      <line x1="194" y1="118" x2="1090" y2="118" stroke="#CBD5E1" stroke-width="2.6" opacity="0.85" />
+                      <line x1="34" y1="118" x2="102" y2="118" stroke="#CBD5E1" stroke-width="2.4" opacity="0.75" />
+                      <line x1="1182" y1="118" x2="1240" y2="118" stroke="#CBD5E1" stroke-width="2.4" opacity="0.75" />
+
+                      <!-- Front Fender Luxury Vent -->
+                      <rect x="1028" y="93" width="30" height="8" rx="2" fill="#334155" stroke="#C5A059" stroke-width="1.1" />
+                      <line x1="1034" y1="97" x2="1052" y2="97" stroke="#CBD5E1" stroke-width="1.3" />
+
+                      <!-- Rear Taillight & Bumper Tip -->
+                      <rect x="20" y="81" width="18" height="14" rx="2.5" fill="#DC2626" stroke="#000000" stroke-width="1.2" />
+                      <rect x="14" y="114" width="22" height="8" rx="2.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.1" />
+
+                      <!-- Front Headlight, Grille & Bumper -->
+                      <rect x="1226" y="90" width="24" height="12" rx="3" fill="#FEF08A" stroke="#0F172A" stroke-width="1.1" />
+                      <rect x="1241" y="104" width="12" height="13" rx="2" fill="#CBD5E1" stroke="#0F172A" stroke-width="1" />
+                      <rect x="1230" y="116" width="25" height="7" rx="2.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.1" />
+
+                      <!-- Rear & Front Multi-Spoke Alloy Wheels (Rear cx=148, Front cx=1136, r=27) -->
+                      <g>
+                        <path d="M114,128 A34,34 0 0 1 182,128" fill="none" stroke="#64748B" stroke-width="2.4" />
+                        <circle cx="148" cy="127" r="27" fill="#0B0D0F" stroke="#000000" stroke-width="1.5" />
+                        <circle cx="148" cy="127" r="18" fill="#1E232A" stroke="#E2E8F0" stroke-width="2.8" />
+                        <g stroke="#CBD5E1" stroke-width="1.8">
+                          <line x1="148" y1="109.5" x2="148" y2="144.5" />
+                          <line x1="130.5" y1="127" x2="165.5" y2="127" />
+                          <line x1="135.6" y1="114.6" x2="160.4" y2="139.4" />
+                          <line x1="160.4" y1="114.6" x2="135.6" y2="139.4" />
+                        </g>
+                        <circle cx="148" cy="127" r="5" fill="#C5A059" stroke="#000000" stroke-width="1.2" />
+                      </g>
+                      <g>
+                        <path d="M1102,128 A34,34 0 0 1 1170,128" fill="none" stroke="#64748B" stroke-width="2.4" />
+                        <circle cx="1136" cy="127" r="27" fill="#0B0D0F" stroke="#000000" stroke-width="1.5" />
+                        <circle cx="1136" cy="127" r="18" fill="#1E232A" stroke="#E2E8F0" stroke-width="2.8" />
+                        <g stroke="#CBD5E1" stroke-width="1.8">
+                          <line x1="1136" y1="109.5" x2="1136" y2="144.5" />
+                          <line x1="1118.5" y1="127" x2="1153.5" y2="127" />
+                          <line x1="1123.6" y1="114.6" x2="1148.4" y2="139.4" />
+                          <line x1="1148.4" y1="114.6" x2="1123.6" y2="139.4" />
+                        </g>
+                        <circle cx="1136" cy="127" r="5" fill="#C5A059" stroke="#000000" stroke-width="1.2" />
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- Card Text Layered Cleanly Over the Watermark -->
+                  <div class="relative z-10 space-y-2">
+                    <h3 class="text-base font-heading font-bold text-black">
+                      {principle.title}
+                    </h3>
+                    <p class="text-xs text-black leading-relaxed">
+                      {principle.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Direct Consultation Banner -->
-  <section class="py-16 bg-white/80 border-t border-slate-200">
-    <div class="container-custom text-center max-w-3xl">
-      <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
-        Consult With Our Workshop Team in Kolhapur
-      </h2>
-      <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-        For technical questions regarding car inspection, wheel alignment parameters, tyre specifications, or preventive vehicle maintenance, reach out directly to our workshop via telephone or email.
-      </p>
+    <!-- Generational Vehicles Catered -->
+    <section class="relative z-10 py-10 sm:py-14 bg-transparent">
+      <div class="container-custom text-center max-w-4xl">
+        <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
+          Catering to Every Era of Automobiles
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
+          From vintage classics to modern petrol, diesel, hybrid, and electric vehicles, our technicians combine mechanical experience with contemporary diagnostic systems.
+        </p>
 
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a
-          href={`tel:${siteConfig.phoneRaw}`}
-          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[48px] w-full sm:w-auto"
-        >
-          <svg class="w-4 h-4 text-charcoal-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span>TELEPHONE: {siteConfig.phone}</span>
-        </a>
-
-        <a
-          href={`mailto:${siteConfig.email}`}
-          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-colors min-h-[48px] w-full sm:w-auto"
-        >
-          <span>EMAIL: {siteConfig.email}</span>
-        </a>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          {businessData.generationalReach.vehicleCategories.map((cat, idx) => (
+            <span
+              data-srvp-reveal="iris-snap"
+              style={`--reveal-delay: ${idx * 55}ms;`}
+              class="srvp-era-chip px-3.5 py-1.5 rounded-sm bg-white border-2 border-black border-l-4 border-l-[#C5A059] text-xs font-bold text-slate-900 shadow-xs"
+            >
+              {cat}
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Direct Consultation Banner -->
+    <section class="relative z-10 py-12 sm:py-16 bg-transparent">
+      <div class="container-custom text-center max-w-3xl" data-srvp-reveal="bay-lift">
+        <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
+          Consult With Our Workshop Team in Kolhapur
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+          For technical questions regarding car inspection, wheel alignment parameters, tyre specifications, or preventive vehicle maintenance, reach out directly to our workshop via telephone or email.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={`tel:${siteConfig.phoneRaw}`}
+            class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light border-2 border-black transition-colors min-h-[48px] w-full sm:w-auto"
+          >
+            <svg class="w-4 h-4 call-phone-ring shrink-0" viewBox="0 0 24 24" fill="#16A34A" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>TELEPHONE: {siteConfig.phone}</span>
+          </a>
+
+          <a
+            href={`mailto:${siteConfig.email}`}
+            class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md text-xs font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-[#17191C] hover:text-white border-2 border-black shadow-xs transition-colors min-h-[48px] w-full sm:w-auto"
+          >
+            <span>EMAIL: {siteConfig.email}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Brass & Charcoal Rule Bar -->
+    <div class="srvp-rule-bar relative z-10" aria-hidden="true"></div>
+  </div>
 </MainLayout>
+
+<style>
+  /* ================================
+     SLOW AESTHETIC JOB-CARD MORPH
+     Matches /workshop, /products, /tyres-and-brands cadence (530ms delay, ~2.8s-3.4s transition),
+     transforming into the brushed-steel concrete + stamped clipboard UI of ServicesBayBoard
+     ================================ */
+
+  .srvp-morph-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(235, 234, 229, 0.90) 0%,
+      rgba(226, 225, 220, 0.86) 50%,
+      rgba(235, 234, 229, 0.90) 100%
+    );
+    opacity: 0;
+    transition: opacity 2800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .srvp-morph-brush {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(23, 25, 28, 0.028) 0px,
+        rgba(23, 25, 28, 0.028) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      radial-gradient(ellipse 55% 40% at 15% 18%, rgba(197, 160, 89, 0.14), transparent 65%),
+      radial-gradient(ellipse 50% 42% at 86% 78%, rgba(23, 25, 28, 0.07), transparent 65%);
+    opacity: 0;
+    transition: opacity 3220ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
+  }
+
+  .srvp-hatch {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(23, 25, 28, 0.14) 0px,
+      rgba(23, 25, 28, 0.14) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+    opacity: 0;
+    transition: opacity 2800ms ease 420ms;
+  }
+
+  .srvp-hatch-left { left: 0; }
+  .srvp-hatch-right { right: 0; }
+
+  .srvp-shell.is-board .srvp-morph-bg,
+  .srvp-shell.is-board .srvp-morph-brush,
+  .srvp-shell.is-board .srvp-hatch {
+    opacity: 1;
+  }
+
+  /* Top & bottom thin charcoal-brass workshop rails */
+  .srvp-rule-bar {
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, #17191C 0%, #17191C 40%, #C5A059 50%, #17191C 60%, #17191C 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 2100ms cubic-bezier(0.22, 1, 0.36, 1) 210ms, opacity 1260ms ease;
+  }
+
+  .srvp-shell.is-board .srvp-rule-bar {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .srvp-breadcrumbs-wrap :global(nav) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  /* Compact Job-Card Mode Toggle Button */
+  .srvp-theme-btn {
+    border-color: #0F172A;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    transition: background-color 1960ms ease, border-color 1960ms ease, color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .srvp-theme-indicator {
+    background-color: #9E7D36;
+    transition: background-color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .srvp-shell.is-board .srvp-theme-btn {
+    border-color: #000000;
+    background-color: #17191C;
+    color: #F3DA9C;
+    box-shadow: 0 2px 0 #C5A059;
+  }
+
+  .srvp-shell.is-board .srvp-theme-indicator {
+    background-color: #C5A059;
+    box-shadow: 0 0 6px #C5A059;
+  }
+
+  /* Filter Pills */
+  .srvp-filter-pill {
+    background-color: #FFFFFF;
+    color: #1E293B;
+  }
+
+  .srvp-filter-pill:hover {
+    background-color: #FAF9F5;
+  }
+
+  .srvp-filter-pill.is-active {
+    background-color: #17191C;
+    color: #F3DA9C;
+    box-shadow: 0 3px 0 #C5A059;
+  }
+
+  /* USP Panel Morph */
+  .srvp-usp-panel {
+    transition: background-color 2380ms ease, box-shadow 2380ms ease, border-left-width 1200ms ease, border-left-color 2380ms ease;
+  }
+
+  .srvp-shell.is-board .srvp-usp-panel {
+    background-color: #FAF9F5;
+    border-left-width: 6px;
+    border-left-color: #C5A059;
+    box-shadow: 6px 6px 0 #17191C;
+  }
+
+  .srvp-shell.is-board .srvp-usp-stat {
+    box-shadow: 3px 3px 0 #C5A059;
+  }
+
+  /* Inspection Clipboard Sheets Morph */
+  .srvp-clipboard {
+    box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+    transition:
+      background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+      box-shadow 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  }
+
+  .srvp-shell.is-board .srvp-clipboard {
+    background-color: #FAF9F5;
+    box-shadow: 6px 6px 0 #17191C;
+  }
+
+  .srvp-clasp {
+    background-color: #E2E8F0;
+    color: #334155;
+    transition: background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms), color 2380ms ease var(--stagger, 0ms);
+  }
+
+  .srvp-shell.is-board .srvp-clasp {
+    background-color: #17191C;
+    color: #CBD5E1;
+  }
+
+  .srvp-desc-bar {
+    border-left-color: #CBD5E1;
+    transition: border-left-color 2380ms ease var(--stagger, 0ms);
+  }
+
+  .srvp-shell.is-board .srvp-desc-bar {
+    border-left-color: #C5A059;
+  }
+
+  /* Auto-Checking Service Checkpoints (non-interactive; checks itself as user scrolls onto each card) */
+  .srvp-check-row {
+    transition: background-color 280ms ease, border-color 280ms ease;
+  }
+
+  .srvp-autobox {
+    transition: background-color 260ms ease, border-color 260ms ease;
+  }
+
+  .srvp-check-path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 320ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  .srvp-check-row.is-checked {
+    background-color: #F0FDF4;
+    border-color: #16A34A;
+  }
+
+  .srvp-check-row.is-checked .srvp-autobox {
+    background-color: #16A34A;
+    border-color: #15803D;
+    animation: srvp-box-pop 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .srvp-check-row.is-checked .srvp-check-path {
+    stroke-dashoffset: 0;
+  }
+
+  .srvp-check-row.is-checked .srvp-check-text {
+    color: #14532D;
+    font-weight: 600;
+  }
+
+  @keyframes srvp-box-pop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  /* Core Principle Cards Morph */
+  .srvp-principle-bar {
+    background-color: #E2E8F0;
+    color: #334155;
+    transition: background-color 2380ms ease var(--stagger, 0ms), color 2380ms ease var(--stagger, 0ms);
+  }
+
+  .srvp-shell.is-board .srvp-principle-bar {
+    background-color: #17191C;
+    color: #E2C68A;
+  }
+
+  .srvp-shell.is-board .srvp-principle-card {
+    background-color: #FAF9F5;
+    box-shadow: 4px 4px 0 #17191C;
+  }
+
+  .srvp-principle-card {
+    transition: background-color 2380ms ease var(--stagger, 0ms), box-shadow 2380ms ease var(--stagger, 0ms), transform 200ms ease;
+  }
+
+  .srvp-principle-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .srvp-clipboard.is-hidden {
+    display: none;
+  }
+
+  .srvp-clipboard.is-filter-in {
+    animation: srvp-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes srvp-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================================
+     DISTINCT PER-COMPONENT SCROLL APPEARANCE ANIMATIONS
+     Uses @keyframes so CSS transitions on the slow Job-Card Mode morph are never overridden
+     ================================ */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-srvp-reveal]:not(.is-in) {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    [data-srvp-reveal='bay-lift'].is-in {
+      animation: srvp-bay-lift 680ms cubic-bezier(0.18, 0.9, 0.25, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='hood-flip'].is-in {
+      transform-origin: center top;
+      animation: srvp-hood-flip 740ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='drive-left'].is-in {
+      animation: srvp-drive-left 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='drive-right'].is-in {
+      animation: srvp-drive-right 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='tyre-roll'].is-in {
+      animation: srvp-tyre-roll 720ms cubic-bezier(0.2, 0.95, 0.3, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='shutter-drop'].is-in {
+      animation: srvp-shutter-drop 700ms cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='iris-snap'].is-in {
+      animation: srvp-iris-snap 560ms cubic-bezier(0.17, 0.89, 0.32, 1.12) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='wing-left'].is-in {
+      animation: srvp-wing-left 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-srvp-reveal='wing-right'].is-in {
+      animation: srvp-wing-right 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    /* Staggered checklist rows & subtle photo settle inside each revealed service clipboard */
+    .srvp-clipboard.is-in .srvp-check-row {
+      animation: srvp-check-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--chk-delay, 220ms) both;
+    }
+
+    .srvp-clipboard.is-in .aspect-\[16\/10\] {
+      animation: srvp-media-settle 560ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    }
+  }
+
+  @keyframes srvp-bay-lift {
+    from { opacity: 0; transform: translate3d(0, 42px, 0) scaleY(0.96); transform-origin: center bottom; }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); }
+  }
+
+  @keyframes srvp-hood-flip {
+    from { opacity: 0; transform: perspective(960px) rotateX(-13deg) translate3d(0, -18px, 0); }
+    to   { opacity: 1; transform: perspective(960px) rotateX(0deg) translate3d(0, 0, 0); }
+  }
+
+  @keyframes srvp-drive-left {
+    from { opacity: 0; transform: translate3d(-48px, 8px, 0) skewX(-4deg); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+  }
+
+  @keyframes srvp-drive-right {
+    from { opacity: 0; transform: translate3d(48px, 8px, 0) skewX(4deg); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+  }
+
+  @keyframes srvp-tyre-roll {
+    from { opacity: 0; transform: translate3d(46px, 10px, 0) rotate(3.2deg) scale(0.95); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  }
+
+  @keyframes srvp-shutter-drop {
+    from { opacity: 0; transform: translate3d(0, -16px, 0); clip-path: inset(0 0 80% 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes srvp-iris-snap {
+    from { opacity: 0; transform: scale(0.88) rotate(-2deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes srvp-wing-left {
+    from { opacity: 0; transform: translate3d(-40px, 8px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes srvp-wing-right {
+    from { opacity: 0; transform: translate3d(40px, 8px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes srvp-check-pop {
+    from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes srvp-media-settle {
+    from { opacity: 0.25; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .srvp-morph-bg,
+    .srvp-morph-brush,
+    .srvp-hatch,
+    .srvp-rule-bar,
+    .srvp-theme-btn,
+    .srvp-theme-indicator,
+    .srvp-usp-panel,
+    .srvp-clipboard,
+    .srvp-clasp,
+    .srvp-desc-bar,
+    .srvp-principle-bar,
+    .srvp-principle-card {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-srvp-shell]');
+  if (shell) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const themeBtn = shell.querySelector<HTMLButtonElement>('[data-srvp-theme-toggle]');
+    const themeLabel = shell.querySelector<HTMLElement>('[data-srvp-theme-label]');
+
+    const applyBoardMode = (enabled: boolean) => {
+      shell.classList.toggle('is-board', enabled);
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      if (themeLabel) themeLabel.textContent = enabled ? 'Job-Card Mode' : 'Daylight Mode';
+    };
+
+    // Match /workshop, /products, /tyres-and-brands slow morph cadence
+    if (prefersReduced) {
+      applyBoardMode(true);
+    } else {
+      window.setTimeout(() => {
+        applyBoardMode(true);
+      }, 530);
+    }
+
+    themeBtn?.addEventListener('click', () => {
+      const next = !shell.classList.contains('is-board');
+      applyBoardMode(next);
+    });
+
+    // Auto-Checking Service Checkpoints (each card checks its own boxes sequentially when scrolled into view)
+    const checklists = Array.from(shell.querySelectorAll<HTMLElement>('[data-srvp-checklist]'));
+    const timerMap = new WeakMap<HTMLElement, number[]>();
+
+    const clearBoxTimers = (box: HTMLElement) => {
+      const prev = timerMap.get(box) || [];
+      prev.forEach((id) => window.clearTimeout(id));
+      timerMap.delete(box);
+    };
+
+    const resetBox = (box: HTMLElement) => {
+      clearBoxTimers(box);
+      const rows = Array.from(box.querySelectorAll<HTMLElement>('.srvp-check-row'));
+      rows.forEach((r) => r.classList.remove('is-checked'));
+    };
+
+    const runBox = (box: HTMLElement) => {
+      clearBoxTimers(box);
+      const rows = Array.from(box.querySelectorAll<HTMLElement>('.srvp-check-row'));
+      if (prefersReduced) {
+        rows.forEach((r) => r.classList.add('is-checked'));
+        return;
+      }
+      rows.forEach((r) => r.classList.remove('is-checked'));
+      const ids: number[] = [];
+      rows.forEach((r, idx) => {
+        ids.push(
+          window.setTimeout(() => {
+            r.classList.add('is-checked');
+          }, 260 + idx * 300)
+        );
+      });
+      timerMap.set(box, ids);
+    };
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      checklists.forEach(runBox);
+    } else {
+      const activeBoxes = new WeakSet<HTMLElement>();
+      const chkObserver = new IntersectionObserver(
+        (entries) => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          entries.forEach((entry) => {
+            const box = entry.target as HTMLElement;
+            if (entry.isIntersecting) {
+              if (!activeBoxes.has(box)) {
+                activeBoxes.add(box);
+                runBox(box);
+              }
+            } else {
+              const rect = box.getBoundingClientRect();
+              if (rect.top >= vh || rect.bottom <= 0) {
+                activeBoxes.delete(box);
+                resetBox(box);
+              }
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      checklists.forEach((box) => chkObserver.observe(box));
+    }
+
+    // Replayable per-component scroll appearance animations on /services
+    const revealEls = Array.from(shell.querySelectorAll<HTMLElement>('[data-srvp-reveal]'));
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const vhInit = window.innerHeight || document.documentElement.clientHeight;
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            if (entry.isIntersecting) {
+              el.classList.add('is-in');
+            } else {
+              const rect = el.getBoundingClientRect();
+              // Reset only once completely off-screen so scrolling back replays cleanly
+              if (rect.top >= vh || rect.bottom <= 0) {
+                el.classList.remove('is-in');
+              }
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vhInit * 0.92 && rect.bottom > 0) {
+          el.classList.add('is-in');
+        }
+        revealObserver.observe(el);
+      });
+    }
+  }
+</script>

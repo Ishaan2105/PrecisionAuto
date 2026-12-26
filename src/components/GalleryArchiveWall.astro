@@ -1,0 +1,577 @@
+---
+import { galleryData, type GalleryItem } from '../data/gallery';
+
+const byId = new Map<string, GalleryItem>(galleryData.map((g) => [g.id, g]));
+
+const curatedSetIds: string[][] = [
+  ['inaug-1', 'inf-1', 'ann-1', 'deal-1'],
+  ['inaug-2', 'inaug-3', 'inaug-8', 'inaug-7'],
+  ['inf-3', 'inf-4', 'ann-3', 'deal-2'],
+];
+
+const curatedSets: GalleryItem[][] = curatedSetIds
+  .map((ids) => ids.map((id) => byId.get(id)).filter((x): x is GalleryItem => Boolean(x)))
+  .filter((set) => set.length > 0);
+
+const initialSet = curatedSets[0] || galleryData.slice(0, 4);
+const setsJson = JSON.stringify(curatedSets);
+const hangAngles = [-2.2, 1.5, -1.2, 2.0];
+const clipOffsets = [0, 4, -2, 3];
+---
+
+<section
+  class="aw-wall-section relative overflow-x-clip pt-6 pb-14 sm:pt-9 sm:pb-20 lg:pt-11 lg:pb-24"
+  aria-labelledby="gallery-preview-heading"
+  data-archive-wall
+>
+  <!-- Subtle Museum Linen Texture & Track-Light Spotlight Overlay -->
+  <div class="aw-linen-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="aw-spotlight-wash pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="container-custom relative z-10">
+    <!-- Gallery Wall Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-7 sm:mb-10 gap-5">
+      <div class="max-w-2xl">
+        <h2
+          id="gallery-preview-heading"
+          class="aw-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-black leading-tight"
+        >
+          A Glimpse of Precision Auto Service
+        </h2>
+        <p class="aw-mono mt-3 text-sm sm:text-base lg:text-lg text-[#4A3E31] leading-relaxed">
+          Archival photographs from our inauguration, four decades of milestones, heritage service bays, and brand associations. Select any print to inspect it up close.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button
+          type="button"
+          data-aw-shuffle
+          class="aw-btn-shuffle inline-flex items-center gap-2 px-4 py-2.5 rounded-md border-2 border-[#1E1914] bg-[#FDFBF7] hover:bg-[#1E1914] text-[#1E1914] hover:text-[#FDFBF7] text-[11px] font-heading font-bold uppercase tracking-wider transition-colors cursor-pointer min-h-[42px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7D36]"
+        >
+          <svg class="w-3.5 h-3.5 aw-shuffle-icon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          <span>Next Prints</span>
+        </button>
+
+        <a
+          href="/gallery"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border-2 border-[#1E1914] bg-[#1E1914] hover:bg-[#C5A059] text-[#FDFBF7] hover:text-[#14110D] text-[11px] font-heading font-black uppercase tracking-wider transition-colors min-h-[42px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7D36]"
+        >
+          <span>Open Photo Archive</span>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Exhibition Hanging Wire + 4 Suspended Archival Prints -->
+    <div class="relative pt-6 sm:pt-10">
+      <!-- Continuous Taut Gallery Hanging Wire (desktop/tablet) -->
+      <div class="aw-wire hidden sm:flex items-center justify-between pointer-events-none" aria-hidden="true">
+        <span class="aw-wire-anchor"></span>
+        <span class="aw-wire-cord"></span>
+        <span class="aw-wire-anchor"></span>
+      </div>
+
+      <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-7 items-start" data-aw-grid>
+        {initialSet.map((item, idx) => (
+          <figure
+            class="aw-hanger group relative flex flex-col items-center"
+            style={`--aw-angle: ${hangAngles[idx % hangAngles.length]}deg; --aw-drop: ${clipOffsets[idx % clipOffsets.length]}px; --aw-stagger: ${idx * 75}ms;`}
+          >
+            <!-- Delicate Vertical Cord & Brass Bulldog Clip -->
+            <div class="aw-clip-assembly hidden sm:flex flex-col items-center pointer-events-none" aria-hidden="true">
+              <span class="aw-drop-line"></span>
+              <span class="aw-bulldog-clip">
+                <span class="aw-clip-ring"></span>
+                <span class="aw-clip-jaw"></span>
+              </span>
+            </div>
+
+            <!-- Cotton-Rag Museum Mat Print Button -->
+            <button
+              type="button"
+              data-aw-open={idx}
+              aria-label={`Inspect photograph: ${item.title}`}
+              class="aw-print-frame w-full text-left bg-[#FDFBF7] border-2 border-[#1E1914] p-2.5 sm:p-3 pb-4 sm:pb-5 rounded-[3px] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7D36]"
+            >
+              <!-- Inner Recessed Photo Window -->
+              <div class="aw-photo-well relative w-full aspect-[4/3] bg-[#EAE3D5] border border-[#1E1914]/25 overflow-hidden">
+                <img
+                  data-aw-img
+                  src={item.image || ''}
+                  alt={item.alt}
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  class="aw-photo w-full h-full object-cover"
+                />
+                <!-- Subtle archival vignette edges -->
+                <div class="aw-photo-vignette pointer-events-none absolute inset-0" aria-hidden="true"></div>
+              </div>
+
+              <!-- Handwritten / Typeset Mat Margin Caption -->
+              <figcaption class="pt-3.5 sm:pt-4 px-0.5 space-y-1">
+                <p class="aw-serif italic font-semibold text-sm sm:text-[15px] text-[#1E1914] leading-snug line-clamp-2 min-h-[2.45rem]" data-aw-title>
+                  {item.title}
+                </p>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span class="aw-mono text-[10px] tracking-[0.08em] uppercase text-[#7A5E2B] truncate" data-aw-cat>
+                    {item.categoryLabel}
+                  </span>
+                  <span class="aw-inspect-hint aw-mono text-[9px] uppercase tracking-[0.14em] text-[#1E1914]/70 shrink-0">
+                    Inspect &rarr;
+                  </span>
+                </div>
+              </figcaption>
+            </button>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Archival Print Inspection Lightbox (<dialog>) -->
+  <dialog
+    data-aw-dialog
+    aria-labelledby="aw-modal-title"
+    class="aw-dialog p-0 bg-transparent w-[min(94vw,880px)] max-h-[92dvh] overflow-visible"
+  >
+    <div class="bg-[#FDFBF7] border-2 border-[#1E1914] rounded-[4px] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
+      <div class="px-4 sm:px-6 py-3 bg-[#1E1914] text-[#F5EFE2] flex items-center justify-between gap-3">
+        <span class="aw-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E2C68A] truncate" data-aw-m-cat>
+          Photograph
+        </span>
+        <button
+          type="button"
+          data-aw-m-close
+          aria-label="Close photograph viewer"
+          class="w-8 h-8 rounded border border-white/25 bg-white/10 hover:bg-[#C5A059] hover:text-[#14110D] hover:border-[#C5A059] text-white inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-7 overflow-y-auto space-y-4">
+        <div class="w-full aspect-[16/10] bg-[#EAE3D5] border-2 border-[#1E1914]/20 overflow-hidden flex items-center justify-center">
+          <img data-aw-m-img src="" alt="" class="w-full h-full object-contain bg-[#181512]" />
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto space-y-1.5 pt-1">
+          <h3 id="aw-modal-title" class="aw-serif italic text-lg sm:text-2xl font-bold text-[#1E1914]" data-aw-m-title></h3>
+          <p class="aw-mono text-xs sm:text-sm text-[#4A3E31] leading-relaxed" data-aw-m-caption></p>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-3 bg-[#F3EEE3] border-t border-[#1E1914]/15 flex flex-wrap items-center justify-between gap-2">
+        <a
+          href="/gallery"
+          class="aw-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#7A5E2B] hover:text-[#1E1914] underline underline-offset-4 transition-colors"
+        >
+          Full Archive &rarr;
+        </a>
+        <div class="flex items-center gap-2 ml-auto">
+          <button
+            type="button"
+            data-aw-m-prev
+            class="px-3.5 py-2 rounded border-2 border-[#1E1914] bg-white hover:bg-[#1E1914] hover:text-white text-[11px] font-heading font-bold uppercase tracking-wider text-[#1E1914] transition-colors cursor-pointer"
+          >
+            &larr; Prev
+          </button>
+          <button
+            type="button"
+            data-aw-m-next
+            class="px-3.5 py-2 rounded border-2 border-[#1E1914] bg-[#C5A059] hover:bg-[#B08A42] text-[11px] font-heading font-black uppercase tracking-wider text-[#14110D] transition-colors cursor-pointer"
+          >
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-aw-sets set:html={setsJson} />
+</section>
+
+<style>
+  /* Unique museum-linen exhibition wall backdrop (distinct from film sheet, blueprint & showroom grid) */
+  .aw-wall-section {
+    background: linear-gradient(
+      180deg,
+      rgba(241, 236, 226, 0.90) 0%,
+      rgba(232, 225, 212, 0.88) 50%,
+      rgba(241, 236, 226, 0.90) 100%
+    );
+  }
+
+  .aw-linen-bg {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(38, 30, 22, 0.024) 0px,
+        rgba(38, 30, 22, 0.024) 1px,
+        transparent 1px,
+        transparent 5px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(38, 30, 22, 0.022) 0px,
+        rgba(38, 30, 22, 0.022) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+  }
+
+  .aw-spotlight-wash {
+    background:
+      radial-gradient(ellipse 26% 58% at 15% 42%, rgba(255, 250, 236, 0.55), transparent 72%),
+      radial-gradient(ellipse 26% 58% at 39% 42%, rgba(255, 250, 236, 0.5), transparent 72%),
+      radial-gradient(ellipse 26% 58% at 62% 42%, rgba(255, 250, 236, 0.5), transparent 72%),
+      radial-gradient(ellipse 26% 58% at 86% 42%, rgba(255, 250, 236, 0.55), transparent 72%);
+  }
+
+  .aw-serif {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  .aw-mono {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  }
+
+  /* Taut Dark-Brass Gallery Hanging Wire */
+  .aw-wire {
+    position: absolute;
+    top: 22px;
+    left: -10px;
+    right: -10px;
+    z-index: 2;
+  }
+
+  .aw-wire-anchor {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #E2C68A 0%, #8E6D32 58%, #2E2419 100%);
+    border: 1.5px solid #1E1914;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+
+  .aw-wire-cord {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #2E2419 0%, #6B5738 25%, #2E2419 50%, #6B5738 75%, #2E2419 100%);
+    box-shadow: 0 3px 4px rgba(30, 25, 20, 0.16);
+  }
+
+  /* Hanging Assembly (vertical cord + brass bulldog clip) */
+  .aw-hanger {
+    transform-origin: 50% -18px;
+    margin-top: var(--aw-drop, 0px);
+  }
+
+  .aw-clip-assembly {
+    position: relative;
+    z-index: 12;
+    margin-bottom: -10px;
+    margin-top: -18px;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aw-drop-line {
+    width: 1.5px;
+    height: 16px;
+    background: #3E3326;
+    box-shadow: 1px 0 2px rgba(0, 0, 0, 0.16);
+    transform-origin: top center;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aw-bulldog-clip {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aw-clip-ring {
+    width: 14px;
+    height: 11px;
+    border: 2px solid #8E6D32;
+    border-bottom: none;
+    border-radius: 7px 7px 0 0;
+    background: transparent;
+    transform-origin: bottom center;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
+  }
+
+  .aw-clip-jaw {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1.5px solid #1E1914;
+    background: linear-gradient(180deg, #E6C987 0%, #C5A059 48%, #7F6029 100%);
+    box-shadow: 0 3px 5px rgba(20, 15, 10, 0.35);
+    transform-origin: top center;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, filter 320ms ease;
+  }
+
+  .aw-hanger:hover .aw-drop-line,
+  .aw-hanger:focus-within .aw-drop-line {
+    transform: scaleY(0.58);
+  }
+
+  .aw-hanger:hover .aw-bulldog-clip,
+  .aw-hanger:focus-within .aw-bulldog-clip {
+    transform: translateY(-7px);
+  }
+
+  .aw-hanger:hover .aw-clip-ring,
+  .aw-hanger:focus-within .aw-clip-ring {
+    border-color: #C5A059;
+    transform: translateY(-1px) scaleY(1.18) rotate(-5deg);
+  }
+
+  .aw-hanger:hover .aw-clip-jaw,
+  .aw-hanger:focus-within .aw-clip-jaw {
+    filter: brightness(1.14);
+    transform: scaleX(1.07) scaleY(0.9);
+    box-shadow: 0 6px 10px rgba(20, 15, 10, 0.42);
+  }
+
+  /* Archival Print Frame with Hand-Hung Angle */
+  .aw-print-frame {
+    position: relative;
+    z-index: 10;
+    box-shadow:
+      0 14px 26px -10px rgba(30, 22, 14, 0.32),
+      0 4px 8px -2px rgba(30, 22, 14, 0.14);
+    transform: rotate(0deg);
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 640px) {
+    .aw-print-frame {
+      transform: rotate(var(--aw-angle, 0deg));
+      transform-origin: 50% 4px;
+    }
+  }
+
+  .aw-hanger:hover,
+  .aw-hanger:focus-within {
+    z-index: 20;
+  }
+
+  .aw-hanger:hover .aw-print-frame,
+  .aw-print-frame:focus-visible {
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+    box-shadow:
+      0 24px 36px -12px rgba(30, 22, 14, 0.42),
+      0 6px 12px -4px rgba(30, 22, 14, 0.18);
+  }
+
+  /* Nostalgic archival sepia tint develops into crisp natural color on hover/focus */
+  .aw-photo {
+    filter: sepia(0.22) contrast(1.04) brightness(0.97);
+    transition:
+      filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aw-hanger:hover .aw-photo,
+  .aw-print-frame:focus-visible .aw-photo {
+    filter: sepia(0) contrast(1.02) brightness(1);
+    transform: scale(1.05);
+  }
+
+  .aw-photo-vignette {
+    box-shadow: inset 0 0 24px rgba(38, 28, 16, 0.24);
+  }
+
+  .aw-inspect-hint {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 260ms ease, transform 260ms ease;
+  }
+
+  .aw-hanger:hover .aw-inspect-hint,
+  .aw-print-frame:focus-visible .aw-inspect-hint {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Re-hang swing animation when cycling print sets */
+  .aw-hanger.is-rehanging .aw-print-frame {
+    animation: aw-print-swing 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--aw-stagger, 0ms) both;
+  }
+
+  @keyframes aw-print-swing {
+    0%   { opacity: 0.15; transform: rotate(calc(var(--aw-angle, 0deg) * 2.4)) translateY(-10px) scale(0.96); }
+    65%  { opacity: 1; transform: rotate(calc(var(--aw-angle, 0deg) * 0.5)) translateY(2px) scale(1); }
+    100% { opacity: 1; transform: rotate(var(--aw-angle, 0deg)) translateY(0) scale(1); }
+  }
+
+  .aw-btn-shuffle:hover .aw-shuffle-icon {
+    transform: rotate(90deg);
+  }
+
+  .aw-shuffle-icon {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aw-dialog::backdrop {
+    background: rgba(18, 14, 10, 0.8);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aw-hanger,
+    .aw-clip-assembly,
+    .aw-drop-line,
+    .aw-bulldog-clip,
+    .aw-clip-ring,
+    .aw-clip-jaw,
+    .aw-print-frame,
+    .aw-photo,
+    .aw-inspect-hint,
+    .aw-shuffle-icon {
+      transition: none;
+      animation: none;
+    }
+    .aw-photo {
+      filter: none;
+    }
+  }
+</style>
+
+<script>
+  interface ArchiveItem {
+    id: string;
+    title: string;
+    categoryLabel: string;
+    image?: string;
+    alt: string;
+    caption: string;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-archive-wall]');
+  const setsRaw = root?.querySelector<HTMLScriptElement>('[data-aw-sets]')?.textContent || '[]';
+  const sets: ArchiveItem[][] = JSON.parse(setsRaw);
+
+  if (root && sets.length > 0) {
+    const shuffleBtn = root.querySelector<HTMLButtonElement>('[data-aw-shuffle]');
+    const hangers = Array.from(root.querySelectorAll<HTMLElement>('.aw-hanger'));
+    const openBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-aw-open]'));
+    const dialog = root.querySelector<HTMLDialogElement>('[data-aw-dialog]');
+
+    const mCat = dialog?.querySelector<HTMLElement>('[data-aw-m-cat]');
+    const mImg = dialog?.querySelector<HTMLImageElement>('[data-aw-m-img]');
+    const mTitle = dialog?.querySelector<HTMLElement>('[data-aw-m-title]');
+    const mCaption = dialog?.querySelector<HTMLElement>('[data-aw-m-caption]');
+    const mClose = dialog?.querySelector<HTMLButtonElement>('[data-aw-m-close]');
+    const mPrev = dialog?.querySelector<HTMLButtonElement>('[data-aw-m-prev]');
+    const mNext = dialog?.querySelector<HTMLButtonElement>('[data-aw-m-next]');
+
+    let setIdx = 0;
+    let activeItemIdx = 0;
+    const mod = (n: number, m: number) => ((n % m) + m) % m;
+
+    const currentSet = () => sets[mod(setIdx, sets.length)] || [];
+
+    const renderSet = (animate = true) => {
+      const items = currentSet();
+      hangers.forEach((hanger, idx) => {
+        const item = items[idx];
+        if (!item) return;
+        const img = hanger.querySelector<HTMLImageElement>('[data-aw-img]');
+        const title = hanger.querySelector<HTMLElement>('[data-aw-title]');
+        const cat = hanger.querySelector<HTMLElement>('[data-aw-cat]');
+        const btn = hanger.querySelector<HTMLButtonElement>('[data-aw-open]');
+
+        if (img) {
+          img.src = item.image || '';
+          img.alt = item.alt;
+        }
+        if (title) title.textContent = item.title;
+        if (cat) cat.textContent = item.categoryLabel;
+        if (btn) btn.setAttribute('aria-label', `Inspect photograph: ${item.title}`);
+
+        if (animate) {
+          hanger.classList.remove('is-rehanging');
+          void hanger.offsetWidth;
+          hanger.classList.add('is-rehanging');
+        }
+      });
+    };
+
+    // Detach swing animation once finished so hover straightening always stays crisp
+    hangers.forEach((hanger) => {
+      hanger.addEventListener('animationend', () => {
+        hanger.classList.remove('is-rehanging');
+      });
+    });
+
+    const renderModal = () => {
+      const items = currentSet();
+      const item = items[mod(activeItemIdx, items.length)];
+      if (!item) return;
+      if (mCat) mCat.textContent = item.categoryLabel;
+      if (mTitle) mTitle.textContent = item.title;
+      if (mCaption) mCaption.textContent = item.caption;
+      if (mImg) {
+        mImg.src = item.image || '';
+        mImg.alt = item.alt;
+      }
+    };
+
+    shuffleBtn?.addEventListener('click', () => {
+      setIdx = mod(setIdx + 1, sets.length);
+      renderSet(true);
+    });
+
+    openBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!dialog) return;
+        activeItemIdx = Number(btn.dataset.awOpen || 0);
+        renderModal();
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+
+    mClose?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    mPrev?.addEventListener('click', () => {
+      activeItemIdx = mod(activeItemIdx - 1, currentSet().length);
+      renderModal();
+    });
+    mNext?.addEventListener('click', () => {
+      activeItemIdx = mod(activeItemIdx + 1, currentSet().length);
+      renderModal();
+    });
+    dialog?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        activeItemIdx = mod(activeItemIdx + 1, currentSet().length);
+        renderModal();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activeItemIdx = mod(activeItemIdx - 1, currentSet().length);
+        renderModal();
+      }
+    });
+  }
+</script>

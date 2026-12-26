@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AbhijeetReviews from '../components/AbhijeetReviews.astro';
 import { businessData } from '../data/business';
 
 const pageTitle = "About Precision Auto Service";
@@ -9,500 +10,1253 @@ const pageDescription = "Complete company profile, history, founder profiles of 
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
-  <!-- Breadcrumbs -->
-  <Breadcrumbs items={[{ title: 'About Us' }]} />
+  <div class="ab-shell relative overflow-x-clip" data-about-shell>
+    <!-- Slow Morphing 1969 Vintage Archival Film-Sheet Backdrop -->
+    <div class="ab-morph-bg pointer-events-none" aria-hidden="true"></div>
+    <div class="ab-morph-grain pointer-events-none" aria-hidden="true"></div>
+    <div class="ab-morph-vignette pointer-events-none" aria-hidden="true"></div>
+    <div class="ab-morph-scratches pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Page Header Banner -->
-  <section class="py-10 sm:py-16 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="about-header-title">
-    <div class="container-custom">
-      <div class="max-w-4xl">
-        <h1 id="about-header-title" class="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900 leading-tight">
-          ABOUT PRECISION AUTO SERVICE
-        </h1>
-        <p class="mt-2.5 sm:mt-3 text-base sm:text-xl font-heading font-bold text-heritage-dark">
-          {businessData.mainBrandStatement}
-        </p>
-        <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
-          {businessData.brandStatementSubtitle}
-        </p>
-      </div>
+    <!-- Top Continuous 35mm Film Sprocket Rail (left -> right) -->
+    <div class="ab-film-rail relative z-10" aria-hidden="true">
+      <div class="ab-sprockets"></div>
     </div>
-  </section>
 
-  <!-- Section 1: About Precision Auto Service & Business Profile -->
-  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200" aria-labelledby="overview-heading">
-    <div class="container-custom">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        
-        <!-- Story & Philosophy (lg:col-span-7) -->
-        <div class="lg:col-span-7 space-y-6">
+    <div class="relative z-10">
+      <!-- Compact Archive Mode Toggle pinned to the top-right corner (~50% smaller) -->
+      <button
+        type="button"
+        data-ab-theme-toggle
+        aria-pressed="true"
+        class="ab-theme-btn absolute top-2.5 right-3 sm:right-5 z-20 inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[9px] leading-none font-heading font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+      >
+        <span class="ab-theme-indicator w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+        <span data-ab-theme-label>Archive Mode</span>
+      </button>
+
+      <!-- Breadcrumbs -->
+      <div class="pr-28 sm:pr-32 about-breadcrumbs-wrap">
+        <Breadcrumbs items={[{ title: 'About Us' }]} />
+      </div>
+
+      <!-- Page Header Banner (tightened above & below) -->
+      <section class="pt-1.5 pb-3 sm:pt-2 sm:pb-4 bg-transparent" aria-labelledby="about-header-title">
+        <div class="container-custom">
+          <div class="max-w-4xl">
+            <h1 id="about-header-title" class="ab-title text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-slate-900 leading-tight">
+              ABOUT PRECISION AUTO SERVICE
+            </h1>
+            <p class="ab-subtitle mt-1.5 sm:mt-2 text-base sm:text-xl font-heading font-bold text-heritage-dark">
+              {businessData.mainBrandStatement}
+            </p>
+            <p class="ab-lead mt-2 text-sm sm:text-lg text-slate-700 leading-relaxed">
+              {businessData.brandStatementSubtitle}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: About Precision Auto Service & Business Profile Ledger -->
+      <section class="pt-4 pb-12 sm:pt-6 sm:pb-16 bg-transparent" aria-labelledby="overview-heading">
+        <div class="container-custom">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+
+            <!-- Story & Philosophy (lg:col-span-7) -->
+            <div class="lg:col-span-7 space-y-6">
+              <SectionHeading
+                align="left"
+                title="Automobile Care, Technical Expertise & Customer Trust"
+                subtitle="Precision Auto Service is a name associated with automobile care, technical expertise, and customer trust in Kolhapur since 1969."
+              />
+
+              <div class="ab-prose space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <p>
+                  Founded by <strong>Mr. Arun Hingway</strong> on <strong>31st August 1969</strong>, Precision Auto Service commenced commercial operations on <strong>1st September 1969</strong>. What began as a visionary initiative to introduce a more comprehensive approach to vehicle maintenance in Kolhapur has evolved into a multi-faceted automotive service and tyre business spanning over five decades.
+                </p>
+                <p>
+                  At a time when most automobile service centres in Kolhapur primarily concentrated on washing vehicles, Precision Auto Service introduced a fundamentally different philosophy: servicing a car meant much more than simply cleaning its exterior. It meant understanding the vehicle, inspecting its mechanical condition, examining moving parts, and helping customers identify potential problems before they became major concerns.
+                </p>
+                <p>
+                  One of our earliest and most distinctive initiatives was providing customers with a <strong>vehicle inspection report</strong> along with their car wash. This practice, introduced by our founder in 1969, continues to be an integral part of our service philosophy even today.
+                </p>
+              </div>
+
+              <!-- Signature Motto Quote Box -->
+              <div data-ab-reveal="bay-lift" class="ab-card ab-motto-box relative p-6 rounded-xl bg-[#F3F4F6] border-2 border-black space-y-2.5">
+                <span class="ab-corner ab-corner-tl" aria-hidden="true"></span>
+                <span class="ab-corner ab-corner-tr" aria-hidden="true"></span>
+                <span class="ab-corner ab-corner-bl" aria-hidden="true"></span>
+                <span class="ab-corner ab-corner-br" aria-hidden="true"></span>
+
+                <span class="ab-mono text-[10px] sm:text-[11px] font-bold text-[#7D6132] uppercase tracking-[0.2em] block">
+                  Our Founding Principle
+                </span>
+                <blockquote class="ab-serif text-lg sm:text-xl font-bold text-slate-900 italic leading-snug">
+                  "{businessData.motto}"
+                </blockquote>
+                <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  From vintage automobiles to the latest branded vehicles, including modern hybrid and electric cars, our approach remains anchored in this unchanging standard.
+                </p>
+              </div>
+            </div>
+
+            <!-- Business Profile Summary Archival Ledger (lg:col-span-5) -->
+            <div class="lg:col-span-5">
+              <div data-ab-reveal="hood-flip" class="ab-card ab-ledger rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden shadow-xl">
+                <div class="ab-ledger-head px-4 sm:px-6 py-3.5 border-b-2 border-black flex items-center justify-between gap-2">
+                  <h3 class="ab-serif text-base sm:text-lg font-black tracking-tight">
+                    Business Profile Ledger
+                  </h3>
+                  <span class="ab-ledger-year ab-mono text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-sm tabular-nums">
+                    1969&ndash;2026
+                  </span>
+                </div>
+
+                <div class="p-4 sm:p-6 space-y-5">
+                  <dl class="space-y-2.5 text-xs sm:text-sm ab-ledger-rows">
+                    <div class="pt-2 first:pt-0 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Business Name</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">PRECISION AUTO SERVICE</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Founded By</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">Mr. Arun Hingway</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Foundation Date</dt>
+                      <dd class="text-[#70521E] font-bold xs:text-right">31st August 1969</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Operations Start</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">1st September 1969</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Tenure</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">57 Years of Experience</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Sister Concern</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">Precision Services (Est. 31 Aug 1999)</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Second Gen</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">Abhijeet Arun Hingway (1999)</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Tyre Partners</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">Goodyear &amp; Continental (2026)</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Distribution</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">IFTEX &amp; Rogerab</dd>
+                    </div>
+
+                    <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
+                      <dt class="ab-mono text-slate-600 text-[11px] uppercase tracking-wider shrink-0">Primary Hub</dt>
+                      <dd class="text-slate-900 font-bold xs:text-right">Kolhapur, Maharashtra, India</dd>
+                    </div>
+                  </dl>
+
+                  <div class="p-3.5 sm:p-4 rounded-lg ab-ledger-footer border border-[#9E7D36]/50 text-center">
+                    <span class="ab-mono text-[10px] font-bold text-[#7D6132] uppercase tracking-[0.18em] block">
+                      Core Brand Statement
+                    </span>
+                    <p class="ab-serif text-sm sm:text-base font-bold text-slate-900 mt-1 italic">
+                      57 Years of Trust. A Lifetime of Automotive Passion.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Leadership & Founder Profiles -->
+      <section class="py-12 sm:py-16 bg-transparent" aria-labelledby="leadership-heading">
+        <div class="container-custom">
           <SectionHeading
-            align="left"
-            title="Automobile Care, Technical Expertise & Customer Trust"
-            subtitle="Precision Auto Service is a name associated with automobile care, technical expertise, and customer trust in Kolhapur since 1969."
+            title="Visionaries Behind Five Decades of Excellence"
+            subtitle="The legacy of Precision Auto Service is defined by deep technical background, professional discipline, and continuous adaptation to changing automotive technology."
           />
 
-          <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-            <p>
-              Founded by <strong>Mr. Arun Hingway</strong> on <strong>31st August 1969</strong>, Precision Auto Service commenced commercial operations on <strong>1st September 1969</strong>. What began as a visionary initiative to introduce a more comprehensive approach to vehicle maintenance in Kolhapur has evolved into a multi-faceted automotive service and tyre business spanning over five decades.
-            </p>
-            <p>
-              At a time when most automobile service centres in Kolhapur primarily concentrated on washing vehicles, Precision Auto Service introduced a fundamentally different philosophy: servicing a car meant much more than simply cleaning its exterior. It meant understanding the vehicle, inspecting its mechanical condition, examining moving parts, and helping customers identify potential problems before they became major concerns.
-            </p>
-            <p>
-              One of our earliest and most distinctive initiatives was providing customers with a <strong>complimentary vehicle inspection report</strong> along with their car wash. This practice, introduced by our founder in 1969, continues to be an integral part of our service philosophy even today.
-            </p>
-          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mt-10 items-stretch">
 
-          <!-- Signature Motto Quote Box -->
-          <div class="p-6 rounded-xl bg-[#F3F4F6] border-2 border-black space-y-2">
-            <span class="text-xs font-heading font-bold text-heritage-dark font-semibold uppercase tracking-wider block">
-              OUR FOUNDING PRINCIPLE
-            </span>
-            <blockquote class="text-base sm:text-lg font-heading font-bold text-slate-900 italic">
-              "{businessData.motto}"
-            </blockquote>
-            <p class="text-xs text-slate-600">
-              From vintage automobiles to the latest branded vehicles, including modern hybrid and electric cars, our approach remains anchored in this unchanging standard.
-            </p>
-          </div>
-        </div>
+            <!-- Founder Profile Card: Mr. Arun Hingway -->
+            <div data-ab-reveal="wing-left" class="ab-card ab-portrait-card relative rounded-xl border-2 border-black bg-[#F3F4F6] p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+              <span class="ab-corner ab-corner-tl" aria-hidden="true"></span>
+              <span class="ab-corner ab-corner-tr" aria-hidden="true"></span>
+              <span class="ab-corner ab-corner-bl" aria-hidden="true"></span>
+              <span class="ab-corner ab-corner-br" aria-hidden="true"></span>
 
-        <!-- Business Profile Summary Card (lg:col-span-5) -->
-        <div class="lg:col-span-5">
-          <div class="card-dark p-4 sm:p-8 space-y-5 sm:space-y-6 shadow-xl">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3.5 sm:pb-4">
-              <h3 class="text-base sm:text-xl font-heading font-black text-slate-900">
-                Business Profile Summary
-              </h3>
-              <span class="badge-heritage text-[10px] sm:text-[11px]">1969–2026</span>
-            </div>
+              <div class="space-y-5">
+                <figure class="w-full rounded-xl overflow-hidden border-2 border-black shadow-sm bg-white group">
+                  <div class="w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img
+                      src="/images/founders/arunh.jpeg"
+                      alt="Mr. Arun Hingway with classic Fiat - Founder of Precision Auto Service"
+                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ab-founder-img"
+                      loading="lazy"
+                      width="800"
+                      height="600"
+                    />
+                  </div>
+                  <figcaption class="ab-nameplate border-t-2 border-black px-3.5 py-2.5 sm:px-4 bg-white flex flex-wrap items-center justify-between gap-2">
+                    <span class="border-l-2 border-l-heritage-gold pl-2.5 text-xs font-heading font-extrabold uppercase tracking-wider text-slate-900">
+                      Mr. Arun Hingway
+                    </span>
+                    <span class="ab-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#70521E] tabular-nums">
+                      Founder &bull; 1969
+                    </span>
+                  </figcaption>
+                </figure>
 
-            <dl class="space-y-3 text-xs sm:text-sm divide-y divide-slate-200">
-              <div class="pt-2 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Business Name</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">PRECISION AUTO SERVICE</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Founded By</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">Mr. Arun Hingway</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Foundation Date</dt>
-                <dd class="text-heritage-dark font-bold xs:text-right">31st August 1969</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Operations Commenced</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">1st September 1969</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Tenure</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">57 Years of Automotive Experience</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Sister Concern</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">Precision Services (Est. 31 Aug 1999)</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Second Generation</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">Abhijeet Arun Hingway (Joined 1999)</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Current Tyre Dealerships</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">Goodyear &amp; Continental Tyres (2026)</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Distribution Solutions</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">IFTEX Additives &amp; Rogerab Modulators</dd>
-              </div>
-
-              <div class="pt-2.5 flex flex-col xs:flex-row xs:justify-between xs:items-start gap-1 xs:gap-4">
-                <dt class="text-slate-500 font-medium shrink-0">Primary Hub</dt>
-                <dd class="text-slate-900 font-bold xs:text-right">Kolhapur, Maharashtra, India</dd>
-              </div>
-            </dl>
-
-            <div class="p-3.5 sm:p-4 rounded-lg bg-transparent border border-slate-200 text-center">
-              <span class="text-[10px] sm:text-[11px] font-heading font-bold text-heritage-dark font-semibold tracking-wider block">
-                CORE BRAND STATEMENT
-              </span>
-              <p class="text-xs sm:text-sm font-bold text-slate-900 mt-1">
-                57 Years of Trust. A Lifetime of Automotive Passion.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 2: Leadership & Founder Profiles -->
-  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="leadership-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Visionaries Behind Five Decades of Excellence"
-        subtitle="The legacy of Precision Auto Service is defined by deep technical background, professional discipline, and continuous adaptation to changing automotive technology."
-      />
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mt-12 items-stretch">
-        
-        <!-- Founder Profile Card: Mr. Arun Hingway -->
-        <div class="card-dark p-6 sm:p-8 lg:p-10 shadow-xs flex flex-col justify-between space-y-6">
-          <div class="space-y-5">
-            <!-- Founder Photograph -->
-            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden border-2 border-black/15 shadow-sm relative group bg-slate-100">
-              <img
-                src="/images/founders/arunh.jpeg"
-                alt="Mr. Arun Hingway with classic Fiat - Founder of Precision Auto Service"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-                width="800"
-                height="600"
-              />
-              <div class="absolute bottom-3 left-3 bg-black/85 backdrop-blur-xs text-white text-[11px] font-heading font-bold px-3 py-1.5 rounded-md border border-white/20 shadow-sm flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-heritage-gold"></span>
-                <span>Mr. Arun Hingway • Founder (1969)</span>
-              </div>
-            </div>
-
-            <div>
-              <span class="badge-heritage text-xs mb-2">FOUNDER &amp; VISIONARY</span>
-              <h3 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
-                {businessData.founder.name}
-              </h3>
-              <p class="text-sm font-medium text-heritage-dark font-bold mt-1">
-                The Visionary Behind Precision Auto Service (Est. 1969)
-              </p>
-            </div>
-
-            <div class="space-y-3 text-sm text-slate-600 leading-relaxed pt-2">
-              <p>
-                Originally from <strong>Nagpur, Maharashtra</strong>, Mr. Arun Hingway came from a strong automobile industry background. His professional journey began in the 1960s with <strong>Tata Motors</strong>, where he gained valuable experience and technical discipline in the automobile sector.
-              </p>
-              <p>
-                He subsequently served as <strong>Service Manager at Premier Automobiles</strong>, gaining comprehensive exposure to automobile servicing, technical workshop operations, and vehicle maintenance systems.
-              </p>
-              <p>
-                In 1968, he moved to Kolhapur with his extensive professional experience and the vision of establishing a dedicated automobile service facility. On <strong>31st August 1969</strong>, he founded Precision Auto Service, commencing operations on 1st September 1969.
-              </p>
-              <p>
-                At a time when organised servicing was still developing in Kolhapur and centres were primarily engaged in basic washing, Mr. Arun Hingway envisioned something different. He introduced the complimentary vehicle inspection report, creating an enduring culture of preventive automotive health.
-              </p>
-            </div>
-          </div>
-
-          <div class="pt-5 border-t border-slate-200 mt-auto">
-            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-dark font-semibold italic">
-              "{businessData.founder.legacyQuote}"
-            </blockquote>
-          </div>
-        </div>
-
-        <!-- Next Generation Profile Card: Abhijeet Arun Hingway -->
-        <div class="card-dark p-6 sm:p-8 lg:p-10 shadow-xs flex flex-col justify-between space-y-6">
-          <div class="space-y-5">
-            <!-- Leadership Photograph -->
-            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden border-2 border-black/15 shadow-sm relative group bg-slate-100">
-              <img
-                src="/images/founders/abhijeeth.jpeg"
-                alt="Abhijeet Arun Hingway with classic red roadster - Second Generation Leadership"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-                width="800"
-                height="600"
-              />
-              <div class="absolute bottom-3 left-3 bg-black/85 backdrop-blur-xs text-white text-[11px] font-heading font-bold px-3 py-1.5 rounded-md border border-white/20 shadow-sm flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-heritage-gold"></span>
-                <span>Abhijeet Arun Hingway • Second Generation (Since 1999)</span>
-              </div>
-            </div>
-
-            <div>
-              <span class="badge-heritage text-xs mb-2">SECOND GENERATION LEADERSHIP</span>
-              <h3 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
-                {businessData.leadership.name}
-              </h3>
-              <p class="text-sm font-medium text-heritage-dark font-bold mt-1">
-                Continuing the Legacy, Expanding the Vision (Since 1999)
-              </p>
-            </div>
-
-            <div class="space-y-3 text-sm text-slate-600 leading-relaxed pt-2">
-              <p>
-                The journey entered another defining chapter with the involvement of the next generation. <strong>Abhijeet Arun Hingway</strong> joined the business in <strong>1999</strong>, becoming actively involved in workshop operations, management, customer relationships, and long-term business development.
-              </p>
-              <p>
-                On <strong>31st August 1999</strong>—exactly 30 years after the establishment of Precision Auto Service—he founded sister concern <strong>Precision Services</strong> as a proprietorship firm under his ownership.
-              </p>
-              <p>
-                Unlike the original service-oriented business, Precision Services was established primarily as a trading concern. This enabled the business to expand into authorised tyre dealerships, automotive product distribution, and specialised suspension solutions.
-              </p>
-              <p>
-                Under his leadership, the business secured associations with leading global names including <strong>Apollo, Michelin, Falken, IFTEX, Roger Motors, Goodyear, and Continental</strong>, combining traditional workshop values with contemporary automotive technology.
-              </p>
-            </div>
-          </div>
-
-          <div class="pt-5 border-t border-slate-200 mt-auto">
-            <blockquote class="text-xs sm:text-sm font-heading font-semibold text-heritage-dark font-semibold italic">
-              "{businessData.leadership.visionQuote}"
-            </blockquote>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Our Journey – Milestones Timeline (1969 to 2026) -->
-  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200" aria-labelledby="milestones-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="Our Journey – A Legacy Since 1969"
-        subtitle="A story of continuous evolution, expansion, and adaptation across 57 years of Indian automotive history."
-      />
-
-      <div class="mt-12 max-w-4xl mx-auto space-y-4 sm:space-y-6">
-        {businessData.milestones.map((milestone) => (
-          <div class="card-dark p-4 sm:p-7 flex flex-col sm:flex-row sm:items-stretch gap-3.5 sm:gap-6 relative overflow-hidden">
-            <!-- Year Badge -->
-            <div class="shrink-0 flex flex-wrap sm:flex-col items-baseline sm:items-center justify-start sm:justify-center text-left sm:text-center gap-2 sm:gap-1 sm:w-48 md:w-56 sm:px-3 sm:pr-5">
-              <span class={`font-heading font-black text-heritage-dark tracking-tight text-left sm:text-center block leading-tight max-w-full break-words ${
-                milestone.year.length > 10
-                  ? 'text-xs sm:text-sm md:text-base'
-                  : milestone.year.length > 4
-                    ? 'text-sm sm:text-base md:text-lg'
-                    : 'text-2xl sm:text-3xl'
-              }`}>
-                {milestone.year}
-              </span>
-              {milestone.exactDate && (
-                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-left sm:text-center block">
-                  {milestone.exactDate}
-                </span>
-              )}
-            </div>
-
-            <!-- Milestone Details -->
-            <div class="space-y-2 border-t sm:border-t-0 sm:border-l border-slate-300 pt-3 sm:pt-0 sm:pl-6 md:pl-8 flex-1 flex flex-col justify-center min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <h3 class="text-base sm:text-xl font-heading font-black text-slate-900">
-                  {milestone.title}
-                </h3>
-                {milestone.subtitle && (
-                  <span class="text-xs text-heritage-dark font-semibold">
-                    • {milestone.subtitle}
+                <div>
+                  <span class="ab-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#7D6132] block mb-1">
+                    Founder &amp; Visionary
                   </span>
-                )}
+                  <h3 class="ab-serif text-2xl sm:text-3xl font-black text-slate-900">
+                    {businessData.founder.name}
+                  </h3>
+                  <p class="text-sm font-bold text-[#70521E] mt-1">
+                    The Visionary Behind Precision Auto Service (Est. 1969)
+                  </p>
+                </div>
+
+                <div class="space-y-3 text-sm text-slate-700 leading-relaxed pt-1">
+                  <p>
+                    Originally from <strong>Nagpur, Maharashtra</strong>, Mr. Arun Hingway came from a strong automobile industry background. His professional journey began in the 1960s with <strong>Tata Motors</strong>, where he gained valuable experience and technical discipline in the automobile sector.
+                  </p>
+                  <p>
+                    He subsequently served as <strong>Service Manager at Premier Automobiles</strong>, gaining comprehensive exposure to automobile servicing, technical workshop operations, and vehicle maintenance systems.
+                  </p>
+                  <p>
+                    In 1968, he moved to Kolhapur with his extensive professional experience and the vision of establishing a dedicated automobile service facility. On <strong>31st August 1969</strong>, he founded Precision Auto Service, commencing operations on 1st September 1969.
+                  </p>
+                  <p>
+                    At a time when organised servicing was still developing in Kolhapur and centres were primarily engaged in basic washing, Mr. Arun Hingway envisioned something different. He introduced the vehicle inspection report, creating an enduring culture of preventive automotive health.
+                  </p>
+                </div>
               </div>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {milestone.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
-  <!-- Section 4: Our Philosophy – The Four Core Principles & Signature USP -->
-  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="philosophy-heading">
-    <div class="container-custom">
-      <SectionHeading
-        badge="OUR PHILOSOPHY"
-        title="More Than Just Car Washing"
-        subtitle="We care about your car beyond its appearance. Our approach has always been centered around the technical health and roadworthiness of the vehicle."
-      />
-
-      <!-- Four Core Principles Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-12">
-        {businessData.fourPrinciples.map((principle) => (
-          <div class="card-dark p-7 sm:p-8 space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-3xl font-heading font-black text-heritage-dark font-bold/50">
-                  0{principle.number}
-                </span>
-                <span class="text-xs font-heading font-bold text-heritage-dark font-semibold uppercase tracking-wider">
-                  {principle.summary}
-                </span>
+              <div class="pt-5 border-t border-dashed border-[#9E7D36]/55 mt-auto">
+                <blockquote class="ab-serif text-xs sm:text-sm font-semibold text-[#70521E] italic leading-relaxed">
+                  "{businessData.founder.legacyQuote}"
+                </blockquote>
               </div>
-              <h3 class="text-xl font-heading font-black text-slate-900">
-                {principle.title}
-              </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                {principle.description}
-              </p>
             </div>
-          </div>
-        ))}
-      </div>
 
-      <!-- Signature USP Feature Box -->
-      <div class="mt-10 p-5 sm:p-8 rounded-2xl bg-[#F3F4F6] border-2 border-black shadow-md relative overflow-hidden">
-        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-          <div class="space-y-2 max-w-2xl">
-            <h3 class="text-xl sm:text-3xl font-heading font-black text-slate-900">
-              {businessData.signatureUSP.title}
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {businessData.signatureUSP.description}
-            </p>
+            <!-- Next Generation Profile Card: Abhijeet Arun Hingway -->
+            <div
+              data-ab-reveal="wing-right"
+              class="ab-card ab-portrait-card relative rounded-xl border-2 border-black bg-[#F3F4F6] p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6"
+            >
+              <span class="ab-corner ab-corner-tl" aria-hidden="true"></span>
+              <span class="ab-corner ab-corner-tr" aria-hidden="true"></span>
+              <span class="ab-corner ab-corner-bl" aria-hidden="true"></span>
+              <span class="ab-corner ab-corner-br" aria-hidden="true"></span>
+
+              <div class="space-y-5">
+                <figure class="w-full rounded-xl overflow-hidden border-2 border-black shadow-sm bg-white group">
+                  <div class="w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img
+                      src="/images/founders/abhijeeth.jpeg"
+                      alt="Abhijeet Arun Hingway with classic red roadster - Second Generation Leadership"
+                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ab-founder-img"
+                      loading="lazy"
+                      width="800"
+                      height="600"
+                    />
+                  </div>
+                  <figcaption class="ab-nameplate border-t-2 border-black px-3.5 py-2.5 sm:px-4 bg-white flex flex-wrap items-center justify-between gap-2">
+                    <span class="border-l-2 border-l-heritage-gold pl-2.5 text-xs font-heading font-extrabold uppercase tracking-wider text-slate-900">
+                      Abhijeet Arun Hingway
+                    </span>
+                    <span class="ab-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#70521E] tabular-nums">
+                      Since 1999
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <div>
+                  <span class="ab-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#7D6132] block mb-1">
+                    Second Generation Leadership
+                  </span>
+                  <h3 class="ab-serif text-2xl sm:text-3xl font-black text-slate-900">
+                    {businessData.leadership.name}
+                  </h3>
+                  <p class="text-sm font-bold text-[#70521E] mt-1">
+                    Continuing the Legacy, Expanding the Vision (Since 1999)
+                  </p>
+                </div>
+
+                <div class="space-y-3 text-sm text-slate-700 leading-relaxed pt-1">
+                  <p>
+                    The journey entered another defining chapter with the involvement of the next generation. <strong>Abhijeet Arun Hingway</strong> joined the business in <strong>1999</strong>, becoming actively involved in workshop operations, management, customer relationships, and long-term business development.
+                  </p>
+                  <p>
+                    On <strong>31st August 1999</strong>—exactly 30 years after the establishment of Precision Auto Service—he founded sister concern <strong>Precision Services</strong> as a proprietorship firm under his ownership.
+                  </p>
+                  <p>
+                    Unlike the original service-oriented business, Precision Services was established primarily as a trading concern. This enabled the business to expand into authorised tyre dealerships, automotive product distribution, and specialised suspension solutions.
+                  </p>
+                  <p>
+                    Under his leadership, the business secured associations with leading global names including <strong>Apollo, Michelin, Falken, IFTEX, Roger Motors, Goodyear, and Continental</strong>, combining traditional workshop values with contemporary automotive technology.
+                  </p>
+                </div>
+
+                <!-- Prominent anchor jump into Abhijeet's published vehicle reviews -->
+                <a
+                  href="#abhijeet-reviews"
+                  class="ab-reviews-cta inline-flex items-center justify-between gap-3 w-full px-4 py-3 rounded-lg border-2 border-[#3A2C1D] bg-[#1D1813] text-[#F6EFE0] hover:bg-[#70521E] hover:border-[#70521E] transition-colors no-underline"
+                >
+                  <span class="flex flex-col text-left">
+                    <span class="ab-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#E6CB88]">Motoring Journalism</span>
+                    <span class="text-xs sm:text-sm font-heading font-extrabold tracking-tight">Explore His Vehicle Reviews</span>
+                  </span>
+                  <span class="text-base font-bold leading-none shrink-0" aria-hidden="true">&darr;</span>
+                </a>
+              </div>
+
+              <div class="pt-5 border-t border-dashed border-[#9E7D36]/55 mt-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <blockquote class="ab-serif text-xs sm:text-sm font-semibold text-[#70521E] italic leading-relaxed">
+                  "{businessData.leadership.visionQuote}"
+                </blockquote>
+                <a
+                  href="https://www.linkedin.com/in/abhijeet-hingway-560b3544/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Abhijeet Arun Hingway on LinkedIn (opens in a new tab)"
+                  class="inline-flex items-center gap-1 text-[11px] font-heading font-bold uppercase tracking-wider text-slate-700 hover:text-[#0A66C2] transition-colors shrink-0 no-underline"
+                >
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+
           </div>
 
-          <div class="p-4 rounded-xl bg-white border-2 border-black shrink-0 text-left sm:text-right w-full sm:w-auto">
-            <span class="text-[11px] sm:text-xs text-slate-500 font-semibold uppercase block">CONTINUOUS TRADITION</span>
-            <span class="text-2xl font-heading font-black text-heritage-dark font-bold">57 Years</span>
-            <span class="text-xs text-slate-900 block mt-0.5">Surviving Every Era</span>
-          </div>
+          <!-- Published Vehicle Reviews & Road Tests by Abhijeet Hingway -->
+          <AbhijeetReviews />
         </div>
-      </div>
+      </section>
 
-    </div>
-  </section>
+      <!-- Section 3: Our Journey – Archival Milestones Timeline (1969 to 2026) -->
+      <section class="py-12 sm:py-16 bg-transparent" aria-labelledby="milestones-heading">
+        <div class="container-custom">
+          <SectionHeading
+            title="Our Journey – A Legacy Since 1969"
+            subtitle="A story of continuous evolution, expansion, and adaptation across 57 years of Indian automotive history."
+          />
 
-  <!-- Section 5: Vintage Cars to Modern Electric Vehicles -->
-  <section class="py-16 sm:py-20 bg-transparent border-b border-slate-200" aria-labelledby="generations-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title={businessData.generationalReach.headline}
-        subtitle="Experience that evolves with every generation of automobiles—from simple mechanical machines to modern hybrid and electric propulsion."
-      />
+          <div class="mt-10 max-w-4xl mx-auto relative ab-timeline-wrap space-y-4 sm:space-y-6">
+            <!-- Continuous vertical brass timeline spine (desktop/tablet) -->
+            <div class="ab-spine hidden sm:block pointer-events-none" aria-hidden="true"></div>
 
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Narrative (lg:col-span-7) -->
-        <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-          <p>
-            The automobile industry has undergone monumental changes since 1969. Vehicles have progressed from mechanical carburettors and bias-ply tyres to electronically managed multi-point injection, active chassis stability, hybrid powertrains, and dedicated battery-electric vehicles.
-          </p>
-          <p>
-            Throughout this transformation, Precision Auto Service has continuously evolved its workshop capabilities, diagnostic tooling, and technical acumen.
-          </p>
-          <p>
-            We are proud that customers from the first generation of our business have continued their association with us. Today, even the <strong>third generation</strong> of some Kolhapur families brings their automobiles to Precision Auto Service.
-          </p>
+            {businessData.milestones.map((milestone, idx) => (
+              <div
+                data-ab-reveal={idx % 2 === 0 ? 'drive-left' : 'drive-right'}
+                style={`--stagger: ${Math.min(idx, 5) * 90}ms; --reveal-delay: ${Math.min(idx, 3) * 50}ms;`}
+                class="ab-card ab-milestone relative p-4 sm:p-6 rounded-xl border-2 border-black bg-[#F3F4F6] flex flex-col sm:flex-row sm:items-stretch gap-3.5 sm:gap-6 overflow-hidden group"
+              >
+                <!-- Brass Timeline Marker Dot -->
+                <span class="ab-milestone-dot hidden sm:block" aria-hidden="true"></span>
 
-          <!-- Vehicle Categories Grid -->
-          <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {businessData.generationalReach.vehicleCategories.map((cat) => (
-              <div class="flex items-center gap-3 p-3.5 rounded-lg bg-white border-2 border-black text-xs sm:text-sm font-semibold text-slate-900">
-                <svg class="w-4 h-4 text-heritage-dark font-bold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                <span>{cat}</span>
+                <!-- Year Stamp -->
+                <div class="shrink-0 flex flex-wrap sm:flex-col items-baseline sm:items-center justify-start sm:justify-center text-left sm:text-center gap-2 sm:gap-1 sm:w-44 md:w-52 sm:px-3">
+                  <span class={`ab-serif font-black text-[#70521E] tracking-tight block leading-tight max-w-full break-words tabular-nums ${
+                    milestone.year.length > 10
+                      ? 'text-xs sm:text-sm md:text-base'
+                      : milestone.year.length > 4
+                        ? 'text-sm sm:text-base md:text-lg'
+                        : 'text-2xl sm:text-3xl'
+                  }`}>
+                    {milestone.year}
+                  </span>
+                  {milestone.exactDate && (
+                    <span class="ab-mono text-[10px] text-slate-600 font-bold uppercase tracking-wider">
+                      {milestone.exactDate}
+                    </span>
+                  )}
+                </div>
+
+                <!-- Milestone Details -->
+                <div class="space-y-1.5 border-t sm:border-t-0 sm:border-l border-dashed border-[#9E7D36]/60 pt-3 sm:pt-0 sm:pl-6 flex-1 flex flex-col justify-center min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <h3 class="text-base sm:text-xl font-heading font-black text-slate-900 group-hover:text-[#70521E] transition-colors">
+                      {milestone.title}
+                    </h3>
+                    {milestone.subtitle && (
+                      <span class="ab-mono text-[11px] text-[#7D6132] font-bold">
+                        &bull; {milestone.subtitle}
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {milestone.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        <!-- Generational Quote & Stat (lg:col-span-5) -->
-        <div class="lg:col-span-5">
-          <div class="card-dark p-8 sm:p-10 text-center space-y-4">
-            <span class="text-4xl sm:text-5xl font-heading font-black text-heritage-dark font-bold block">
-              3
-            </span>
-            <h3 class="text-xl font-heading font-black text-slate-900">
-              Generations of Customer Trust
-            </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Families who started servicing with us in 1969 continue to bring their cars to us across three successive generations.
-            </p>
-            <div class="pt-4 border-t border-slate-200">
-              <p class="text-xs font-heading font-bold text-heritage-dark font-semibold uppercase tracking-wider">
-                {businessData.generationalReach.tagline}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <!-- Section 4: Our Philosophy – Four Core Principles & Signature USP -->
+      <section class="py-12 sm:py-16 bg-transparent" aria-labelledby="philosophy-heading">
+        <div class="container-custom">
+          <SectionHeading
+            title="More Than Just Car Washing"
+            subtitle="We care about your car beyond its appearance. Our approach has always been centered around the technical health and roadworthiness of the vehicle."
+          />
 
-  <!-- Section 6: What Makes Us Different (9 Key Differentiators) -->
-  <section class="py-16 sm:py-20 bg-white/60 backdrop-blur-[2px] border-b border-slate-200" aria-labelledby="differentiators-heading">
-    <div class="container-custom">
-      <SectionHeading
-        title="What Makes Precision Auto Service Different?"
-        subtitle="There are many places where a customer can get a car washed or serviced. What makes Precision Auto Service different is the philosophy behind our work."
-      />
-
-      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {businessData.differentiators.map((diff, idx) => {
-          const [title, desc] = diff.split(': ');
-          return (
-            <div class="card-dark p-6 space-y-2.5">
-              <div class="flex items-center gap-2 text-heritage-dark font-bold font-bold text-xs uppercase tracking-wider">
-                <span>0{idx + 1}</span>
-                <span>•</span>
-                <span>{title}</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-10 items-stretch">
+            {businessData.fourPrinciples.map((principle, idx) => (
+              <div
+                data-ab-reveal={idx % 2 === 0 ? 'wing-left' : 'wing-right'}
+                style={`--reveal-delay: ${idx * 80}ms;`}
+                class="ab-card ab-principle rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden flex flex-col"
+              >
+                <div class="ab-principle-strip h-1.5 w-full shrink-0" aria-hidden="true"></div>
+                <div class="ab-diff-head px-6 sm:px-7 py-3.5 border-b border-[#3A2C1D]/20 flex items-center justify-between gap-4 shrink-0">
+                  <span class="ab-serif text-2xl sm:text-3xl font-black text-[#70521E]/75 tabular-nums leading-none shrink-0">
+                    0{principle.number}
+                  </span>
+                  <span class="ab-mono text-[10px] font-bold text-[#7D6132] uppercase tracking-[0.14em] text-right leading-snug">
+                    {principle.summary}
+                  </span>
+                </div>
+                <div class="p-6 sm:p-7 space-y-2.5 flex-grow">
+                  <h3 class="text-lg sm:text-xl font-heading font-black text-slate-900 leading-snug">
+                    {principle.title}
+                  </h3>
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    {principle.description}
+                  </p>
+                </div>
               </div>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {desc}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
+            ))}
+          </div>
 
-  <!-- Section 7: Vision, Mission & Brand Statement -->
-  <section class="py-16 sm:py-20 bg-transparent" aria-labelledby="vision-heading">
-    <div class="container-custom">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-        
-        <!-- Vision -->
-        <div class="card-dark p-8 sm:p-10 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <h3 class="text-2xl font-heading font-black text-slate-900">
-              Our Vision
-            </h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pt-2">
-              {businessData.vision}
+          <!-- Signature USP Feature Box -->
+          <div data-ab-reveal="bay-lift" class="ab-card ab-usp-box mt-10 p-5 sm:p-8 rounded-xl bg-[#F3F4F6] border-2 border-black relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+              <div class="space-y-2 max-w-2xl">
+                <h3 class="ab-serif text-xl sm:text-3xl font-black text-slate-900">
+                  {businessData.signatureUSP.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {businessData.signatureUSP.description}
+                </p>
+              </div>
+
+              <div class="ab-stat-plate p-4 rounded-xl bg-white border-2 border-black shrink-0 text-left sm:text-right w-full sm:w-auto">
+                <span class="ab-mono text-[10px] text-slate-600 font-bold uppercase tracking-wider block">Continuous Tradition</span>
+                <span class="ab-serif text-2xl sm:text-3xl font-black text-[#70521E] tabular-nums">57 Years</span>
+                <span class="text-xs text-slate-900 font-semibold block mt-0.5">Surviving Every Era</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Vintage Cars to Modern Electric Vehicles -->
+      <section class="py-12 sm:py-16 bg-transparent" aria-labelledby="generations-heading">
+        <div class="container-custom">
+          <div class="mb-8 sm:mb-14 text-center mx-auto max-w-3xl">
+            <h2
+              id="generations-heading"
+              class="text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight leading-tight text-slate-900 break-words flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1"
+            >
+              <span>Vintage Cars to</span>
+              <span class="ab-ev-badge relative inline-flex items-center pb-1.5">
+                <span class="ab-ev-text">Modern Electric Vehicles</span>
+                <span class="ab-ev-charge-bar pointer-events-none" aria-hidden="true">
+                  <span class="ab-ev-charge-pulse"></span>
+                </span>
+              </span>
+            </h2>
+            <p class="mt-2.5 sm:mt-3.5 text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600">
+              Experience that evolves with every generation of automobiles—from simple mechanical machines to modern hybrid and electric propulsion.
             </p>
           </div>
-        </div>
 
-        <!-- Mission -->
-        <div class="card-dark p-8 sm:p-10 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <h3 class="text-2xl font-heading font-black text-slate-900">
-              Our Mission
-            </h3>
-            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-600">
-              {businessData.mission.map((item) => (
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-4 h-4 text-heritage-dark font-bold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <p>
+                The automobile industry has undergone monumental changes since 1969. Vehicles have progressed from mechanical carburettors and bias-ply tyres to electronically managed multi-point injection, active chassis stability, hybrid powertrains, and dedicated battery-electric vehicles.
+              </p>
+              <p>
+                Throughout this transformation, Precision Auto Service has continuously evolved its workshop capabilities, diagnostic tooling, and technical acumen.
+              </p>
+              <p>
+                We are proud that customers from the first generation of our business have continued their association with us. Today, even the <strong>third generation</strong> of some Kolhapur families brings their automobiles to Precision Auto Service.
+              </p>
+
+              <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {businessData.generationalReach.vehicleCategories.map((cat, idx) => (
+                  <div
+                    data-ab-reveal="iris-snap"
+                    style={`--reveal-delay: ${idx * 60}ms;`}
+                    class="ab-stamp flex items-center gap-3 p-3.5 rounded-md bg-white border-2 border-black text-xs sm:text-sm font-bold text-slate-900"
+                  >
+                    <svg class="w-4 h-4 text-[#8E6D32] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>{cat}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div data-ab-reveal="hood-flip" class="ab-card ab-gen-card relative p-8 sm:p-10 rounded-xl border-2 border-black bg-[#F3F4F6] text-center space-y-4">
+                <span class="ab-corner ab-corner-tl" aria-hidden="true"></span>
+                <span class="ab-corner ab-corner-tr" aria-hidden="true"></span>
+                <span class="ab-corner ab-corner-bl" aria-hidden="true"></span>
+                <span class="ab-corner ab-corner-br" aria-hidden="true"></span>
+
+                <span class="ab-serif text-5xl sm:text-6xl font-black text-[#70521E] block tabular-nums">
+                  3
+                </span>
+                <h3 class="ab-serif text-xl sm:text-2xl font-black text-slate-900">
+                  Generations of Customer Trust
+                </h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Families who started servicing with us in 1969 continue to bring their cars to us across three successive generations.
+                </p>
+                <div class="pt-4 border-t border-dashed border-[#9E7D36]/55">
+                  <p class="ab-mono text-[11px] font-bold text-[#70521E] uppercase tracking-[0.14em]">
+                    {businessData.generationalReach.tagline}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-      </div>
+      <!-- Section 6: What Makes Us Different (9 Key Differentiators) -->
+      <section class="py-12 sm:py-16 bg-transparent" aria-labelledby="differentiators-heading">
+        <div class="container-custom">
+          <SectionHeading
+            title="What Makes Precision Auto Service Different?"
+            subtitle="There are many places where a customer can get a car washed or serviced. What makes Precision Auto Service different is the philosophy behind our work."
+          />
 
-      <!-- Grand Closing Brand Statement Banner -->
-      <div class="mt-12 p-8 sm:p-12 rounded-2xl bg-[#F3F4F6] border-2 border-black text-center space-y-4">
-        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-slate-900 max-w-3xl mx-auto leading-tight">
-          "{businessData.brandPhilosophy}"
-        </h3>
-        <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          From the original vision of our founder, Mr. Arun Hingway, to the expanded automotive business under the next generation, our journey has always been driven by a passion for automobiles and a commitment to customer trust.
-        </p>
-      </div>
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 lg:gap-9">
+            {businessData.differentiators.map((diff, idx) => {
+              const [title, desc] = diff.split(': ');
+              return (
+                <div
+                  data-ab-reveal="iris-snap"
+                  style={`--reveal-delay: ${(idx % 3) * 70}ms;`}
+                  class="ab-card ab-diff-card rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden flex flex-col"
+                >
+                  <div class="ab-diff-head px-5 py-3 border-b border-[#3A2C1D]/20 flex items-center justify-between gap-3">
+                    <span class="ab-mono text-[10px] font-bold text-[#7D6132] uppercase tracking-[0.16em] tabular-nums shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span class="text-xs font-heading font-black text-slate-900 text-right leading-snug">
+                      {title}
+                    </span>
+                  </div>
+                  <p class="p-6 sm:p-7 text-xs sm:text-sm text-slate-700 leading-relaxed flex-grow">
+                    {desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
+      <!-- Section 7: Vision, Mission & Closing Heritage Certificate -->
+      <section class="py-12 sm:py-16 bg-transparent" aria-labelledby="vision-heading">
+        <div class="container-custom">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+
+            <div data-ab-reveal="wing-left" class="ab-card rounded-xl border-2 border-black bg-[#F3F4F6] p-7 sm:p-10 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="ab-rule" aria-hidden="true"></div>
+                <h3 class="ab-serif text-2xl sm:text-3xl font-black text-slate-900">
+                  Our Vision
+                </h3>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+                  {businessData.vision}
+                </p>
+              </div>
+            </div>
+
+            <div data-ab-reveal="wing-right" class="ab-card rounded-xl border-2 border-black bg-[#F3F4F6] p-7 sm:p-10 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="ab-rule" aria-hidden="true"></div>
+                <h3 class="ab-serif text-2xl sm:text-3xl font-black text-slate-900">
+                  Our Mission
+                </h3>
+                <ul class="space-y-2.5 pt-1 text-xs sm:text-sm text-slate-700">
+                  {businessData.mission.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg class="w-4 h-4 text-[#8E6D32] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Grand Closing Heritage Certificate Banner -->
+          <div data-ab-reveal="bay-lift" class="ab-card ab-certificate relative mt-12 p-8 sm:p-12 rounded-xl border-2 border-black bg-[#F3F4F6] text-center space-y-5">
+            <span class="ab-corner ab-corner-tl" aria-hidden="true"></span>
+            <span class="ab-corner ab-corner-tr" aria-hidden="true"></span>
+            <span class="ab-corner ab-corner-bl" aria-hidden="true"></span>
+            <span class="ab-corner ab-corner-br" aria-hidden="true"></span>
+
+            <div class="ab-rule mx-auto" aria-hidden="true"></div>
+
+            <h3 class="ab-serif italic text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 max-w-3xl mx-auto leading-tight">
+              "{businessData.brandPhilosophy}"
+            </h3>
+
+            <p class="ab-mono text-xs sm:text-sm text-slate-700 max-w-2xl mx-auto leading-relaxed">
+              From the original vision of our founder, Mr. Arun Hingway, to the expanded automotive business under the next generation, our journey has always been driven by a passion for automobiles and a commitment to customer trust.
+            </p>
+
+            <div class="flex items-center justify-center gap-3 pt-1" aria-hidden="true">
+              <span class="h-px w-12 sm:w-20 bg-[#9E7D36]/60"></span>
+              <span class="w-2 h-2 rotate-45 border border-[#9E7D36] bg-[#C5A059]/45"></span>
+              <span class="h-px w-12 sm:w-20 bg-[#9E7D36]/60"></span>
+            </div>
+
+            <p class="ab-mono text-[10px] tracking-[0.24em] uppercase text-[#7D6132]">
+              Precision Auto Service &bull; Kolhapur &bull; Since 1969
+            </p>
+          </div>
+
+        </div>
+      </section>
     </div>
-  </section>
+
+    <!-- Bottom Continuous 35mm Film Sprocket Rail (left -> right) -->
+    <div class="ab-film-rail relative z-10" aria-hidden="true">
+      <div class="ab-sprockets"></div>
+    </div>
+  </div>
 </MainLayout>
+
+<style>
+  .ab-serif {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  .ab-mono {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  }
+
+  .about-breadcrumbs-wrap :global(nav) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  /* ================================
+     SLOW AESTHETIC 1969 ARCHIVE MORPH
+     Matches /workshop, /products, /tyres-and-brands, /services cadence (530ms delay, ~2.8s-3.4s transitions)
+     ================================ */
+
+  .ab-morph-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 90% 60% at 50% 25%, #F8F2E4 0%, #EFE4CC 58%, #E3D3B3 100%);
+    opacity: 0;
+    transition: opacity 2800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ab-morph-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    transition: opacity 3220ms ease 280ms;
+  }
+
+  .ab-morph-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(197, 132, 65, 0.14), transparent 36%),
+      radial-gradient(circle at 92% 85%, rgba(168, 108, 48, 0.12), transparent 38%),
+      radial-gradient(ellipse at center, transparent 58%, rgba(33, 24, 15, 0.2) 100%);
+    opacity: 0;
+    transition: opacity 3360ms ease 420ms;
+  }
+
+  .ab-morph-scratches {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent 11%, rgba(65, 48, 30, 0.06) 11.06%, transparent 11.12%),
+      linear-gradient(90deg, transparent 81%, rgba(255, 248, 230, 0.24) 81.05%, transparent 81.1%),
+      linear-gradient(90deg, transparent 89%, rgba(65, 48, 30, 0.05) 89.04%, transparent 89.09%);
+    opacity: 0;
+    transition: opacity 3220ms ease 360ms;
+  }
+
+  .ab-shell.is-archive .ab-morph-bg,
+  .ab-shell.is-archive .ab-morph-vignette,
+  .ab-shell.is-archive .ab-morph-scratches {
+    opacity: 1;
+  }
+
+  .ab-shell.is-archive .ab-morph-grain {
+    opacity: 0.13;
+  }
+
+  /* Top & bottom animated 35mm film sprocket rails (moving continuously left -> right) */
+  .ab-film-rail {
+    background: linear-gradient(180deg, #16120E 0%, #221C16 50%, #16120E 100%);
+    display: flex;
+    align-items: center;
+    height: 34px;
+    overflow: hidden;
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 2100ms cubic-bezier(0.22, 1, 0.36, 1) 210ms, opacity 1260ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .ab-film-rail {
+      height: 44px;
+    }
+  }
+
+  .ab-shell.is-archive .ab-film-rail {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .ab-sprockets {
+    flex-shrink: 0;
+    width: calc(100% + 48px);
+    height: 15px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 14px,
+      #EAE0C8 14px,
+      #EAE0C8 34px,
+      transparent 34px,
+      transparent 48px
+    );
+    mask-image: linear-gradient(180deg, transparent 0px, transparent 1px, #000 1px, #000 14px, transparent 14px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0px, transparent 1px, #000 1px, #000 14px, transparent 14px);
+    opacity: 0.92;
+    will-change: transform;
+    animation: ab-film-scroll-sm 1.8s linear infinite;
+  }
+
+  @media (min-width: 640px) {
+    .ab-sprockets {
+      width: calc(100% + 60px);
+      height: 20px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 18px,
+        #EAE0C8 18px,
+        #EAE0C8 42px,
+        transparent 42px,
+        transparent 60px
+      );
+      mask-image: linear-gradient(180deg, transparent 0px, transparent 1.5px, #000 1.5px, #000 18.5px, transparent 18.5px);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0px, transparent 1.5px, #000 1.5px, #000 18.5px, transparent 18.5px);
+      animation: ab-film-scroll-lg 1.8s linear infinite;
+    }
+  }
+
+  @keyframes ab-film-scroll-sm {
+    from { transform: translate3d(-48px, 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes ab-film-scroll-lg {
+    from { transform: translate3d(-60px, 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+  }
+
+  /* Compact Archive Mode Toggle Button */
+  .ab-theme-btn {
+    border-color: #211A12;
+    background-color: #FFFFFF;
+    color: #211A12;
+    transition: background-color 1960ms ease, border-color 1960ms ease, color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .ab-theme-indicator {
+    background-color: #9E7D36;
+    transition: background-color 1960ms ease, box-shadow 1960ms ease;
+  }
+
+  .ab-shell.is-archive .ab-theme-btn {
+    background-color: #1D1813;
+    border-color: #1D1813;
+    color: #F5E1A4;
+    box-shadow: 0 2px 0 #C5A059;
+  }
+
+  .ab-shell.is-archive .ab-theme-indicator {
+    background-color: #C5A059;
+    box-shadow: 0 0 6px #C5A059;
+  }
+
+  /* Typography smoothly settles into warm dark espresso in Archive Mode */
+  .ab-title {
+    transition: color 2380ms ease;
+  }
+  .ab-shell.is-archive .ab-title {
+    color: #211A12;
+  }
+
+  /* Archival cards morph from daylight #F3F4F6 -> warm cream print #FBF6EA with espresso/brass shadows */
+  .ab-card {
+    box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.08);
+    transition:
+      background-color 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+      border-color 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+      box-shadow 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  }
+
+  .ab-shell.is-archive .ab-card {
+    background-color: #FBF6EA;
+    border-color: #3A2C1D;
+    box-shadow: 4px 4px 0 rgba(58, 44, 29, 0.22);
+  }
+
+  .ab-shell.is-archive .ab-card:hover {
+    box-shadow: 6px 6px 0 rgba(58, 44, 29, 0.3);
+  }
+
+  /* Corner registration brackets fade in smoothly during Archive Mode */
+  .ab-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: #8C6A2E;
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2380ms ease;
+  }
+
+  .ab-shell.is-archive .ab-corner {
+    opacity: 1;
+  }
+
+  .ab-corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .ab-corner-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .ab-corner-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .ab-corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  .ab-rule {
+    width: min(160px, 50%);
+    height: 5px;
+    border-top: 1.5px solid #8C6A2E;
+    border-bottom: 1px solid rgba(140, 106, 46, 0.5);
+  }
+
+  /* Ledger Header & Dotted Rules */
+  .ab-ledger-head {
+    background-color: #E2E8F0;
+    color: #1E293B;
+    transition: background-color 2380ms ease, color 2380ms ease;
+  }
+
+  .ab-shell.is-archive .ab-ledger-head {
+    background-color: #1D1813;
+    color: #F6EFE0;
+  }
+
+  .ab-ledger-year {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+    color: #334155;
+    transition: background-color 2380ms ease, border-color 2380ms ease, color 2380ms ease;
+  }
+
+  .ab-shell.is-archive .ab-ledger-year {
+    background-color: rgba(197, 160, 89, 0.16);
+    border-color: #C5A059;
+    color: #F5E1A4;
+  }
+
+  .ab-ledger-rows > div + div {
+    border-top: 1px dashed rgba(140, 106, 46, 0.35);
+  }
+
+  .ab-ledger-footer {
+    background-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .ab-shell.is-archive .ab-nameplate {
+    background-color: #F6EFE0;
+    border-color: #3A2C1D;
+  }
+
+  /* Subtle warm vintage tone on founder portraits in Archive Mode (keeps natural colors crisp!) */
+  .ab-founder-img {
+    transition: filter 2380ms ease, transform 500ms ease;
+  }
+
+  .ab-shell.is-archive .ab-founder-img {
+    filter: sepia(0.12) contrast(1.03);
+  }
+
+  /* Milestones Brass Timeline Spine & Marker Dots */
+  .ab-spine {
+    position: absolute;
+    left: 204px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(180deg, transparent 0%, #9E7D36 6%, #9E7D36 94%, transparent 100%);
+    opacity: 0;
+    transition: opacity 2380ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .ab-spine {
+      left: 244px;
+    }
+  }
+
+  .ab-shell.is-archive .ab-spine {
+    opacity: 0.55;
+  }
+
+  .ab-milestone-dot {
+    position: absolute;
+    left: 199px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 9999px;
+    background-color: #FBF6EA;
+    border: 2.5px solid #8C6A2E;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 2380ms ease, background-color 200ms ease, transform 200ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .ab-milestone-dot {
+      left: 239px;
+    }
+  }
+
+  .ab-shell.is-archive .ab-milestone-dot {
+    opacity: 1;
+  }
+
+  .ab-milestone:hover .ab-milestone-dot {
+    background-color: #C5A059;
+    transform: scale(1.25);
+  }
+
+  /* Principles Top Accent Strip */
+  .ab-principle-strip {
+    background: linear-gradient(90deg, #1D1813 0%, #9E7D36 55%, #C5A059 100%);
+    opacity: 0;
+    transition: opacity 2380ms ease;
+  }
+
+  .ab-shell.is-archive .ab-principle-strip {
+    opacity: 1;
+  }
+
+  .ab-shell.is-archive .ab-usp-box {
+    border-left-width: 6px;
+    border-left-color: #8C6A2E;
+  }
+
+  .ab-shell.is-archive .ab-stat-plate {
+    box-shadow: 3px 3px 0 #8C6A2E;
+  }
+
+  /* Archival Differentiator Card Top Strip */
+  .ab-diff-head {
+    background-color: rgba(226, 232, 240, 0.55);
+    transition: background-color 2380ms ease;
+  }
+
+  .ab-shell.is-archive .ab-diff-head {
+    background-color: rgba(235, 222, 196, 0.65);
+  }
+
+  .ab-stamp {
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 2380ms ease, border-color 2380ms ease;
+  }
+
+  .ab-shell.is-archive .ab-stamp {
+    background-color: #FBF6EA;
+    border-color: #3A2C1D;
+    border-top: 3px solid #9E7D36;
+  }
+
+  .ab-stamp:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 rgba(58, 44, 29, 0.25);
+  }
+
+  /* Double-bordered certificate effect on closing banner */
+  .ab-shell.is-archive .ab-certificate {
+    box-shadow:
+      0 0 0 5px rgba(235, 222, 196, 0.85),
+      0 0 0 6.5px rgba(58, 44, 29, 0.55),
+      0 18px 36px -22px rgba(25, 18, 10, 0.45);
+  }
+
+  /* ================================
+     DISTINCT REPLAYABLE SCROLL APPEARANCE ANIMATIONS
+     Uses @keyframes so slow Archive Mode morph transitions are never overridden
+     ================================ */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ab-reveal]:not(.is-in):not(.is-done) {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    [data-ab-reveal='bay-lift'].is-in:not(.is-done) {
+      animation: ab-bay-lift 680ms cubic-bezier(0.18, 0.9, 0.25, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-ab-reveal='hood-flip'].is-in:not(.is-done) {
+      transform-origin: center top;
+      animation: ab-hood-flip 740ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-ab-reveal='wing-left'].is-in:not(.is-done) {
+      animation: ab-wing-left 660ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-ab-reveal='wing-right'].is-in:not(.is-done) {
+      animation: ab-wing-right 660ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-ab-reveal='drive-left'].is-in:not(.is-done) {
+      animation: ab-drive-left 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-ab-reveal='drive-right'].is-in:not(.is-done) {
+      animation: ab-drive-right 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    [data-ab-reveal='iris-snap'].is-in:not(.is-done) {
+      animation: ab-iris-snap 560ms cubic-bezier(0.17, 0.89, 0.32, 1.12) var(--reveal-delay, 0ms) both;
+    }
+  }
+
+  @keyframes ab-bay-lift {
+    from { opacity: 0; transform: translate3d(0, 40px, 0) scaleY(0.96); transform-origin: center bottom; }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); }
+  }
+
+  @keyframes ab-hood-flip {
+    from { opacity: 0; transform: perspective(960px) rotateX(-13deg) translate3d(0, -18px, 0); }
+    to   { opacity: 1; transform: perspective(960px) rotateX(0deg) translate3d(0, 0, 0); }
+  }
+
+  @keyframes ab-wing-left {
+    from { opacity: 0; transform: translate3d(-44px, 8px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes ab-wing-right {
+    from { opacity: 0; transform: translate3d(44px, 8px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes ab-drive-left {
+    from { opacity: 0; transform: translate3d(-48px, 6px, 0) skewX(-3.5deg); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+  }
+
+  @keyframes ab-drive-right {
+    from { opacity: 0; transform: translate3d(48px, 6px, 0) skewX(3.5deg); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+  }
+
+  @keyframes ab-iris-snap {
+    from { opacity: 0; transform: scale(0.88) rotate(-1.8deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  /* Matching EV cockpit display typography from homepage for "Modern Electric Vehicles" */
+  .ab-ev-text {
+    font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    background: linear-gradient(
+      100deg,
+      #0F172A 0%,
+      #0E7490 28%,
+      #059669 52%,
+      #0284C7 76%,
+      #0F172A 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ab-ev-shimmer 4.8s linear infinite;
+  }
+
+  @keyframes ab-ev-shimmer {
+    from { background-position: 0% 50%; }
+    to   { background-position: 220% 50%; }
+  }
+
+  .ab-ev-charge-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 9999px;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .ab-ev-charge-pulse {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent 0%, #10B981 40%, #06B6D4 72%, #38BDF8 100%);
+    animation: ab-ev-charge-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes ab-ev-charge-sweep {
+    0%   { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ab-ev-text,
+    .ab-ev-charge-pulse {
+      animation: none;
+    }
+    .ab-ev-charge-pulse {
+      width: 100%;
+      transform: none;
+    }
+    .ab-morph-bg,
+    .ab-morph-grain,
+    .ab-morph-vignette,
+    .ab-morph-scratches,
+    .ab-film-rail,
+    .ab-theme-btn,
+    .ab-theme-indicator,
+    .ab-title,
+    .ab-card,
+    .ab-corner,
+    .ab-ledger-head,
+    .ab-ledger-year,
+    .ab-founder-img,
+    .ab-spine,
+    .ab-milestone-dot,
+    .ab-principle-strip,
+    .ab-diff-head,
+    .ab-stamp {
+      transition: none;
+    }
+    .ab-sprockets {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-about-shell]');
+  if (shell) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const themeBtn = shell.querySelector<HTMLButtonElement>('[data-ab-theme-toggle]');
+    const themeLabel = shell.querySelector<HTMLElement>('[data-ab-theme-label]');
+
+    const applyArchiveMode = (enabled: boolean) => {
+      shell.classList.toggle('is-archive', enabled);
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      if (themeLabel) themeLabel.textContent = enabled ? 'Archive Mode' : 'Daylight Mode';
+    };
+
+    // Match /workshop, /products, /tyres-and-brands & /services slow morph cadence
+    if (prefersReduced) {
+      applyArchiveMode(true);
+    } else {
+      window.setTimeout(() => {
+        applyArchiveMode(true);
+      }, 530);
+    }
+
+    themeBtn?.addEventListener('click', () => {
+      const next = !shell.classList.contains('is-archive');
+      applyArchiveMode(next);
+    });
+
+    // Replayable per-component scroll appearance animations
+    const revealEls = Array.from(shell.querySelectorAll<HTMLElement>('[data-ab-reveal]'));
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const vhInit = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach((el) => {
+        el.addEventListener('animationend', (e) => {
+          if (e.target === el) el.classList.add('is-done');
+        });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            if (entry.isIntersecting) {
+              el.classList.add('is-in');
+            } else {
+              const rect = el.getBoundingClientRect();
+              if (rect.top >= vh || rect.bottom <= 0) {
+                el.classList.remove('is-in', 'is-done');
+              }
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vhInit * 0.92 && rect.bottom > 0) {
+          el.classList.add('is-in');
+        }
+        revealObserver.observe(el);
+      });
+    }
+  }
+</script>

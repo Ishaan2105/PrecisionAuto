@@ -3,64 +3,537 @@ import type { ProductItem } from '../data/products';
 
 interface Props {
   product: ProductItem;
+  variant?: 'default' | 'showroom';
+  size?: 'compact' | 'regular';
+  staggerMs?: number;
 }
 
-const { product } = Astro.props;
+const { product, variant = 'default', size = 'compact', staggerMs = 0 } = Astro.props;
+const isRegular = size === 'regular';
+
+const isIftex = product.brand.includes('IFTEX');
+
+const productMetaMap: Record<string, { bayTag: string; shortLine: string; code: string }> = {
+  'iftex-system-g': {
+    bayTag: 'PETROL 01',
+    shortLine: 'Gen 5 Petrol Additive',
+    code: '01',
+  },
+  'iftex-system-d': {
+    bayTag: 'DIESEL 02',
+    shortLine: 'Diesel System Cleaner',
+    code: '02',
+  },
+  'iftex-system-23': {
+    bayTag: '2W / 3W 03',
+    shortLine: '2 & 3-Wheeler Treatment',
+    code: '03',
+  },
+  'rogerab-suspension-modulator': {
+    bayTag: 'CHASSIS 04',
+    shortLine: 'Coil Spring Buffer',
+    code: '04',
+  },
+  'roger-banana-wiper-blade': {
+    bayTag: 'WIPERS 05',
+    shortLine: 'Curved Beam Wiper Blade',
+    code: '05',
+  },
+};
+
+const accent = isIftex
+  ? {
+      primary: '#0F5132',
+      secondary: '#22C55E',
+      glow: 'rgba(34, 197, 94, 0.22)',
+      dark: '#08321F',
+      logo: '/images/brands/iftex-logo.png',
+      logoAlt: 'IFTEX Oil & Chemicals Limited logo',
+      sinceYear: '2002',
+      website: 'https://www.iftex.com',
+      brandShort: 'IFTEX',
+    }
+  : {
+      primary: '#8B1515',
+      secondary: '#EF4444',
+      glow: 'rgba(239, 68, 68, 0.22)',
+      dark: '#590C0C',
+      logo: '/images/brands/rogerab-logo.png',
+      logoAlt: 'Roger Motors ROGERAB logo',
+      sinceYear: '2016',
+      website: 'https://www.rogermotors.com',
+      brandShort: 'ROGER MOTORS',
+    };
+
+const meta = productMetaMap[product.id] || {
+  bayTag: isIftex ? 'IFTEX' : 'ROGER',
+  shortLine: product.category,
+  code: '•',
+};
 ---
 
-<article class="card-dark flex flex-col h-full overflow-hidden">
-  <!-- Product Image Container -->
-  <div class="relative w-full aspect-[4/3] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center p-2">
-    <img
-      src={product.image}
-      alt={product.name}
-      width="400"
-      height="300"
-      loading="lazy"
-      class="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
-    />
-  </div>
+{variant === 'showroom' ? (
+  <article
+    class={`product-3d-wrap h-full ${isRegular ? 'product-size-regular' : ''}`}
+    data-showroom-card
+    data-product-id={product.id}
+    style={`--product-primary: ${accent.primary}; --product-dark: ${accent.dark}; --product-secondary: ${accent.secondary}; --product-glow: ${accent.glow}; --stagger: ${staggerMs}ms;`}
+  >
+    <div class="product-tilt-layer h-full">
+      <div class="product-flip-inner h-full">
 
-  <!-- Product Information -->
-  <div class="p-4 sm:p-6 flex flex-col flex-grow">
-    <div class="mb-2">
-      <span class="text-[10px] sm:text-[11px] font-heading font-bold tracking-wider text-heritage-dark uppercase block">
-        {product.brand}
-      </span>
-      <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-slate-900 mt-1">
-        {product.name}
-      </h3>
+        <!-- FRONT FACE: Motorsport Product Plaque (mirrors BrandCard.astro) -->
+        <div
+          class="product-face product-face-front rounded-xl border-2 border-black bg-[#F3F4F6] shadow-lg overflow-hidden flex flex-col"
+          data-showroom-front
+        >
+          <!-- Full-Bleed Brand-Colored Header Band -->
+          <div class={`product-header-band relative border-b-2 border-black overflow-hidden ${isRegular ? 'px-4 py-5 sm:px-6 sm:py-6' : 'px-3 py-4'}`}>
+            <!-- Separate GPU-composited colored gradient layer so ShowroomShell fades it in smoothly -->
+            <div class="product-band-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            <div class="product-band-stripe pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+            <div class={`relative z-10 w-full bg-white border-2 border-black shadow-md overflow-hidden flex items-center justify-center mx-auto product-logo-plate ${isRegular ? 'max-w-[230px] h-[54px] sm:h-[60px] rounded-lg' : 'max-w-[164px] h-[42px] rounded-md'}`}>
+              <img
+                src={accent.logo}
+                alt={accent.logoAlt}
+                width={isRegular ? 230 : 164}
+                height={isRegular ? 60 : 42}
+                loading="lazy"
+                class="w-full h-full object-contain p-1.5"
+              />
+            </div>
+
+            <p class={`relative z-10 text-center font-heading font-bold uppercase product-subtitle-label leading-tight ${isRegular ? 'mt-3 text-[10px] sm:text-[11px] tracking-[0.14em]' : 'mt-2 text-[9px] tracking-[0.1em]'}`}>
+              {meta.shortLine}
+            </p>
+          </div>
+
+          <!-- Product Showcase Frame with Interactive Zoom & Spotlight -->
+          <div class="relative w-full aspect-[4/3] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center p-2">
+            <img
+              src={product.image}
+              alt={product.name}
+              width="400"
+              height="300"
+              loading="lazy"
+              class="product-hero-img w-full h-full object-contain"
+            />
+            <div class="product-spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+          </div>
+
+          <!-- Plaque Body -->
+          <div class={`relative flex flex-col flex-grow ${isRegular ? 'p-4 sm:p-6' : 'p-3.5 sm:p-4'}`}>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <h3 class={`font-heading font-black tracking-tight text-slate-900 leading-snug ${isRegular ? 'text-lg sm:text-xl' : 'text-sm sm:text-[15px]'}`}>
+                {product.name}
+              </h3>
+              {isRegular && (
+                <span class="px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider rounded-sm border border-black/25 bg-white text-slate-800 shrink-0">
+                  {accent.brandShort}
+                </span>
+              )}
+            </div>
+
+            <p class={`text-slate-600 leading-relaxed ${isRegular ? 'text-xs sm:text-sm mb-4' : 'text-[11px] mb-3'}`}>
+              {product.shortDescription}
+            </p>
+
+            <!-- Highlights Preview -->
+            <ul class={`text-slate-700 ${isRegular ? 'space-y-1.5 text-xs mb-5' : 'space-y-1 text-[11px] mb-3.5'}`}>
+              {product.features.slice(0, isRegular ? 4 : 3).map((feature) => (
+                <li class={`product-feature-row flex items-start rounded-sm transition-colors leading-snug ${isRegular ? 'gap-2.5 px-2.5 py-1.5 rounded-md' : 'gap-1.5 px-1.5 py-1'}`}>
+                  <svg class={`product-feature-check flex-shrink-0 mt-0.5 ${isRegular ? 'w-3.5 h-3.5' : 'w-3 h-3'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Interactive Action Bar: Flip Details + Official Site -->
+            <div class={`mt-auto border-t-2 border-black/15 flex items-center justify-between gap-2 ${isRegular ? 'pt-3.5' : 'pt-3'}`}>
+              <button
+                type="button"
+                data-showroom-flip="open"
+                class={`product-flip-btn inline-flex items-center rounded-md border-2 border-black font-heading font-black uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${isRegular ? 'gap-2 px-3.5 py-2 text-[11px]' : 'gap-1.5 px-2.5 py-1.5 text-[10px]'}`}
+              >
+                <span>{isRegular ? 'Full Specs' : 'Details'}</span>
+                <svg class={`product-flip-icon transition-transform duration-300 shrink-0 ${isRegular ? 'w-3.5 h-3.5' : 'w-3 h-3'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+              </button>
+
+              <a
+                href={accent.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`product-site-btn inline-flex items-center rounded-md border-2 border-black bg-white font-heading font-bold uppercase tracking-wider text-slate-900 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${isRegular ? 'gap-1.5 px-3.5 py-2 text-[11px]' : 'gap-1 px-2.5 py-1.5 text-[10px]'}`}
+              >
+                <span>{isRegular ? 'Official Site' : 'Site'}</span>
+                <span aria-hidden="true" class="product-arrow transition-transform duration-200">&#8599;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE: Dark Motorsport Product Spec Sheet -->
+        <div
+          class="product-face product-face-back rounded-xl border-2 border-black bg-[#17191C] text-slate-100 shadow-2xl overflow-hidden flex flex-col"
+          data-showroom-back
+          aria-hidden="true"
+        >
+          <div class="h-2 w-full product-back-bar shrink-0" aria-hidden="true"></div>
+
+          <div class={`relative flex flex-col flex-grow overflow-hidden ${isRegular ? 'p-5 sm:p-7' : 'p-3.5 sm:p-4'}`}>
+            <span class={`pointer-events-none select-none absolute -right-2 -bottom-4 font-heading font-black text-white/[0.05] tabular-nums ${isRegular ? 'text-8xl sm:text-9xl' : 'text-7xl'}`} aria-hidden="true">
+              {meta.code}
+            </span>
+
+            <div class={`relative z-10 flex items-start justify-between gap-2 border-b border-white/15 ${isRegular ? 'pb-4 mb-4' : 'pb-2.5 mb-3'}`}>
+              <div class="min-w-0">
+                <span class={`font-heading font-extrabold uppercase product-back-accent block ${isRegular ? 'text-[10px] tracking-[0.2em]' : 'text-[9px] tracking-[0.14em]'}`}>
+                  {meta.bayTag} &bull; {accent.brandShort}
+                </span>
+                <h3 class={`font-heading font-black tracking-tight text-white mt-0.5 leading-snug ${isRegular ? 'text-lg sm:text-xl' : 'text-xs sm:text-[13px]'}`}>
+                  {product.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                data-showroom-flip="close"
+                aria-label={`Flip ${product.name} card back to overview`}
+                class={`shrink-0 inline-flex items-center rounded border border-white/30 bg-white/10 hover:bg-white/20 font-heading font-bold uppercase tracking-wider text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${isRegular ? 'gap-1.5 px-3 py-1.5 text-[10px]' : 'gap-1 px-2 py-1 text-[9px]'}`}
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>Back</span>
+              </button>
+            </div>
+
+            <div class={`relative z-10 ${isRegular ? 'mb-4 space-y-2' : 'mb-3'}`}>
+              <span class="text-[9px] font-heading font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+                Application
+              </span>
+              <p class={`font-semibold text-white leading-snug ${isRegular ? 'text-xs sm:text-sm' : 'text-[11px]'}`}>
+                {product.suitableFor}
+              </p>
+              {isRegular && product.overview[0] && (
+                <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed pt-1">
+                  {product.overview[0]}
+                </p>
+              )}
+            </div>
+
+            <ul class={`relative z-10 text-slate-200 leading-snug ${isRegular ? 'space-y-1.5 text-xs mb-5' : 'space-y-1.5 text-[10.5px] mb-3.5'}`}>
+              {product.features.map((feature) => (
+                <li class="flex items-start gap-2">
+                  <svg class={`shrink-0 mt-0.5 product-back-accent ${isRegular ? 'w-3.5 h-3.5' : 'w-3 h-3'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class={`relative z-10 mt-auto border-t border-white/15 flex flex-col gap-2.5 ${isRegular ? 'pt-4' : 'pt-3'}`}>
+              <a
+                href={accent.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`product-back-site-btn inline-flex items-center justify-center gap-1.5 rounded-md border-2 border-black font-heading font-black uppercase tracking-wider transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold ${isRegular ? 'px-4 py-2 text-[11px]' : 'px-3 py-1.5 text-[10px]'}`}
+              >
+                <span>Visit Official Website</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <p class={`text-slate-400 italic leading-snug ${isRegular ? 'text-[10px]' : 'text-[9px]'}`}>
+                {product.manufacturerStatement}
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </article>
+) : (
+  <article class="card-dark flex flex-col h-full overflow-hidden">
+    <!-- Product Image Container -->
+    <div class="relative w-full aspect-[4/3] bg-white overflow-hidden border-b-2 border-black flex items-center justify-center p-2">
+      <img
+        src={product.image}
+        alt={product.name}
+        width="400"
+        height="300"
+        loading="lazy"
+        class="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
+      />
     </div>
 
-    <p class="text-xs text-slate-500 font-medium mb-2.5 sm:mb-3">
-      Application: <span class="text-slate-900 font-semibold">{product.suitableFor}</span>
-    </p>
+    <!-- Product Information -->
+    <div class="p-4 sm:p-6 flex flex-col flex-grow">
+      <div class="mb-2">
+        <span class="text-[10px] sm:text-[11px] font-heading font-bold tracking-wider text-heritage-dark uppercase block">
+          {product.brand}
+        </span>
+        <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-slate-900 mt-1">
+          {product.name}
+        </h3>
+      </div>
 
-    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-      {product.shortDescription}
-    </p>
+      <p class="text-xs text-slate-500 font-medium mb-2.5 sm:mb-3">
+        Application: <span class="text-slate-900 font-semibold">{product.suitableFor}</span>
+      </p>
 
-    <!-- Key Product Attributes -->
-    <div class="mt-auto pt-3.5 sm:pt-4 border-t border-slate-200/80">
-      <h4 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-2">
-        Key Attributes:
-      </h4>
-      <ul class="space-y-1.5 text-xs text-slate-600">
-        {product.features.map((feature) => (
-          <li class="flex items-start gap-2">
-            <svg class="w-3.5 h-3.5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+        {product.shortDescription}
+      </p>
+
+      <!-- Key Product Attributes -->
+      <div class="mt-auto pt-3.5 sm:pt-4 border-t border-slate-200/80">
+        <h4 class="text-xs font-heading font-bold text-slate-900 uppercase tracking-wider mb-2">
+          Key Attributes:
+        </h4>
+        <ul class="space-y-1.5 text-xs text-slate-600">
+          {product.features.map((feature) => (
+            <li class="flex items-start gap-2">
+              <svg class="w-3.5 h-3.5 text-heritage-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Manufacturer Authentication Statement -->
+      <div class="mt-3.5 sm:mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-500">
+        {product.manufacturerStatement}
+      </div>
     </div>
+  </article>
+)}
 
-    <!-- Manufacturer Authentication Statement -->
-    <div class="mt-3.5 sm:mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-500">
-      {product.manufacturerStatement}
-    </div>
-  </div>
-</article>
+<style>
+  .product-3d-wrap {
+    perspective: 1300px;
+    --mx: 50%;
+    --my: 50%;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+  }
+
+  .product-tilt-layer {
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .product-flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-3d-wrap.is-flipped .product-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .product-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .product-face-back {
+    transform: rotateY(180deg);
+    pointer-events: none;
+  }
+
+  .product-3d-wrap.is-flipped .product-face-front {
+    pointer-events: none;
+  }
+
+  .product-3d-wrap.is-flipped .product-face-back {
+    pointer-events: auto;
+  }
+
+  .product-header-band {
+    background-color: #E2E8F0;
+  }
+
+  .product-band-bg {
+    background: linear-gradient(135deg, var(--product-primary) 0%, var(--product-dark) 100%);
+    opacity: 1;
+    transition: opacity 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  }
+
+  .product-band-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    opacity: 1;
+    transition: opacity 2380ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
+  }
+
+  .product-band-tag {
+    color: rgba(255, 255, 255, 0.92);
+    transition: color 2380ms ease var(--stagger, 0ms);
+  }
+
+  .product-led {
+    background-color: var(--product-secondary);
+    box-shadow: 0 0 8px var(--product-secondary);
+    transition: background-color 2380ms ease var(--stagger, 0ms), box-shadow 2380ms ease var(--stagger, 0ms);
+  }
+
+  .product-year-stamp {
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--product-secondary);
+    color: var(--product-secondary);
+    transition: background-color 2380ms ease var(--stagger, 0ms), border-color 2380ms ease var(--stagger, 0ms), color 2380ms ease var(--stagger, 0ms);
+  }
+
+  .product-subtitle-label {
+    color: var(--product-secondary);
+    transition: color 2380ms ease var(--stagger, 0ms);
+  }
+
+  /* When placed inside ShowroomShell (/products), start in daylight neutral UI and morph slowly */
+  :global(.sr-page-shell:not(.is-showroom)) .product-band-bg,
+  :global(.sr-page-shell:not(.is-showroom)) .product-band-stripe {
+    opacity: 0;
+  }
+
+  :global(.sr-page-shell:not(.is-showroom)) .product-band-tag {
+    color: #334155;
+  }
+
+  :global(.sr-page-shell:not(.is-showroom)) .product-led {
+    background-color: #9E7D36;
+    box-shadow: none;
+  }
+
+  :global(.sr-page-shell:not(.is-showroom)) .product-year-stamp {
+    background-color: #FFFFFF;
+    border-color: #94A3B8;
+    color: #334155;
+  }
+
+  :global(.sr-page-shell:not(.is-showroom)) .product-subtitle-label {
+    color: #475569;
+  }
+
+  :global(.sr-page-shell:not(.is-showroom)) .product-flip-btn {
+    background-color: #17191C;
+    color: #FFFFFF;
+  }
+
+  :global(.sr-page-shell:not(.is-showroom)) .product-feature-check {
+    color: #C5A059;
+  }
+
+  .product-logo-plate {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+
+  .product-3d-wrap:hover .product-logo-plate {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .product-hero-img {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-3d-wrap:hover .product-hero-img {
+    transform: scale(1.06);
+  }
+
+  .product-spotlight {
+    background: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      var(--product-glow),
+      transparent 68%
+    );
+  }
+
+  .product-3d-wrap:hover .product-spotlight {
+    opacity: 1;
+  }
+
+  .product-feature-check {
+    color: var(--product-primary);
+    transition: color 2380ms ease var(--stagger, 0ms);
+  }
+
+  .product-feature-row {
+    border-left: 3px solid transparent;
+  }
+
+  .product-feature-row:hover {
+    background-color: #FFFFFF;
+    border-left-color: var(--product-secondary);
+  }
+
+  .product-flip-btn {
+    background-color: var(--product-primary);
+    color: #FFFFFF;
+    transition: background-color 2380ms ease var(--stagger, 0ms), color 220ms ease;
+  }
+
+  .product-flip-btn:hover {
+    background-color: var(--product-dark);
+  }
+
+  .product-flip-btn:hover .product-flip-icon {
+    transform: rotate(180deg);
+  }
+
+  .product-site-btn:hover {
+    background-color: #17191C;
+    color: #FFFFFF;
+  }
+
+  .product-site-btn:hover .product-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .product-back-bar {
+    background: linear-gradient(90deg, var(--product-primary) 0%, var(--product-secondary) 100%);
+  }
+
+  .product-back-accent {
+    color: var(--product-secondary);
+  }
+
+  .product-back-site-btn {
+    background-color: var(--product-secondary);
+    color: #0F1012;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-tilt-layer,
+    .product-flip-inner,
+    .product-hero-img,
+    .product-logo-plate,
+    .product-band-bg,
+    .product-band-stripe,
+    .product-band-tag,
+    .product-led,
+    .product-year-stamp,
+    .product-subtitle-label,
+    .product-feature-check,
+    .product-flip-btn {
+      transition: none;
+    }
+  }
+</style>
 

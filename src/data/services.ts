@@ -28,15 +28,15 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: 'car-inspection',
-    title: 'COMPLIMENTARY VEHICLE INSPECTION REPORT',
-    shortDescription: 'Our signature USP introduced in 1969: a detailed complimentary condition report provided with every car wash.',
+    title: 'VEHICLE INSPECTION REPORT',
+    shortDescription: 'Our signature USP introduced in 1969: a detailed condition report provided with every car wash.',
     fullDescription: [
-      'Introduced in 1969 by our founder, Mr. Arun Hingway, providing a complimentary vehicle inspection report alongside a car wash is our most distinctive tradition. While others stopped at washing, we believed car owners deserved an understanding of their vehicle\'s mechanical health.',
-      'During every service, our technicians review undercarriage parts, fluid levels, tyre condition, and accessible mechanical components. This complimentary report helps you drive away with complete confidence in your vehicle.'
+      'Introduced in 1969 by our founder, Mr. Arun Hingway, providing a vehicle inspection report alongside a car wash is our most distinctive tradition. While others stopped at washing, we believed car owners deserved an understanding of their vehicle\'s mechanical health.',
+      'During every service, our technicians review undercarriage parts, fluid levels, tyre condition, and accessible mechanical components. This report helps you drive away with complete confidence in your vehicle.'
     ],
     keyHighlights: [
       'Signature practice continuous since 1969',
-      'Complimentary with every car wash',
+      'Provided with every car wash',
       'Early detection of mechanical wear & tear',
       'Clear, transparent vehicle condition review'
     ],
