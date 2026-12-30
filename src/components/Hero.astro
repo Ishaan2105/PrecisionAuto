@@ -70,20 +70,26 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
 
         <!-- Informational Action Links -->
         <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <a
-            href={`tel:${siteConfig.phoneRaw}`}
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-xs sm:text-sm font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light transition-colors min-h-[48px] shadow-xs focus:outline-none focus:ring-2 focus:ring-heritage-light"
-            aria-label={`Call Precision Auto Service at ${siteConfig.phone}`}
-          >
-            <svg class="w-4 h-4 call-phone-ring shrink-0" viewBox="0 0 24 24" fill="#16A34A" stroke="currentColor" stroke-width="2.2">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>CALL {siteConfig.phone}</span>
-          </a>
+          <div class="hero-call-anchor w-full sm:w-auto inline-flex" data-magnetic-anchor>
+            <a
+              href={`tel:${siteConfig.phoneRaw}`}
+              data-magnetic-button
+              class="hero-call-magnet w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-xs sm:text-sm font-heading font-bold tracking-wider text-charcoal-950 bg-heritage-gold hover:bg-heritage-light min-h-[48px] shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-slate-900"
+              aria-label={`Call Precision Auto Service at ${siteConfig.phone}`}
+            >
+              <span class="hero-call-inner inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 call-phone-ring shrink-0" viewBox="0 0 24 24" fill="#16A34A" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>CALL {siteConfig.phone}</span>
+              </span>
+            </a>
+          </div>
 
           <a
             href="/services"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-xs sm:text-sm font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 shadow-xs transition-colors min-h-[48px] focus:outline-none focus:ring-2 focus:ring-slate-400"
+            data-magnetic-avoid
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-xs sm:text-sm font-heading font-bold tracking-wider text-slate-900 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 shadow-xs transition-colors min-h-[48px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-slate-900"
           >
             <span>VIEW OUR SERVICES</span>
             <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -203,9 +209,9 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
 
   .hero-ray-right {
     height: 0.05em;
-    width: 0.36em;
+    width: 0.33em;
     top: -0.025em;
-    left: 0.12em;
+    left: 0.08em;
     transform-origin: 0% 50%;
     animation:
       hero-ray-from-right 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
@@ -686,8 +692,46 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
   .hero-hood-rivet-r1 { right: 16px; }
   .hero-hood-rivet-r2 { right: 6px; }
 
-  /* Honor reduced motion: sit crosshair neatly on O and keep shutter already open */
+  /* Magnetic attraction hero Call button (identity base keeps stacking context stable) */
+  .hero-call-anchor {
+    position: relative;
+  }
+
+  .hero-call-magnet {
+    position: relative;
+    z-index: 10;
+    translate: 0px 0px;
+    scale: 1;
+    transition: background-color 160ms ease, box-shadow 220ms ease, scale 160ms ease-out;
+  }
+
+  .hero-call-inner {
+    translate: 0px 0px;
+  }
+
+  .hero-call-magnet[data-attracted="true"] {
+    z-index: 20;
+    scale: 1.035;
+    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.34), 0 4px 10px -4px rgba(197, 160, 89, 0.45);
+    will-change: translate;
+  }
+
+  .hero-call-magnet:active {
+    scale: 0.96;
+  }
+
+  /* Honor reduced motion: sit crosshair neatly on O, keep shutter open, disable magnetic shift */
   @media (prefers-reduced-motion: reduce) {
+    .hero-call-magnet,
+    .hero-call-inner {
+      translate: 0px 0px;
+      scale: 1;
+    }
+
+    .hero-call-magnet[data-attracted="true"] {
+      scale: 1;
+    }
+
     .hero-ray {
       animation: none;
       transform: none;
@@ -717,3 +761,209 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
     }
   }
 </style>
+
+<script>
+  (() => {
+    const anchor = document.querySelector<HTMLElement>('[data-magnetic-anchor]');
+    const button = anchor?.querySelector<HTMLAnchorElement>('[data-magnetic-button]');
+    const inner = button?.querySelector<HTMLElement>('.hero-call-inner') ?? null;
+    const avoidEl = document.querySelector<HTMLElement>('[data-magnetic-avoid]');
+
+    if (!anchor || !button || anchor.dataset.magnetInit === '1') return;
+    anchor.dataset.magnetInit = '1';
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const supportsTranslate = CSS.supports('translate', '0px');
+
+    const RADIUS = 120;
+    const FULL_PULL_DIST = 32;
+    const MAX_LEFT = 18;
+    const MAX_RIGHT = 12;
+    const MAX_Y = 16;
+    const STIFFNESS = 0.15;
+    const DAMPING = 0.72;
+
+    let tx = 0;
+    let ty = 0;
+    let vx = 0;
+    let vy = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let lastPointerX: number | null = null;
+    let lastPointerY: number | null = null;
+    let rafId = 0;
+    let lastTime = 0;
+
+    const clamp = (value: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, value));
+
+    const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+    const applyOffset = (x: number, y: number) => {
+      if (supportsTranslate) {
+        button.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
+        if (inner) {
+          inner.style.translate = `${(x * 0.2).toFixed(2)}px ${(y * 0.2).toFixed(2)}px`;
+        }
+      } else {
+        button.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+        if (inner) {
+          inner.style.transform = `translate3d(${(x * 0.2).toFixed(2)}px, ${(y * 0.2).toFixed(2)}px, 0)`;
+        }
+      }
+    };
+
+    const clearOffset = () => {
+      if (supportsTranslate) {
+        button.style.translate = '';
+        if (inner) inner.style.translate = '';
+      } else {
+        button.style.transform = '';
+        if (inner) inner.style.transform = '';
+      }
+      button.removeAttribute('data-attracted');
+    };
+
+    const tick = (now: number) => {
+      const dt = lastTime ? Math.min(32, now - lastTime) / 16.667 : 1;
+      lastTime = now;
+
+      vx = (vx + (targetX - tx) * STIFFNESS * dt) * Math.pow(DAMPING, dt);
+      vy = (vy + (targetY - ty) * STIFFNESS * dt) * Math.pow(DAMPING, dt);
+      tx += vx * dt;
+      ty += vy * dt;
+
+      const settled =
+        Math.abs(targetX - tx) < 0.06 &&
+        Math.abs(targetY - ty) < 0.06 &&
+        Math.abs(vx) < 0.06 &&
+        Math.abs(vy) < 0.06;
+
+      if (settled) {
+        tx = targetX;
+        ty = targetY;
+        vx = 0;
+        vy = 0;
+        rafId = 0;
+        lastTime = 0;
+
+        if (tx === 0 && ty === 0) {
+          clearOffset();
+        } else {
+          applyOffset(tx, ty);
+        }
+        return;
+      }
+
+      applyOffset(tx, ty);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const resetTarget = () => {
+      targetX = 0;
+      targetY = 0;
+      button.removeAttribute('data-attracted');
+      if (tx !== 0 || ty !== 0 || vx !== 0 || vy !== 0) {
+        startLoop();
+      }
+    };
+
+    const updateTarget = () => {
+      if (
+        !finePointer.matches ||
+        reducedMotion.matches ||
+        lastPointerX === null ||
+        lastPointerY === null
+      ) {
+        resetTarget();
+        return;
+      }
+
+      const mx = lastPointerX;
+      const my = lastPointerY;
+
+      // Yield cleanly when the user points at the neighboring "VIEW OUR SERVICES" link
+      if (avoidEl) {
+        const av = avoidEl.getBoundingClientRect();
+        if (mx >= av.left && mx <= av.right && my >= av.top && my <= av.bottom) {
+          resetTarget();
+          return;
+        }
+      }
+
+      // Measure the static anchor wrapper so button movement never causes feedback jitter
+      const rect = anchor.getBoundingClientRect();
+      const edgeDx = mx < rect.left ? mx - rect.left : mx > rect.right ? mx - rect.right : 0;
+      const edgeDy = my < rect.top ? my - rect.top : my > rect.bottom ? my - rect.bottom : 0;
+      const edgeDist = Math.hypot(edgeDx, edgeDy);
+
+      if (edgeDist >= RADIUS) {
+        resetTarget();
+        return;
+      }
+
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = mx - cx;
+      const dy = my - cy;
+
+      const falloff =
+        edgeDist <= FULL_PULL_DIST
+          ? 1
+          : smoothstep(1 - (edgeDist - FULL_PULL_DIST) / (RADIUS - FULL_PULL_DIST));
+
+      targetX = clamp(dx * 0.22, -MAX_LEFT, MAX_RIGHT) * falloff;
+      targetY = clamp(dy * 0.28, -MAX_Y, MAX_Y) * falloff;
+      button.setAttribute('data-attracted', 'true');
+      startLoop();
+    };
+
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        updateTarget();
+      },
+      { passive: true },
+    );
+
+    document.documentElement.addEventListener('pointerleave', () => {
+      lastPointerX = null;
+      lastPointerY = null;
+      resetTarget();
+    });
+
+    window.addEventListener('blur', () => {
+      lastPointerX = null;
+      lastPointerY = null;
+      resetTarget();
+    });
+
+    window.addEventListener('scroll', updateTarget, { passive: true });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        tx = 0;
+        ty = 0;
+        vx = 0;
+        vy = 0;
+        targetX = 0;
+        targetY = 0;
+        clearOffset();
+      }
+    });
+  })();
+</script>

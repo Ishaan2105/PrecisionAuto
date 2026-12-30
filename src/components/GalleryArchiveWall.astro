@@ -546,10 +546,16 @@ const clipOffsets = [0, 4, -2, 3];
         if (!dialog) return;
         activeItemIdx = Number(btn.dataset.awOpen || 0);
         renderModal();
-        if (!dialog.open) dialog.showModal();
+        if (!dialog.open) {
+          dialog.showModal();
+          document.body.style.overflow = 'hidden';
+        }
       });
     });
 
+    dialog?.addEventListener('close', () => {
+      document.body.style.overflow = '';
+    });
     mClose?.addEventListener('click', () => dialog?.close());
     dialog?.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();

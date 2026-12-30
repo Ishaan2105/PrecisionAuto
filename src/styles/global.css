@@ -45,6 +45,14 @@
     cursor: url('/images/cursor/wrench-cursor.svg') 3 0, url('/images/cursor/wrench-cursor.png') 3 0, auto;
   }
 
+  /* Avoid iOS Safari fixed-background zoom/jitter on mobile portrait */
+  @media (max-width: 1024px) {
+    html,
+    body {
+      background-attachment: scroll, scroll;
+    }
+  }
+
   /* Custom wrench cursor for interactive and clickable elements */
   a,
   button,

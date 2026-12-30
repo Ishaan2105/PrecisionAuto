@@ -3,6 +3,8 @@ import { galleryData, galleryCategories } from '../data/gallery';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 
 const itemsJson = JSON.stringify(galleryData);
+const photoCount = galleryData.filter((item) => !item.video).length;
+const videoCount = galleryData.filter((item) => item.video).length;
 const gridAngles = [-2.1, 1.4, -1.2, 1.8, -1.5, 1.2];
 const gridDrops = [0, 4, -2, 3, -1, 2];
 const categoryOptions = galleryCategories.map((cat) => ({
@@ -59,8 +61,10 @@ const categoryOptions = galleryCategories.map((cat) => ({
             class="album-menu hidden absolute left-0 right-0 top-[calc(100%+6px)] rounded-lg border-2 border-black bg-[#F3F4F6] shadow-2xl overflow-hidden z-50"
           >
             <div class="px-3.5 py-2 bg-[#17191C] border-b-2 border-black flex items-center justify-between text-[9px] font-mono uppercase tracking-[0.2em] text-[#D4AF37]">
-              <span>Select Photo Archive</span>
-              <span class="tabular-nums text-slate-300">{galleryData.length} Photos</span>
+              <span>Select Archive</span>
+              <span class="tabular-nums text-slate-300">
+                {videoCount > 0 ? `${photoCount} Photos · ${videoCount} Videos` : `${photoCount} Photos`}
+              </span>
             </div>
             <div class="album-list-scroll max-h-[min(460px,62dvh)] overflow-y-auto py-1 divide-y divide-black/5">
               {categoryOptions.map((cat, idx) => (
@@ -143,9 +147,9 @@ const categoryOptions = galleryCategories.map((cat) => ({
               data-id={item.id}
               data-category={item.category}
               data-index={idx}
-              aria-label={`View ${item.title}`}
+              aria-label={item.video ? `Play ${item.title}` : `View ${item.title}`}
             >
-              <div class="w-full h-full flex items-center justify-center overflow-hidden pointer-events-none bg-white">
+              <div class={`relative w-full h-full flex items-center justify-center overflow-hidden pointer-events-none ${item.video ? 'bg-[#111315]' : 'bg-white'}`}>
                 {item.image ? (
                   <img
                     src={item.image}
@@ -154,10 +158,22 @@ const categoryOptions = galleryCategories.map((cat) => ({
                     height="512"
                     loading={idx < 10 ? 'eager' : 'lazy'}
                     draggable="false"
-                    class={`w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain bg-white p-2' : 'object-cover'}`}
+                    class={`w-full h-full ${item.video ? 'object-contain bg-[#111315]' : item.category === 'products' || item.category === 'dealerships' || item.category === 'ads' ? 'object-contain bg-white p-2' : 'object-cover'}`}
                   />
                 ) : (
                   <PhotoPlaceholder />
+                )}
+                {item.video && (
+                  <>
+                    <span class="media-play-badge" aria-hidden="true">
+                      <svg class="w-4 h-4 sm:w-5 sm:h-5 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                      </svg>
+                    </span>
+                    {item.duration && (
+                      <span class="media-duration-tag">{item.duration}</span>
+                    )}
+                  </>
                 )}
               </div>
             </button>
@@ -417,10 +433,10 @@ const categoryOptions = galleryCategories.map((cat) => ({
           <button
             type="button"
             data-grid-open={item.id}
-            aria-label={`Enlarge ${item.title}`}
+            aria-label={item.video ? `Play ${item.title}` : `Enlarge ${item.title}`}
             class="gal-grid-frame w-full text-left bg-[#FDFBF7] border-2 border-[#1E1914] p-2.5 sm:p-3 pb-4 sm:pb-5 rounded-[3px] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7D36]"
           >
-            <div class="relative w-full aspect-[4/3] bg-[#EAE3D5] border border-[#1E1914]/25 overflow-hidden flex items-center justify-center">
+            <div class={`relative w-full aspect-[4/3] border border-[#1E1914]/25 overflow-hidden flex items-center justify-center ${item.video ? 'bg-[#111315]' : 'bg-[#EAE3D5]'}`}>
               {item.image ? (
                 <img
                   src={item.image}
@@ -428,10 +444,22 @@ const categoryOptions = galleryCategories.map((cat) => ({
                   width="600"
                   height="450"
                   loading="lazy"
-                  class={`gal-grid-photo w-full h-full ${item.category === 'products' || item.category === 'dealerships' ? 'object-contain p-2 bg-white' : 'object-cover'}`}
+                  class={`gal-grid-photo w-full h-full ${item.video ? 'gal-grid-video-poster object-contain bg-[#111315]' : item.category === 'products' || item.category === 'dealerships' || item.category === 'ads' ? 'object-contain p-2 bg-white' : 'object-cover'}`}
                 />
               ) : (
                 <PhotoPlaceholder />
+              )}
+              {item.video && (
+                <>
+                  <span class="media-play-badge media-play-badge-grid" aria-hidden="true">
+                    <svg class="w-4 h-4 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                  </span>
+                  {item.duration && (
+                    <span class="media-duration-tag">{item.duration}</span>
+                  )}
+                </>
               )}
               <div class="gal-grid-vignette pointer-events-none absolute inset-0" aria-hidden="true"></div>
             </div>
@@ -445,7 +473,7 @@ const categoryOptions = galleryCategories.map((cat) => ({
                   {item.categoryLabel}
                 </span>
                 <span class="gal-grid-inspect gal-grid-mono text-[9px] uppercase tracking-[0.14em] text-[#1E1914]/70 shrink-0">
-                  Inspect &rarr;
+                  {item.video ? 'Play →' : 'Inspect →'}
                 </span>
               </div>
             </figcaption>
@@ -459,21 +487,21 @@ const categoryOptions = galleryCategories.map((cat) => ({
   <dialog
     data-ribbon-dialog
     aria-labelledby="lightbox-title"
-    class="ribbon-dialog p-0 rounded-xl border-2 border-black bg-[#F3F4F6] text-slate-900 shadow-2xl w-[min(95vw,1080px)] max-h-[92dvh] overflow-hidden backdrop:bg-slate-950/75 backdrop:backdrop-blur-xs"
+    class="ribbon-dialog p-0 rounded-xl border-2 border-black bg-[#F3F4F6] text-slate-900 shadow-2xl w-[min(97vw,1440px)] max-h-[96dvh] overflow-hidden backdrop:bg-slate-950/75 backdrop:backdrop-blur-xs"
   >
-    <div class="flex flex-col max-h-[92dvh]">
-      <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 border-b-2 border-black bg-white">
+    <div class="flex flex-col max-h-[96dvh]">
+      <div class="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6 border-b-2 border-black bg-white">
         <div class="min-w-0">
           <span
             class="badge-heritage text-[10px]"
             data-lightbox-category
           ></span>
-          <h3 id="lightbox-title" class="text-sm sm:text-lg font-heading font-black text-slate-900 truncate mt-1" data-lightbox-title></h3>
+          <h3 id="lightbox-title" class="text-sm sm:text-lg font-heading font-black text-slate-900 truncate mt-0.5" data-lightbox-title></h3>
         </div>
         <button
           type="button"
           data-lightbox-close
-          aria-label="Close full-size photograph"
+          aria-label="Close media viewer"
           class="min-h-[40px] min-w-[40px] rounded-md border-2 border-black bg-[#F3F4F6] hover:bg-slate-200 text-slate-900 inline-flex items-center justify-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -483,19 +511,26 @@ const categoryOptions = galleryCategories.map((cat) => ({
         </button>
       </div>
 
-      <div class="relative flex-1 min-h-[260px] sm:min-h-[420px] bg-[#F3F4F6] flex items-center justify-center overflow-hidden p-3 sm:p-6">
+      <div class="relative flex-1 min-h-[240px] sm:min-h-[500px] bg-[#F3F4F6] flex items-center justify-center overflow-hidden p-2.5 sm:p-4">
         <img
           data-lightbox-img
           src=""
           alt=""
-          class="max-w-full max-h-[66dvh] w-auto h-auto object-contain rounded-md border-2 border-black bg-white hidden"
+          class="max-w-full max-h-[79dvh] w-auto h-auto object-contain rounded-md border-2 border-black bg-white hidden"
         />
+        <video
+          data-lightbox-video
+          controls
+          playsinline
+          preload="metadata"
+          class="max-w-full max-h-[79dvh] w-auto h-auto rounded-md border-2 border-black bg-black hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold"
+        ></video>
         <div data-lightbox-placeholder class="w-full max-w-lg aspect-[16/10] border-2 border-black rounded-md overflow-hidden hidden">
           <PhotoPlaceholder />
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 sm:px-6 border-t-2 border-black bg-white">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2.5 sm:px-6 border-t-2 border-black bg-white">
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-lightbox-caption></p>
         <div class="flex items-center gap-3 shrink-0">
           <span class="hidden sm:inline text-[11px] text-slate-500">Use &larr; / &rarr; keys</span>
@@ -550,7 +585,7 @@ const categoryOptions = galleryCategories.map((cat) => ({
 
   .ribbon-card.is-active {
     border: 2px solid #000000;
-    box-shadow: 0 0 0 3px #C5A059, 0 24px 48px -14px rgba(15, 16, 18, 0.42);
+    box-shadow: 0 0 0 3px #000000, 0 24px 48px -14px rgba(15, 16, 18, 0.42);
   }
 
   .ribbon-card.is-hidden {
@@ -830,6 +865,65 @@ const categoryOptions = galleryCategories.map((cat) => ({
       transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .gal-grid-photo.gal-grid-video-poster {
+    filter: none;
+  }
+
+  .media-play-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: rgba(15, 16, 18, 0.72);
+    border: 2px solid #D4AF37;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .media-play-badge {
+      width: 52px;
+      height: 52px;
+    }
+    .media-play-badge-grid {
+      width: 46px;
+      height: 46px;
+    }
+  }
+
+  .gal-grid-hanger:hover .media-play-badge-grid,
+  .gal-grid-frame:focus-visible .media-play-badge-grid,
+  .ribbon-card.is-active .media-play-badge {
+    background: rgba(15, 16, 18, 0.88);
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .media-duration-tag {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(15, 16, 18, 0.84);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: #FFFFFF;
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
   .gal-grid-hanger:hover .gal-grid-photo,
   .gal-grid-frame:focus-visible .gal-grid-photo {
     filter: sepia(0) contrast(1.02) brightness(1);
@@ -876,6 +970,8 @@ const categoryOptions = galleryCategories.map((cat) => ({
     category: string;
     categoryLabel: string;
     image?: string;
+    video?: string;
+    duration?: string;
     alt: string;
     caption: string;
   }
@@ -991,6 +1087,7 @@ const categoryOptions = galleryCategories.map((cat) => ({
     const lbCaption = root.querySelector<HTMLElement>('[data-lightbox-caption]');
     const lbCounter = root.querySelector<HTMLElement>('[data-lightbox-counter]');
     const lbImg = root.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const lbVideo = root.querySelector<HTMLVideoElement>('[data-lightbox-video]');
     const lbPlaceholder = root.querySelector<HTMLElement>('[data-lightbox-placeholder]');
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1073,7 +1170,8 @@ const categoryOptions = galleryCategories.map((cat) => ({
         const len = visibleCards.length;
 
         // Drive the road car continuously across 0% -> 100%, respawning cleanly back to start when the ribbon loops
-        const carProgress = len <= 1 ? 0 : mod(totalOffset + focusT * len, len) / len;
+        const spacingCount = len >= 10 ? len / 1.5 : len;
+        const carProgress = len <= 1 ? 0 : mod(totalOffset + focusT * spacingCount, len) / len;
         if (roadCar) {
           const respawned = carProgress < lastCarProgress - 0.5;
           if (respawned) {
@@ -1106,12 +1204,21 @@ const categoryOptions = galleryCategories.map((cat) => ({
         let bestIdx = 0;
         let bestDist = Infinity;
 
-        // Keep sparse filtered categories centered across the visible mid-arc (0.14 .. 0.86)
+        // +50% wider spacing between cards for large albums (10+ photos); queued cards wait off-stage smoothly
         const effectiveSpan = len < 10 ? 0.72 : 1.0;
 
         for (let i = 0; i < len; i++) {
           const card = visibleCards[i];
-          const normalized = mod(i - totalOffset, len) / len;
+          const slot = mod(i - totalOffset, len);
+
+          if (len >= 10 && slot > spacingCount) {
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+            card.classList.remove('is-active');
+            continue;
+          }
+
+          const normalized = slot / spacingCount;
           const t = len < 10
             ? Math.min(0.98, 0.14 + normalized * effectiveSpan)
             : normalized;
@@ -1192,8 +1299,9 @@ const categoryOptions = galleryCategories.map((cat) => ({
       });
 
       driftPhase = 0;
+      const initSpanCount = visibleCards.length >= 10 ? visibleCards.length / 1.5 : visibleCards.length;
       manualOffset = visibleCards.length > 1
-        ? -(visibleCards.length * (window.innerWidth < 640 ? FOCUS_T_MOBILE : FOCUS_T_DESKTOP))
+        ? -(initSpanCount * (window.innerWidth < 640 ? FOCUS_T_MOBILE : FOCUS_T_DESKTOP))
         : 0;
       lastScrollOffset = 0;
       lastReportedIdx = -1;
@@ -1216,18 +1324,38 @@ const categoryOptions = galleryCategories.map((cat) => ({
       gridPanel?.classList.toggle('hidden', view !== 'grid');
     };
 
+    const stopLightboxVideo = () => {
+      if (!lbVideo) return;
+      lbVideo.pause();
+      if (lbVideo.hasAttribute('src')) {
+        lbVideo.removeAttribute('src');
+        lbVideo.load();
+      }
+      lbVideo.classList.add('hidden');
+    };
+
     const renderLightbox = () => {
       const len = visibleItems.length;
       if (!len) return;
       const idx = mod(lightboxIndex, len);
       const item = visibleItems[idx];
 
+      stopLightboxVideo();
+
       if (lbCategory) lbCategory.textContent = item.categoryLabel;
       if (lbTitle) lbTitle.textContent = item.title;
       if (lbCaption) lbCaption.textContent = item.caption;
       if (lbCounter) lbCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')}`;
 
-      if (item.image) {
+      if (item.video && lbVideo) {
+        lbImg?.classList.add('hidden');
+        lbPlaceholder?.classList.add('hidden');
+        lbVideo.poster = item.image || '';
+        lbVideo.src = item.video;
+        lbVideo.setAttribute('aria-label', item.title);
+        lbVideo.classList.remove('hidden');
+        lbVideo.load();
+      } else if (item.image) {
         if (lbImg) {
           lbImg.src = item.image;
           lbImg.alt = item.alt;
@@ -1240,7 +1368,8 @@ const categoryOptions = galleryCategories.map((cat) => ({
       }
 
       if (statusEl) {
-        statusEl.textContent = `Opened photograph ${idx + 1} of ${len}: ${item.title}`;
+        const kind = item.video ? 'video' : 'photograph';
+        statusEl.textContent = `Opened ${kind} ${idx + 1} of ${len}: ${item.title}`;
       }
     };
 
@@ -1248,7 +1377,10 @@ const categoryOptions = galleryCategories.map((cat) => ({
       if (!dialog || !visibleItems.length) return;
       lightboxIndex = mod(idx, visibleItems.length);
       renderLightbox();
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      }
     };
 
     // --- Event Listeners ---
@@ -1383,6 +1515,10 @@ const categoryOptions = galleryCategories.map((cat) => ({
       }, { passive: false });
     }
 
+    dialog?.addEventListener('close', () => {
+      stopLightboxVideo();
+      document.body.style.overflow = '';
+    });
     lbClose?.addEventListener('click', () => dialog?.close());
     dialog?.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
@@ -1396,6 +1532,7 @@ const categoryOptions = galleryCategories.map((cat) => ({
     };
 
     dialog?.addEventListener('keydown', (e) => {
+      if (document.activeElement === lbVideo) return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         stepLightbox(1);

@@ -26,14 +26,14 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
       </p>
     </div>
 
-    <!-- Clean Underline Category Tabs (no pill clutter or counters) -->
-    <div class="flex flex-wrap items-center gap-1 sm:gap-2 border-b-2 border-[#3A2C1D]/20 self-start lg:self-end shrink-0" role="tablist" aria-label="Filter vehicle reviews by category">
+    <!-- Clean Underline Category Tabs (scrollable single row on narrow portrait phones) -->
+    <div class="flex flex-nowrap items-center gap-1 sm:gap-2 overflow-x-auto max-w-full border-b-2 border-[#3A2C1D]/20 self-stretch sm:self-start lg:self-end shrink-0" role="tablist" aria-label="Filter vehicle reviews by category">
       <button
         type="button"
         role="tab"
         aria-selected="true"
         data-rv-tab="all"
-        class="rv-tab is-active px-3.5 sm:px-4 py-2.5 text-xs sm:text-[13px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer"
+        class="rv-tab is-active shrink-0 px-2.5 sm:px-4 py-2.5 text-[11px] sm:text-[13px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer"
       >
         All Vehicles
       </button>
@@ -42,7 +42,7 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
         role="tab"
         aria-selected="false"
         data-rv-tab="cars"
-        class="rv-tab px-3.5 sm:px-4 py-2.5 text-xs sm:text-[13px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer"
+        class="rv-tab shrink-0 px-2.5 sm:px-4 py-2.5 text-[11px] sm:text-[13px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer"
       >
         Cars
       </button>
@@ -51,7 +51,7 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
         role="tab"
         aria-selected="false"
         data-rv-tab="two-wheelers"
-        class="rv-tab px-3.5 sm:px-4 py-2.5 text-xs sm:text-[13px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer"
+        class="rv-tab shrink-0 px-2.5 sm:px-4 py-2.5 text-[11px] sm:text-[13px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer"
       >
         Motorcycles &amp; Scooters
       </button>
@@ -172,11 +172,11 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
   <dialog
     id="ab-review-dialog"
     aria-labelledby="rv-dialog-title"
-    class="rv-dialog p-0 m-auto w-[min(96vw,960px)] max-h-[92dvh] rounded-xl border-2 border-[#3A2C1D] bg-[#FBF6EA] text-[#1F1811] shadow-2xl overflow-hidden"
+    class="rv-dialog p-0 m-auto w-[min(96vw,1400px)] max-h-[95dvh] rounded-xl border-2 border-[#3A2C1D] bg-[#FBF6EA] text-[#1F1811] shadow-2xl overflow-hidden"
   >
-    <div class="flex flex-col max-h-[92dvh]">
+    <div class="flex flex-col max-h-[95dvh]">
       <!-- Sticky Masthead Bar -->
-      <div class="shrink-0 bg-[#1D1813] text-[#F6EFE0] px-4 sm:px-6 py-3 border-b-2 border-[#C5A059] flex items-center justify-between gap-4">
+      <div class="shrink-0 bg-[#1D1813] text-[#F6EFE0] px-5 sm:px-8 py-3 border-b-2 border-[#C5A059] flex items-center justify-between gap-4">
         <div class="min-w-0 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
           <span id="rv-dialog-segment" class="rv-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#E6CB88]"></span>
           <span class="text-[#C5A059]/60" aria-hidden="true">&bull;</span>
@@ -192,63 +192,67 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
         </button>
       </div>
 
-      <!-- Scrollable Article Body -->
-      <div id="rv-dialog-scroll" class="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-7">
+      <!-- Scrollable Article Body (2-column magazine spread on lg+) -->
+      <div id="rv-dialog-scroll" class="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 py-6 sm:py-8 space-y-6">
         <!-- Headline -->
         <header class="border-b border-dashed border-[#9E7D36]/55 pb-4 space-y-1">
-          <h2 id="rv-dialog-title" class="rv-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-[#1A1410] leading-tight tracking-tight"></h2>
+          <h2 id="rv-dialog-title" class="rv-serif text-3xl sm:text-4xl lg:text-5xl font-black text-[#1A1410] leading-tight tracking-tight"></h2>
           <p class="rv-mono text-[11px] uppercase tracking-[0.16em] text-[#7D6132]">
             Road Test &amp; Review Archive &bull; Precision Auto Service
           </p>
         </header>
 
-        <!-- Multi-Photo Archival Viewer -->
-        <section aria-label="Vehicle photographs" class="space-y-3">
-          <div class="relative rounded-lg overflow-hidden border-2 border-[#3A2C1D] bg-[#181410] aspect-[16/10] flex items-center justify-center">
-            <img
-              id="rv-stage-img"
-              src=""
-              alt=""
-              class="w-full h-full object-contain"
-            />
-            <button
-              type="button"
-              data-rv-img-prev
-              aria-label="Previous photograph"
-              class="rv-photo-arrow left-2 sm:left-3"
-            >
-              &#8592;
-            </button>
-            <button
-              type="button"
-              data-rv-img-next
-              aria-label="Next photograph"
-              class="rv-photo-arrow right-2 sm:right-3"
-            >
-              &#8594;
-            </button>
-            <span
-              id="rv-stage-counter"
-              class="rv-mono absolute bottom-2.5 right-3 text-[11px] font-bold tracking-widest text-[#F5E1A4] bg-[#181410]/80 px-2 py-0.5 rounded tabular-nums pointer-events-none"
-            ></span>
-          </div>
-
-          <div id="rv-thumb-strip" class="flex items-center gap-2 overflow-x-auto pb-1.5" role="listbox" aria-label="Select a photograph"></div>
-        </section>
-
-        <!-- Complete Write-Up Prose -->
-        <article id="rv-dialog-body" class="rv-article-prose space-y-4 text-[15px] sm:text-base text-[#2B2219] leading-[1.78] max-w-[68ch] mx-auto"></article>
-
-        <!-- Technical Specifications Ledger -->
-        <section id="rv-specs-section" class="hidden pt-4">
-          <div class="rounded-lg border-2 border-[#3A2C1D] bg-[#F5EFE1] overflow-hidden">
-            <div class="bg-[#1D1813] text-[#F6EFE0] px-4 sm:px-5 py-2.5 border-b border-[#C5A059]/60 flex items-center justify-between">
-              <h3 class="rv-serif text-base sm:text-lg font-black tracking-tight">Technical Specifications</h3>
-              <span class="rv-mono text-[10px] uppercase tracking-[0.16em] text-[#E6CB88]">Archive Data</span>
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-7 lg:gap-10 items-start">
+          <!-- Left Column: Multi-Photo Archival Viewer (sticky on desktop so photos stay handy while reading) -->
+          <section aria-label="Vehicle photographs" class="space-y-3 lg:sticky lg:top-0">
+            <div class="relative rounded-lg overflow-hidden border-2 border-[#3A2C1D] bg-[#181410] aspect-[16/10] max-h-[60dvh] w-full flex items-center justify-center">
+              <img
+                id="rv-stage-img"
+                src=""
+                alt=""
+                class="w-full h-full object-contain"
+              />
+              <button
+                type="button"
+                data-rv-img-prev
+                aria-label="Previous photograph"
+                class="rv-photo-arrow left-2 sm:left-3"
+              >
+                &#8592;
+              </button>
+              <button
+                type="button"
+                data-rv-img-next
+                aria-label="Next photograph"
+                class="rv-photo-arrow right-2 sm:right-3"
+              >
+                &#8594;
+              </button>
+              <span
+                id="rv-stage-counter"
+                class="rv-mono absolute bottom-2.5 right-3 text-[11px] font-bold tracking-widest text-[#F5E1A4] bg-[#181410]/80 px-2 py-0.5 rounded tabular-nums pointer-events-none"
+              ></span>
             </div>
-            <dl id="rv-specs-grid" class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-collapse"></dl>
+
+            <div id="rv-thumb-strip" class="flex items-center gap-2 overflow-x-auto pb-1.5" role="listbox" aria-label="Select a photograph"></div>
+          </section>
+
+          <!-- Right Column: Complete Write-Up Prose + Technical Specifications -->
+          <div class="space-y-7 min-w-0">
+            <article id="rv-dialog-body" class="rv-article-prose space-y-4 text-[15px] sm:text-base text-[#2B2219] leading-[1.78]"></article>
+
+            <!-- Technical Specifications Ledger -->
+            <section id="rv-specs-section" class="hidden pt-2">
+              <div class="rounded-lg border-2 border-[#3A2C1D] bg-[#F5EFE1] overflow-hidden">
+                <div class="bg-[#1D1813] text-[#F6EFE0] px-4 sm:px-5 py-2.5 border-b border-[#C5A059]/60 flex items-center justify-between">
+                  <h3 class="rv-serif text-base sm:text-lg font-black tracking-tight">Technical Specifications</h3>
+                  <span class="rv-mono text-[10px] uppercase tracking-[0.16em] text-[#E6CB88]">Archive Data</span>
+                </div>
+                <dl id="rv-specs-grid" class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-collapse"></dl>
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
       </div>
 
       <!-- Sticky Footer Navigation Between Vehicles -->
@@ -374,16 +378,24 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
     background: rgba(24, 20, 16, 0.55);
     border: 0;
     color: #F6EFE0;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.15rem;
+    height: 2.15rem;
     border-radius: 9999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .rv-photo-arrow {
+      font-size: 1.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
   }
 
   .rv-photo-arrow:hover {
@@ -418,13 +430,14 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
     padding-bottom: 0.25rem;
   }
 
-  /* Spec rows */
+  /* Spec rows (wrap cleanly on narrow portrait phones) */
   #rv-specs-grid :global(.rv-spec-cell) {
-    padding: 0.65rem 1rem;
+    padding: 0.65rem 0.9rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0.2rem 0.75rem;
     border-bottom: 1px dashed rgba(140, 106, 46, 0.35);
     font-size: 0.8125rem;
   }
@@ -633,10 +646,10 @@ const serializedReviews = JSON.stringify(vehicleReviews).replace(/</g, '\\u003c'
             const cell = document.createElement('div');
             cell.className = 'rv-spec-cell';
             const dt = document.createElement('dt');
-            dt.className = 'rv-mono text-[11px] uppercase tracking-wider text-[#5B4935] shrink-0';
+            dt.className = 'rv-mono text-[11px] uppercase tracking-wider text-[#5B4935] min-w-0';
             dt.textContent = sp.label;
             const dd = document.createElement('dd');
-            dd.className = 'font-semibold text-[#1A1410] text-right';
+            dd.className = 'font-semibold text-[#1A1410] sm:text-right break-words min-w-0';
             dd.textContent = sp.value;
             cell.appendChild(dt);
             cell.appendChild(dd);

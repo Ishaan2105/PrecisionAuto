@@ -173,9 +173,9 @@ const tyreAccentMap: Record<string, { primary: string; secondary: string; glow: 
                                 <span class="text-[10px] font-heading font-extrabold uppercase tracking-[0.2em] tb-back-accent block">
                                   {accent.bayTag} &bull; {brand.relationshipBadge}
                                 </span>
-                                <h3 class="text-lg sm:text-xl font-heading font-black tracking-tight text-white mt-0.5">
+                                <p class="text-lg sm:text-xl font-heading font-black tracking-tight text-white mt-0.5">
                                   {brand.name}
-                                </h3>
+                                </p>
                               </div>
                               <button
                                 type="button"
@@ -529,52 +529,21 @@ const tyreAccentMap: Record<string, { primary: string; secondary: string; glow: 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-12">
           {[
             {
-              tag: 'GUIDE 01',
               title: 'Tread Depth & Wet Braking',
               text: 'Sufficient tread depth is essential for water dispersion on monsoon roads. Worn tyres significantly increase hydroplaning risk and extend wet-braking distances.',
-              icon: 'alert',
             },
             {
-              tag: 'GUIDE 02',
               title: 'Pressure & Nitrogen Inflation',
               text: 'Maintaining manufacturer-specified tyre pressure prevents abnormal shoulder or center tread wear, maximizes fuel efficiency, and protects tyre sidewalls.',
-              icon: 'clock',
             },
             {
-              tag: 'GUIDE 03',
               title: 'Wheel Alignment & Balancing',
               text: 'New tyres should always be accompanied by computerized wheel balancing and alignment calibration to ensure even wear patterns and protect suspension bushings.',
-              icon: 'rotate',
             },
           ].map((item, idx) => (
             <div class="tb-guide-card rounded-xl border-2 border-black bg-[#F3F4F6] overflow-hidden shadow-md flex flex-col" style={`--stagger: ${idx * 126}ms;`}>
               <div class="tb-guide-strip h-1.5 w-full" aria-hidden="true"></div>
               <div class="p-6 sm:p-8 flex-grow">
-                <div class="flex items-center justify-between mb-4">
-                  <div class="w-11 h-11 rounded-lg bg-[#17191C] text-[#D4AF37] border-2 border-black flex items-center justify-center">
-                    {item.icon === 'alert' && (
-                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="8" x2="12" y2="12"/>
-                        <line x1="12" y1="16" x2="12.01" y2="16"/>
-                      </svg>
-                    )}
-                    {item.icon === 'clock' && (
-                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                      </svg>
-                    )}
-                    {item.icon === 'rotate' && (
-                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                      </svg>
-                    )}
-                  </div>
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                    {item.tag}
-                  </span>
-                </div>
                 <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 mb-2">
                   {item.title}
                 </h3>

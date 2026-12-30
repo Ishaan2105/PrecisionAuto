@@ -981,7 +981,10 @@ const baysJson = JSON.stringify(bays);
       if (!dialog) return;
       activeIdx = mod(idx, bays.length);
       renderModal();
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      }
     };
 
     cards.forEach((card) => {
@@ -995,6 +998,9 @@ const baysJson = JSON.stringify(bays);
       });
     });
 
+    dialog?.addEventListener('close', () => {
+      document.body.style.overflow = '';
+    });
     mClose?.addEventListener('click', () => dialog?.close());
     dialog?.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
